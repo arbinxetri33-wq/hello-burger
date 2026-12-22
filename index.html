@@ -1,128 +1,80 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello Burger - Bhagwan Chowk, Birtamode</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello Burger - Birtamode</title>
 <style>
-  :root { --primary: #d62828; --dark: #1d1e22; --bg: #f6f7f9; --green: #198754; }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--dark); padding-bottom: 155px; }
-  header { background: var(--primary); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
-  .head-top { display: flex; justify-content: space-between; align-items: center; max-width: 540px; margin: 0 auto; }
-  .head-top h1 { margin: 0; font-size: 20px; }
-  .head-top p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; }
-  .status-badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 20px; background: #fff; color: var(--green); }
-  .status-closed { color: #b02a37; }
-  .promo-bar { background: #fff3cd; color: #664d03; text-align: center; font-size: 12.5px; font-weight: 600; padding: 7px 10px; border-bottom: 1px solid #ffe69c; }
-  .wrap { max-width: 540px; margin: 0 auto; padding: 12px 12px 0; }
-  .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
-  .search-row input { flex: 1; padding: 10px 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 14px; background: #fff; }
-  .veg-btn { padding: 0 12px; border: 1px solid #ddd; border-radius: 10px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .veg-btn.active { background: #e8f5e9; border-color: var(--green); color: var(--green); }
-  .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { white-space: nowrap; padding: 7px 13px; border-radius: 20px; border: 1px solid #ddd; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-  .card { background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-  .card-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .item-title { font-size: 15px; font-weight: 700; margin: 0 0 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #fff0f0; color: var(--primary); font-weight: 700; }
-  .desc { font-size: 12px; color: #666; margin: 0 0 4px; }
-  .price { font-size: 14px; font-weight: 700; color: var(--primary); }
-  .qty-box { display: flex; align-items: center; gap: 8px; background: #f1f3f5; padding: 4px 7px; border-radius: 8px; }
-  .qty-btn { width: 28px; height: 28px; border: none; background: #fff; border-radius: 6px; font-size: 17px; font-weight: 700; color: var(--primary); cursor: pointer; }
-  .qty-val { font-size: 14px; font-weight: 700; min-width: 16px; text-align: center; }
-  .addons { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #eee; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; }
-  .addons label { display: flex; align-items: center; gap: 4px; background: #f8f9fa; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
-  .box { background: #fff; border-radius: 12px; padding: 14px; margin-top: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-  .box h4 { margin: 0 0 10px; font-size: 15px; }
-  .gps-btn { width: 100%; padding: 10px; border: 1.5px dashed #0077b6; background: #f0f8ff; color: #0077b6; border-radius: 8px; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 8px; }
-  .dist-info { font-size: 12.5px; color: #333; margin-bottom: 8px; font-weight: 600; }
-  .inp { width: 100%; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
-  .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-  .pay-opt { border: 1px solid #ddd; padding: 9px; border-radius: 8px; text-align: center; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .pay-opt.active { border-color: var(--primary); background: #fff5f5; color: var(--primary); }
-  .bill-line { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
-  .bill-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; border-top: 1px solid #eee; padding-top: 7px; margin-top: 5px; }
-  .footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 10px 12px; box-shadow: 0 -3px 12px rgba(0,0,0,0.09); z-index: 25; }
-  .footer-in { max-width: 540px; margin: 0 auto; }
-  .btns { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-top: 6px; }
-  .btn { border: none; padding: 12px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer; }
-  .btn-ord { background: #25D366; }
-  .btn-loc { background: #0077b6; }
-  .reorder-btn { width: 100%; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; padding: 8px; border-radius: 9px; font-size: 13px; font-weight: 700; margin-bottom: 10px; cursor: pointer; display: none; }
+body{font-family:sans-serif;margin:0;background:#f5f5f5;padding-bottom:130px}
+header{background:#d62828;color:#fff;padding:15px;text-align:center}
+.w{max-width:500px;margin:auto;padding:12px}
+.c{background:#fff;padding:12px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+button{padding:6px 12px;border:none;border-radius:6px;font-weight:700;cursor:pointer}
+.qb{background:#d62828;color:#fff}
+.bx{background:#fff;padding:14px;border-radius:10px;margin-top:12px}
+input,select{width:100%;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.ft{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -2px 8px #0002}
+.btns{max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
 <body>
-<header>
-  <div class="head-top">
-    <div><h1>🍔 Hello Burger</h1><p>Bhagwan Chowk, Birtamode • 9816087592</p></div>
-    <span id="shop-status" class="status-badge">● Open (10AM-8PM)</span>
-  </div>
-</header>
-<div id="promo-banner" class="promo-bar">🚚 अर्डर छान्नुहोस् र Free Delivery को लाभ लिनुहोस्!</div>
-<div class="wrap">
-  <button id="reorder-btn" class="reorder-btn" onclick="repeatLastOrder()">🔄 पहिलेको अर्डर दोहोर्‍याउनुहोस्</button>
-  <div class="search-row">
-    <input type="text" id="search-box" placeholder="परिकार खोज्नुहोस् (Burger, Pizza, Combo...)" oninput="renderMenu()">
-    <button id="veg-toggle" class="veg-btn" onclick="toggleVeg()">🌿 Veg Only</button>
-  </div>
-  <div class="tabs" id="cat-tabs"></div>
-  <div id="menu-container"></div>
-  <div class="box">
-    <h4>📍 डेलिभरी दूरी र ठेगाना</h4>
-    <button class="gps-btn" onclick="detectGPS()">📡 मेरो GPS लोकेसन नाप्नुहोस् (Auto Distance)</button>
-    <div id="gps-status" class="dist-info">दूरी छान्नुहोस् वा माथिको GPS बटन थिच्नुहोस्:</div>
-    <select id="dist-select" class="inp" onchange="updateBill()">
-      <option value="2">२ कि.मि. सम्म (Rs. 500+ मा Free Delivery)</option>
-      <option value="3">३ कि.मि. सम्म (Rs. 1000+ मा Free Delivery)</option>
-      <option value="4">४ कि.मि. सम्म (Rs. 1500+ मा Free Delivery)</option>
-      <option value="5">४ कि.मि. भन्दा टाढा (फोनमा सल्लाह अनुसार)</option>
-    </select>
-    <input type="text" id="c-name" class="inp" placeholder="तपाईंको नाम (Name)">
-    <input type="text" id="c-addr" class="inp" placeholder="टोल / घर नजिकको चिनारी (Landmark)">
-    <input type="text" id="c-note" class="inp" placeholder="विशेष नोट (जस्तै: पिरो कम, Extra Spicy)">
-    <div style="font-size:13px;font-weight:700;margin:6px 0 4px;">भुक्तानी माध्यम (Payment):</div>
-    <div class="pay-row">
-      <div id="pay-cod" class="pay-opt active" onclick="setPay('Cash on Delivery')">💵 Cash on Delivery</div>
-      <div id="pay-qr" class="pay-opt" onclick="setPay('eSewa / QR')">📱 eSewa / QR</div>
-    </div>
-  </div>
-  <div class="box">
-    <h4>🧾 बिल विवरण (Bill Summary)</h4>
-    <div class="bill-line"><span>खानाको रकम (Subtotal):</span><span id="sub-amt">Rs. 0</span></div>
-    <div class="bill-line"><span>डेलिभरी चार्ज (Delivery):</span><span id="del-amt">Rs. 0</span></div>
-    <div class="bill-total"><span>कुल जम्मा (Grand Total):</span><span id="grand-amt">Rs. 0</span></div>
-  </div>
+<header><h2 style="margin:0">🍔 Hello Burger</h2><small>Bhagwan Chowk, Birtamode • 10AM-8PM</small></header>
+<div class="w">
+<div id="list"></div>
+<div class="bx">
+<button onclick="gps()" style="width:100%;background:#0077b6;color:#fff;padding:10px;margin-bottom:8px">📡 GPS लोकेसन नाप्नुहोस्</button>
+<div id="gs" style="font-size:13px;margin-bottom:8px;font-weight:700">दूरी छान्नुहोस्:</div>
+<select id="ds" onchange="ub()">
+<option value="2">२ कि.मि. सम्म (Rs.500+ Free)</option>
+<option value="3">३ कि.मि. सम्म (Rs.1000+ Free)</option>
+<option value="4">४ कि.मि. सम्म (Rs.1500+ Free)</option>
+<option value="5">४ कि.मि. टाढा (Call Confirm)</option>
+</select>
+<input id="cn" placeholder="तपाईंको नाम"><input id="ca" placeholder="ठेगाना / टोल"><input id="cnt" placeholder="विशेष नोट">
+<select id="pm"><option>Cash on Delivery</option><option>eSewa / QR</option></select>
 </div>
-<div class="footer">
-  <div class="footer-in">
-    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px;">
-      <span>जम्मा तिर्नुपर्ने:</span><span id="foot-total" style="color:var(--primary)">Rs. 0</span>
-    </div>
-    <div class="btns">
-      <button class="btn btn-ord" onclick="sendOrder()">१. WhatsApp अर्डर पठाउनुहोस्</button>
-      <button class="btn btn-loc" onclick="sendRiderLocation()">२. राइडरलाई लोकेसन पठाउनुहोस्</button>
-    </div>
-  </div>
+</div>
+<div class="ft">
+<div style="max-width:500px;margin:auto;font-weight:700;margin-bottom:6px">जम्मा: <span id="tot" style="color:#d62828">Rs. 0</span></div>
+<div class="btns">
+<button onclick="so()" style="background:#25D366;color:#fff;padding:12px">१. WhatsApp अर्डर</button>
+<button onclick="sl()" style="background:#0077b6;color:#fff;padding:12px">२. राइडर लोकेसन</button>
+</div>
 </div>
 <script>
-const SHOP_LAT = 26.6435;
-const SHOP_LON = 87.9866;
-const ORDER_WA = "9779816087592";
-const RIDER_WA = "9779705903404";
-
-const MENU = [
-  { id: 101, cat: "Combo Deals", name: "1. Basic Burger Combo", desc: "Egg Burger + Fries + Cold Drink", price: 349, veg: false, tag: "🔥 Hot Deal" },
-  { id: 102, cat: "Combo Deals", name: "2. Chicken Combo", desc: "Crunchy Chicken Burger + Fries + Cold Drink", price: 359, veg: false, tag: "⭐ Best Seller" },
-  { id: 103, cat: "Combo Deals", name: "3. Cheese Combo", desc: "Creamy / Paneer Burger + Fries + Cold Drink", price: 429, veg: true },
-  { id: 104, cat: "Combo Deals", name: "4. Spicy Combo", desc: "H.B Spicy Burger + Fries + Cold Drink", price: 429, veg: false },
-  { id: 105, cat: "Combo Deals", name: "5. Small Pizza Combo", desc: "Small Pizza + Fries + Cold Drink", price: 699, veg: false },
-  { id: 106, cat: "Combo Deals", name: "6. Medium Pizza Combo", desc: "Medium Pizza + Fries + 2 Cold Drinks", price: 899, veg: false },
-  { id: 107, cat: "Combo Deals", name: "7. Pizza Party Combo", desc: "Large Pizza + 2 Fries + 3 Cold Drinks", price: 1199, veg: false, tag: "🎉 Party" },
-  { id: 108, cat: "Combo Deals", name: "8. Wings Combo", desc: "B.B.Q Wings + Fries + Cold Drink", price: 449, veg: false },
-  { id: 109, cat: "Combo Deals", name: "9. Spicy Wings Combo", desc: "Peri Peri Wings + Fries + 2 Cold Drinks", price: 499, veg: false },
-  { id: 110, cat: "Combo Deals", name: "10. Burger Shake Combo", desc: "Egg/Chicken Burger + Fries + Milk Shake", price: 399, veg: false },
-  { id: 111, cat: "Combo Deals", name: "11. Snack Shake Combo", desc: "Fries + Milk Shake", price: 299, veg: true },
-
+const M=[
+["1. Basic Burger Combo",349],["2. Chicken Combo",359],["3. Cheese Combo",429],["4. Spicy Combo",429],
+["5. Small Pizza Combo",699],["6. Medium Pizza Combo",899],["7. Pizza Party Combo",1199],["8. Wings Combo",449],
+["9. Spicy Wings Combo",499],["10. Burger Shake Combo",399],["11. Snack Shake Combo",299],
+["Egg Burger",200],["Grilled Burger",250],["Crunchy Chicken Burger",200],["Creamy Burger",250],["Crunchy BBQ Burger",250],
+["KFC Burger",250],["Chicken Tikka Burger",250],["H.B. Spicy Burger",250],["Crunchy Paneer Burger",250],["Mushroom Burger",200],
+["Double Egg Roll",200],["Mushroom Roll",200],["Chicken Tikka Roll",250],["Cheese Chicken Roll",300],["Paneer Roll",250],["HB Spicy Roll",250],
+["Double Cheese Pizza (S/M/L)",600],["Meat Lovers Pizza (M)",700],["Chicken Tikka Pizza (M)",650],["Pepperoni Pizza (M)",650],
+["BBQ Chicken Pizza (M)",650],["Mix Veg Pizza (M)",700],["Mushroom Olive Pizza (M)",650],["Paneer Tikka Pizza (M)",650],
+["Chicken/Paneer/Mushroom Hotdog",250],["BBQ / Peri Peri Wings",320],["H.B Fried Wings",500],["Classic Corn Dog",200],["Potato Corn Dog",250],
+["French Fries",200],["Cheese / Peri Peri Fries",250],["Milk Shake (All Flavors)",200],["Milk Coffee",150],["Black Coffee",100],
+["Ice Cream (All Flavors)",250],["Cold Drink",80]
+];
+let ct={},uc=null;
+document.getElementById("list").innerHTML=M.map((m,i)=>`<div class="c"><div><b>${m[0]}</b><br><span style="color:#d62828">Rs.${m[1]}</span></div><div><button class="qb" onclick="cq(${i},-1)">-</button> <b id="q${i}">0</b> <button class="qb" onclick="cq(${i},1)">+</button></div></div>`).join("");
+function cq(i,d){ct[i]=Math.max(0,(ct[i]||0)+d);document.getElementById("q"+i).innerText=ct[i];ub();}
+function ub(){
+let s=0;M.forEach((m,i)=>s+=(ct[i]||0)*m[1]);
+let d=parseInt(document.getElementById("ds").value),dl=0;
+if(s>0){if(d==2&&s<500)dl=50;else if(d==3&&s<1000)dl=50;else if(d==4&&s<1500)dl=100;}
+document.getElementById("tot").innerText=`Rs. ${s+dl} (Delivery: ${d==5?'Call':(dl?'Rs.'+dl:'FREE')})`;
+return{s,dl,g:s+dl,d};
+}
+function gps(){navigator.geolocation.getCurrentPosition(p=>{uc=p.coords;let km=(6371*2*Math.asin(Math.sqrt(Math.sin((uc.latitude-26.6435)*Math.PI/360)**2+Math.cos(26.6435*Math.PI/180)*Math.cos(uc.latitude*Math.PI/180)*Math.sin((uc.longitude-87.9866)*Math.PI/360)**2))*1.25).toFixed(1);document.getElementById("ds").value=km<=2?2:km<=3?3:km<=4?4:5;document.getElementById("gs").innerText="✅ दूरी: "+km+" km";ub();});}
+function so(){
+let{s,dl,g,d}=ub();if(!s)return alert("परिकार छान्नुहोस्!");
+let tx="";M.forEach((m,i)=>{if(ct[i])tx+=`• ${m[0]} x${ct[i]} = Rs.${ct[i]*m[1]}\n`;});
+let msg=`*NEW ORDER - HELLO BURGER*\n\n${tx}\nTotal: Rs.${g}\nPay: ${document.getElementById("pm").value}\nName: ${document.getElementById("cn").value}\nAddr: ${document.getElementById("ca").value}\nNote: ${document.getElementById("cnt").value}\nMap: ${uc?`https://google.com{uc.latitude},${uc.longitude}`:'N/A'}`;
+window.open(`https://wa.me{encodeURIComponent(msg)}`);
+}
+function sl(){
+let f=p=>{let msg=`*RIDER LOCATION*\nName: ${document.getElementById("cn").value}\nAddr: ${document.getElementById("ca").value}\nMap: https://google.com{p.latitude},${p.longitude}`;window.open(`https://wa.me{encodeURIComponent(msg)}`);};
+uc?f(uc):navigator.geolocation.getCurrentPosition(p=>f(p.coords));
+}
+</script>
+</body>
+</html>
