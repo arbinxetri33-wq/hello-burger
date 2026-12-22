@@ -2,79 +2,123 @@
 <html lang="ne">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hello Burger - Birtamode</title>
+<title>Hello Burger - Bhagwan Chowk, Birtamode</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#f5f5f5;padding-bottom:130px}
-header{background:#d62828;color:#fff;padding:15px;text-align:center}
-.w{max-width:500px;margin:auto;padding:12px}
-.c{background:#fff;padding:12px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-button{padding:6px 12px;border:none;border-radius:6px;font-weight:700;cursor:pointer}
-.qb{background:#d62828;color:#fff}
-.bx{background:#fff;padding:14px;border-radius:10px;margin-top:12px}
-input,select{width:100%;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-.ft{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -2px 8px #0002}
-.btns{max-width:500px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#f3f4f6;color:#111827;padding-bottom:150px}
+header{background:linear-gradient(135deg,#e11d48,#9f1239);color:#fff;padding:16px 15px;position:sticky;top:0;z-index:20;box-shadow:0 4px 12px rgba(225,29,72,.25)}
+.ht{max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.ht h1{margin:0;font-size:21px;letter-spacing:.3px}.ht p{margin:3px 0 0;font-size:12px;opacity:.92}
+.bdg{background:#fff;color:#15803d;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.cl{color:#b91c1c}
+.pb{background:linear-gradient(90deg,#fef3c7,#fde68a);color:#92400e;text-align:center;font-size:12.5px;font-weight:800;padding:8px 10px;border-bottom:1px solid #fcd34d}
+.w{max-width:520px;margin:auto;padding:12px}
+.sq{width:100%;padding:11px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14px;margin-bottom:10px;background:#fff;outline:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:8px 14px;border-radius:22px;border:1px solid #e5e7eb;background:#fff;font-size:13px;font-weight:700;color:#374151;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tab.on{background:#e11d48;color:#fff;border-color:#e11d48}
+.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:11px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid #f1f5f9}
+.cm{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tt{font-size:15.5px;font-weight:800;color:#111827;margin-bottom:4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.tg{font-size:10px;background:#ffe4e6;color:#e11d48;padding:2px 7px;border-radius:6px;font-weight:800}
+.ds{font-size:12.5px;color:#4b5563;margin-bottom:6px;line-height:1.4;background:#f8fafc;padding:6px 8px;border-radius:8px;border-left:3px solid #e11d48}
+.pr{font-size:15px;font-weight:800;color:#e11d48}
+.qb{display:flex;align-items:center;gap:10px;background:#fff1f2;padding:5px 9px;border-radius:10px;border:1px solid #fecdd3}
+.qbtn{width:28px;height:28px;border:none;background:#e11d48;color:#fff;border-radius:7px;font-size:17px;font-weight:800;cursor:pointer}
+.sz{display:flex;gap:6px;margin-top:8px}
+.sbtn{flex:1;padding:6px;border:1px solid #e5e7eb;background:#f9fafb;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.sbtn.on{background:#111827;color:#fff;border-color:#111827}
+.bx{background:#fff;border-radius:14px;padding:15px;margin-top:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.bx h4{margin:0 0 10px;font-size:15.5px;color:#111827}
+.gb{width:100%;padding:11px;border:1.5px dashed #0284c7;background:#f0f9ff;color:#0369a1;border-radius:10px;font-weight:800;font-size:13.5px;margin-bottom:9px;cursor:pointer}
+.in{width:100%;padding:11px 12px;margin-bottom:9px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+.bl{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;color:#4b5563}
+.bt{display:flex;justify-content:space-between;font-size:16.5px;font-weight:800;border-top:1.5px dashed #e5e7eb;padding-top:8px;color:#111827}
+.ft{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:11px 12px;box-shadow:0 -4px 15px rgba(0,0,0,.1);z-index:25}
+.fi{max-width:520px;margin:auto}
+.btns{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:7px}
+.btn{border:none;padding:13px 10px;border-radius:10px;font-size:13.5px;font-weight:800;color:#fff;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h2 style="margin:0">🍔 Hello Burger</h2><small>Bhagwan Chowk, Birtamode • 10AM-8PM</small></header>
+<header><div class="ht"><div><h1>🍔 Hello Burger</h1><p>Bhagwan Chowk, Birtamode • 9816087592</p></div><span id="st" class="bdg">● Open (10AM-8PM)</span></div></header>
+<div id="pb" class="pb">🚚 अर्डर छान्नुहोस् र Free Delivery को लाभ लिनुहोस्!</div>
 <div class="w">
-<div id="list"></div>
-<div class="bx">
-<button onclick="gps()" style="width:100%;background:#0077b6;color:#fff;padding:10px;margin-bottom:8px">📡 GPS लोकेसन नाप्नुहोस्</button>
-<div id="gs" style="font-size:13px;margin-bottom:8px;font-weight:700">दूरी छान्नुहोस्:</div>
-<select id="ds" onchange="ub()">
-<option value="2">२ कि.मि. सम्म (Rs.500+ Free)</option>
-<option value="3">३ कि.मि. सम्म (Rs.1000+ Free)</option>
-<option value="4">४ कि.मि. सम्म (Rs.1500+ Free)</option>
-<option value="5">४ कि.मि. टाढा (Call Confirm)</option>
-</select>
-<input id="cn" placeholder="तपाईंको नाम"><input id="ca" placeholder="ठेगाना / टोल"><input id="cnt" placeholder="विशेष नोट">
-<select id="pm"><option>Cash on Delivery</option><option>eSewa / QR</option></select>
+  <input id="sq" class="sq" placeholder="🔍 परिकार खोज्नुहोस् (Burger, Pizza, Combo...)" oninput="rm()">
+  <div class="tabs" id="ct"></div>
+  <div id="list"></div>
+  <div class="bx">
+    <h4>📍 डेलिभरी दूरी र ठेगाना</h4>
+    <button class="gb" onclick="gps()">📡 मेरो GPS लोकेसन नाप्नुहोस् (Auto Distance)</button>
+    <div id="gs" style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:#374151">दूरी छान्नुहोस् वा माथिको GPS बटन थिच्नुहोस्:</div>
+    <select id="ds" class="in" onchange="ub()">
+      <option value="2">२ कि.मि. सम्म (Rs. 500+ मा Free Delivery)</option>
+      <option value="3">३ कि.मि. सम्म (Rs. 1000+ मा Free Delivery)</option>
+      <option value="4">४ कि.मि. सम्म (Rs. 1500+ मा Free Delivery)</option>
+      <option value="5">४ कि.मि. भन्दा टाढा (फोनमा सल्लाह अनुसार)</option>
+    </select>
+    <input id="cn" class="in" placeholder="तपाईंको नाम (Name)">
+    <input id="ca" class="in" placeholder="टोल / घर नजिकको चिनारी (Landmark)">
+    <input id="cnt" class="in" placeholder="विशेष नोट (जस्तै: पिरो कम, Extra Spicy)">
+    <select id="pm" class="in" style="margin-bottom:0"><option value="Cash on Delivery">💵 Cash on Delivery</option><option value="eSewa / QR">📱 eSewa / QR Payment</option></select>
+  </div>
+  <div class="bx">
+    <h4>🧾 बिल विवरण (Bill Summary)</h4>
+    <div class="bl"><span>खानाको रकम (Subtotal):</span><span id="sa">Rs. 0</span></div>
+    <div class="bl"><span>डेलिभरी चार्ज (Delivery):</span><span id="da">Rs. 0</span></div>
+    <div class="bt"><span>कुल जम्मा (Grand Total):</span><span id="ga">Rs. 0</span></div>
+  </div>
 </div>
-</div>
-<div class="ft">
-<div style="max-width:500px;margin:auto;font-weight:700;margin-bottom:6px">जम्मा: <span id="tot" style="color:#d62828">Rs. 0</span></div>
-<div class="btns">
-<button onclick="so()" style="background:#25D366;color:#fff;padding:12px">१. WhatsApp अर्डर</button>
-<button onclick="sl()" style="background:#0077b6;color:#fff;padding:12px">२. राइडर लोकेसन</button>
-</div>
-</div>
+<div class="ft"><div class="fi">
+  <div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px"><span>जम्मा तिर्नुपर्ने:</span><span id="tot" style="color:#e11d48">Rs. 0</span></div>
+  <div class="btns">
+    <button class="btn" onclick="so()" style="background:#25D366">१. WhatsApp अर्डर पठाउनुहोस्</button>
+    <button class="btn" onclick="sl()" style="background:#0284c7">२. राइडरलाई लोकेसन पठाउनुहोस्</button>
+  </div>
+</div></div>
 <script>
 const M=[
-["1. Basic Burger Combo",349],["2. Chicken Combo",359],["3. Cheese Combo",429],["4. Spicy Combo",429],
-["5. Small Pizza Combo",699],["6. Medium Pizza Combo",899],["7. Pizza Party Combo",1199],["8. Wings Combo",449],
-["9. Spicy Wings Combo",499],["10. Burger Shake Combo",399],["11. Snack Shake Combo",299],
-["Egg Burger",200],["Grilled Burger",250],["Crunchy Chicken Burger",200],["Creamy Burger",250],["Crunchy BBQ Burger",250],
-["KFC Burger",250],["Chicken Tikka Burger",250],["H.B. Spicy Burger",250],["Crunchy Paneer Burger",250],["Mushroom Burger",200],
-["Double Egg Roll",200],["Mushroom Roll",200],["Chicken Tikka Roll",250],["Cheese Chicken Roll",300],["Paneer Roll",250],["HB Spicy Roll",250],
-["Double Cheese Pizza (S/M/L)",600],["Meat Lovers Pizza (M)",700],["Chicken Tikka Pizza (M)",650],["Pepperoni Pizza (M)",650],
-["BBQ Chicken Pizza (M)",650],["Mix Veg Pizza (M)",700],["Mushroom Olive Pizza (M)",650],["Paneer Tikka Pizza (M)",650],
-["Chicken/Paneer/Mushroom Hotdog",250],["BBQ / Peri Peri Wings",320],["H.B Fried Wings",500],["Classic Corn Dog",200],["Potato Corn Dog",250],
-["French Fries",200],["Cheese / Peri Peri Fries",250],["Milk Shake (All Flavors)",200],["Milk Coffee",150],["Black Coffee",100],
-["Ice Cream (All Flavors)",250],["Cold Drink",80]
-];
-let ct={},uc=null;
-document.getElementById("list").innerHTML=M.map((m,i)=>`<div class="c"><div><b>${m[0]}</b><br><span style="color:#d62828">Rs.${m[1]}</span></div><div><button class="qb" onclick="cq(${i},-1)">-</button> <b id="q${i}">0</b> <button class="qb" onclick="cq(${i},1)">+</button></div></div>`).join("");
-function cq(i,d){ct[i]=Math.max(0,(ct[i]||0)+d);document.getElementById("q"+i).innerText=ct[i];ub();}
-function ub(){
-let s=0;M.forEach((m,i)=>s+=(ct[i]||0)*m[1]);
-let d=parseInt(document.getElementById("ds").value),dl=0;
-if(s>0){if(d==2&&s<500)dl=50;else if(d==3&&s<1000)dl=50;else if(d==4&&s<1500)dl=100;}
-document.getElementById("tot").innerText=`Rs. ${s+dl} (Delivery: ${d==5?'Call':(dl?'Rs.'+dl:'FREE')})`;
-return{s,dl,g:s+dl,d};
-}
-function gps(){navigator.geolocation.getCurrentPosition(p=>{uc=p.coords;let km=(6371*2*Math.asin(Math.sqrt(Math.sin((uc.latitude-26.6435)*Math.PI/360)**2+Math.cos(26.6435*Math.PI/180)*Math.cos(uc.latitude*Math.PI/180)*Math.sin((uc.longitude-87.9866)*Math.PI/360)**2))*1.25).toFixed(1);document.getElementById("ds").value=km<=2?2:km<=3?3:km<=4?4:5;document.getElementById("gs").innerText="✅ दूरी: "+km+" km";ub();});}
-function so(){
-let{s,dl,g,d}=ub();if(!s)return alert("परिकार छान्नुहोस्!");
-let tx="";M.forEach((m,i)=>{if(ct[i])tx+=`• ${m[0]} x${ct[i]} = Rs.${ct[i]*m[1]}\n`;});
-let msg=`*NEW ORDER - HELLO BURGER*\n\n${tx}\nTotal: Rs.${g}\nPay: ${document.getElementById("pm").value}\nName: ${document.getElementById("cn").value}\nAddr: ${document.getElementById("ca").value}\nNote: ${document.getElementById("cnt").value}\nMap: ${uc?`https://google.com{uc.latitude},${uc.longitude}`:'N/A'}`;
-window.open(`https://wa.me{encodeURIComponent(msg)}`);
-}
-function sl(){
-let f=p=>{let msg=`*RIDER LOCATION*\nName: ${document.getElementById("cn").value}\nAddr: ${document.getElementById("ca").value}\nMap: https://google.com{p.latitude},${p.longitude}`;window.open(`https://wa.me{encodeURIComponent(msg)}`);};
-uc?f(uc):navigator.geolocation.getCurrentPosition(p=>f(p.coords));
-}
-</script>
-</body>
-</html>
+{c:"🎁 Combo",n:"1. Basic Burger Combo",d:"🍔 Egg Burger + 🍟 French Fries + 🥤 Cold Drink",p:[349],t:"🔥 Hot Deal"},
+{c:"🎁 Combo",n:"2. Chicken Combo",d:"🍔 Crunchy Chicken Burger + 🍟 French Fries + 🥤 Cold Drink",p:[359],t:"⭐ Best Seller"},
+{c:"🎁 Combo",n:"3. Cheese Combo",d:"🍔 Creamy / Paneer Burger + 🍟 French Fries + 🥤 Cold Drink",p:[429]},
+{c:"🎁 Combo",n:"4. Spicy Combo",d:"🍔 H.B Spicy Burger + 🍟 French Fries + 🥤 Cold Drink",p:[429]},
+{c:"🎁 Combo",n:"5. Small Pizza Combo",d:"🍕 Small Pizza + 🍟 French Fries + 🥤 Cold Drink",p:[699]},
+{c:"🎁 Combo",n:"6. Medium Pizza Combo",d:"🍕 Medium Pizza + 🍟 French Fries + 🥤 2 Cold Drinks",p:[899]},
+{c:"🎁 Combo",n:"7. Pizza Party Combo",d:"🍕 Large Pizza + 🍟 2 French Fries + 🥤 3 Cold Drinks",p:[1199],t:"🎉 Party"},
+{c:"🎁 Combo",n:"8. Wings Combo",d:"🍗 B.B.Q Wings + 🍟 French Fries + 🥤 Cold Drink",p:[449]},
+{c:"🎁 Combo",n:"9. Spicy Wings Combo",d:"🍗 Peri Peri Wings + 🍟 French Fries + 🥤 2 Cold Drinks",p:[499]},
+{c:"🎁 Combo",n:"10. Burger Shake Combo",d:"🍔 Egg/Chicken Burger + 🍟 French Fries + 🥤 Milk Shake",p:[399]},
+{c:"🎁 Combo",n:"11. Snack Shake Combo",d:"🍟 French Fries + 🥤 Milk Shake",p:[299]},
+{c:"🍔 Burgers",n:"Egg Burger",d:"ताजा अण्डा र विशेष क्रिमी सस सहित",p:[200]},
+{c:"🍔 Burgers",n:"Grilled Burger",d:"ग्रिल्ड चिकेन प्याटी र ताजा सलाद",p:[250]},
+{c:"🍔 Burgers",n:"Crunchy Chicken Burger",d:"क्रिस्पी चिकेन प्याटी र विशेष सस",p:[200],t:"⭐ Popular"},
+{c:"🍔 Burgers",n:"Creamy Burger",d:"एक्स्ट्रा क्रिमी सस र चिज फ्लेभर",p:[250]},
+{c:"🍔 Burgers",n:"Crunchy B.B.Q Burger",d:"स्मोकी BBQ सस र क्रन्ची चिकेन",p:[250]},
+{c:"🍔 Burgers",n:"KFC Burger",d:"स्पेसल क्रिस्पी फ्राइड चिकेन बर्गर",p:[250],t:"🔥 Must Try"},
+{c:"🍔 Burgers",n:"Chicken Tikka Burger",d:"तन्दुरी चिकेन टिक्का फ्लेभर",p:[250]},
+{c:"🍔 Burgers",n:"H.B. Spicy Burger",d:"पिरो मन पराउनेहरूका लागि विशेष",p:[250]},
+{c:"🍔 Burgers",n:"Crunchy Paneer Burger",d:"शाकाहारी क्रिस्पी पनिर प्याटी",p:[250]},
+{c:"🍔 Burgers",n:"Crunchy Mushroom Burger",d:"शाकाहारी क्रिस्पी मसरुम प्याटी",p:[200]},
+{c:"🌯 Rolls",n:"Double Egg Roll",d:"डबल अण्डा र मसलेदार सलाद रोल",p:[200]},
+{c:"🌯 Rolls",n:"Mushroom Roll",d:"फ्राई मसरुम र विशेष सस रोल",p:[200]},
+{c:"🌯 Rolls",n:"Chicken Tikka Roll",d:"चिकेन टिक्का र मिन्ट सस रोल",p:[250]},
+{c:"🌯 Rolls",n:"Cheese Chicken Roll",d:"एक्स्ट्रा चिज र चिकेन रोल",p:[300]},
+{c:"🌯 Rolls",n:"Paneer Roll",d:"मसलेदार पनिर र तरकारी रोल",p:[250]},
+{c:"🌯 Rolls",n:"H.B Spicy Chicken Roll",d:"पिरो चिकेन स्पेसल रोल",p:[250]},
+{c:"🍕 Pizzas",n:"Double Cheese Pizza",d:"भरिपूर्ण मोजारेला चिज",p:[400,600,750]},
+{c:"🍕 Pizzas",n:"Meat Lovers Pizza",d:"चिकेन, ससेज र पेपरोनी",p:[550,700,900]},
+{c:"🍕 Pizzas",n:"Chicken Tikka Pizza",d:"चिकेन टिक्का, प्याज र क्याप्सिकम",p:[500,650,800]},
+{c:"🍕 Pizzas",n:"Pepperoni Pizza",d:"क्लासिक पेपरोनी र चिज",p:[500,650,800]},
+{c:"🍕 Pizzas",n:"BBQ Chicken Pizza",d:"BBQ चिकेन र स्मोकी सस",p:[500,650,800]},
+{c:"🍕 Pizzas",n:"Mix Veg Pizza",d:"ताजा तरकारी, पनिर र ओलिभ",p:[550,700,900]},
+{c:"🍕 Pizzas",n:"Mushroom Olive Pizza",d:"मसरुम र ब्ल्याक ओलिभ",p:[450,650,800]},
+{c:"🍕 Pizzas",n:"Paneer Tikka Pizza",d:"मसलेदार पनिर टिक्का",p:[500,650,800]},
+{c:"🍗 Snacks",n:"Chicken Hotdog",d:"ग्रिल्ड चिकेन ससेज हटडग",p:[250]},
+{c:"🍗 Snacks",n:"Paneer Hotdog",d:"पनिर ससेज हटडग",p:[250]},
+{c:"🍗 Snacks",n:"Mushroom Hotdog",d:"मसरुम हटडग",p:[250]},
+{c:"🍗 Snacks",n:"B.B.Q. Wings",d:"स्मोकी BBQ चिकेन विङ्स",p:[320]},
+{c:"🍗 Snacks",n:"Peri Peri Wings",d:"पिरो पेरी-पेरी विङ्स",p:[320]},
+{c:"🍗 Snacks",n:"H.B Fried Wings",d:"क्रिस्पी फ्राइड विङ्स (फुल)",p:[500]},
+{c:"🍗 Snacks",n:"Classic Corn Dog",d:"क्रिस्पी कोर्न डग",p:[200]},
+{c:"🍗 Snacks",n:"Potato Corn Dog",d:"पोट्याटो क्रस्ट कोर्न डग",p:[250]},
