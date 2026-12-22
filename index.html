@@ -7,7 +7,7 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --primary: #e23744; /* Zomato Red */
+            --primary: #e23744;
             --primary-dark: #cb202d;
             --bg: #f4f5f7;
             --card: #ffffff;
@@ -18,13 +18,13 @@
             --border: #e8e8e8;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 140px; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 145px; }
 
         /* Header */
         .header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 16px;
+            padding: 15px 16px;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -32,9 +32,9 @@
         }
         .header-top { display: flex; justify-content: space-between; align-items: center; }
         .brand h1 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-        .brand p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+        .brand p { font-size: 11px; opacity: 0.92; margin-top: 2px; }
         .status-badge {
-            background: rgba(255,255,255,0.95);
+            background: rgba(255,255,255,0.96);
             color: var(--green);
             padding: 4px 10px;
             border-radius: 20px;
@@ -44,24 +44,26 @@
             align-items: center;
             gap: 5px;
         }
+        .status-badge.closed { color: #d9534f; }
         .dot { height: 7px; width: 7px; background-color: var(--green); border-radius: 50%; display: inline-block; }
+        .status-badge.closed .dot { background-color: #d9534f; }
 
         /* Offer Banner */
         .offer-bar {
             background: #fff8e6;
-            color: #995c00;
+            color: #8a5300;
             text-align: center;
             padding: 7px 10px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             border-bottom: 1px solid #ffeeba;
         }
 
-        /* Search & Category Tabs */
+        /* Sticky Search & Categories */
         .sticky-nav {
             background: white;
             position: sticky;
-            top: 72px;
+            top: 68px;
             z-index: 90;
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
             padding-top: 10px;
@@ -96,7 +98,6 @@
             font-size: 12px;
             font-weight: 500;
             cursor: pointer;
-            transition: 0.2s;
         }
         .cat-btn.active {
             background: var(--primary);
@@ -105,7 +106,7 @@
             font-weight: 600;
         }
 
-        /* Menu Container */
+        /* Main Container */
         .container { max-width: 600px; margin: 0 auto; padding: 12px; }
         .section-title {
             font-size: 16px;
@@ -137,7 +138,7 @@
             width: 12px; height: 12px;
             border: 1.5px solid var(--green);
             padding: 1.5px;
-            margin-right: 4px;
+            margin-right: 5px;
             vertical-align: middle;
         }
         .veg-icon span { display: block; width: 100%; height: 100%; background: var(--green); border-radius: 50%; }
@@ -148,7 +149,7 @@
         .item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
         .item-price { font-size: 14px; font-weight: 700; color: #222; margin-top: 6px; }
 
-        /* Size Selector for Pizza */
+        /* Size Selector */
         .size-group { display: flex; gap: 6px; margin-top: 8px; }
         .size-pill {
             padding: 4px 10px;
@@ -197,7 +198,6 @@
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(226,55,68,0.1);
         }
         .qty-control {
             display: inline-flex;
@@ -206,7 +206,6 @@
             color: white;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 2px 6px rgba(226,55,68,0.25);
         }
         .qty-btn {
             background: none;
@@ -265,7 +264,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
-            font-size: 13px;
+            font-size: 12.5px;
         }
         .total-amt { font-size: 17px; font-weight: 700; color: var(--primary); }
         .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -273,23 +272,21 @@
             background: var(--green);
             color: white;
             border: none;
-            padding: 11px 8px;
+            padding: 11px 6px;
             border-radius: 9px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            text-align: center;
         }
         .btn-rider {
             background: var(--blue);
             color: white;
             border: none;
-            padding: 11px 8px;
+            padding: 11px 6px;
             border-radius: 9px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            text-align: center;
         }
     </style>
 </head>
@@ -302,4 +299,7 @@
                 <h1>🍔 Hello Burger</h1>
                 <p>Bhagwan Chowk, Birtamode • 9816087592</p>
             </div>
-            <div class="status-badge"><span class="dot"></span> Open (10AM-8PM)</div>
+            <div class="status-badge" id="shopStatus"><span class="dot"></span> Open (10AM-8PM)</div>
+        </div>
+    </div>
+
