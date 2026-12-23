@@ -119,12 +119,12 @@
 </div>
 
 <script>
-const ORDER_WA = "9779816087592";
-const LOCATION_WA = "9779705903404";
-const SHOP_LAT = 26.6438;
-const SHOP_LNG = 87.9896;
+var ORDER_WA = "9779816087592";
+var LOCATION_WA = "9779705903404";
+var SHOP_LAT = 26.6438;
+var SHOP_LNG = 87.9896;
 
-const MENU = [
+var MENU = [
   { id: 1, cat: "Combo Deals", name: "1. Basic Burger Combo", desc: "Egg Burger + Fries + Cold Drink", price: 349 },
   { id: 2, cat: "Combo Deals", name: "2. Chicken Combo", desc: "Crunchy Chicken Burger + Fries + Cold Drink", price: 359 },
   { id: 3, cat: "Combo Deals", name: "3. Cheese Combo", desc: "Creamy / Paneer Burger + Fries + Cold Drink", price: 429 },
@@ -136,7 +136,8 @@ const MENU = [
   { id: 9, cat: "Combo Deals", name: "9. Spicy Wings Combo", desc: "Peri Peri Wings + Fries + 2 Cold Drinks", price: 499 },
   { id: 10, cat: "Combo Deals", name: "10. Burger Shake Combo", desc: "Egg / Chicken Burger + Fries + Milk Shake", price: 399 },
   { id: 11, cat: "Combo Deals", name: "11. Snack Shake Combo", desc: "Fries + Milk Shake", price: 299 },
-  { id: 12, cat: "Burgers", name: "EGG. Burger", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
+Use code with caution.
+{ id: 12, cat: "Burgers", name: "EGG. Burger", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
 { id: 13, cat: "Burgers", name: "Grilled Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
 { id: 14, cat: "Burgers", name: "Crunchy Chicken Burger", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
 { id: 15, cat: "Burgers", name: "Creamy Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
@@ -183,17 +184,17 @@ const MENU = [
 { id: 56, cat: "Drinks & Ice Cream", name: "Chocolate Ice Cream", price: 200 },
 { id: 57, cat: "Drinks & Ice Cream", name: "Strawberry Ice Cream", price: 200 }
 ];
-let activeCat = "All";
-let selectedSizes = {};
-let selectedAddons = {};
-let cart = new Array();
-let userLat = null, userLng = null, distanceKm = null;
+var activeCat = "All";
+var selectedSizes = {};
+var selectedAddons = {};
+var cart = new Array();
+var userLat = null, userLng = null, distanceKm = null;
 function checkShopTime() {
-const now = new Date();
-const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-const npt = new Date(utc + (3600000 * 5.75));
-const hour = npt.getHours();
-const badge = document.getElementById("shop-status");
+var now = new Date();
+var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+var npt = new Date(utc + (3600000 * 5.75));
+var hour = npt.getHours();
+var badge = document.getElementById("shop-status");
 if (hour >= 10 && hour < 20) {
 badge.innerText = "🟢 OPEN NOW";
 badge.className = "status-badge status-open";
@@ -203,35 +204,40 @@ badge.className = "status-badge status-closed";
 }
 }
 function initCategories() {
-const cats = ["All"].concat([...new Set(MENU.map(m => m.cat))]);
-const bar = document.getElementById("cat-bar");
-bar.innerHTML = cats.map(c => <button class="cat-btn ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>).join("");
+var cats = ["All"];
+MENU.forEach(function(m) {
+if (cats.indexOf(m.cat) === -1) cats.push(m.cat);
+});
+var bar = document.getElementById("cat-bar");
+bar.innerHTML = cats.map(function(c) {
+return '' + c + '';
+}).join("");
 }
 function setCat(cat) { activeCat = cat; initCategories(); renderMenu(); }
 function selectSize(id, size) { selectedSizes[id] = size; renderMenu(); }
-function toggleAddon(id, idx) { const key = ${id}_${idx}; selectedAddons[key] = !selectedAddons[key]; renderMenu(); }
+function toggleAddon(id, idx) { var key = id + "_" + idx; selectedAddons[key] = !selectedAddons[key]; renderMenu(); }
 function getItemConfig(item) {
-const size = item.sizes ? (selectedSizes[item.id] || "S") : null;
-let price = item.sizes ? item.sizes[size] : item.price;
-let addonNames = new Array();
+var size = item.sizes ? (selectedSizes[item.id] || "S") : null;
+var price = item.sizes ? item.sizes[size] : item.price;
+var addonNames = new Array();
 if (item.addons) {
-item.addons.forEach((ad, idx) => {
-if (selectedAddons[${item.id}_${idx}]) {
+item.addons.forEach(function(ad, idx) {
+if (selectedAddons[item.id + "_" + idx]) {
 price += ad.price;
 addonNames.push(ad.name);
 }
 });
 }
-const label = item.name + (size ?  (${size}) : "") + (addonNames.length ?  [+${addonNames.join(", ")}] : "");
-return { key: label, price };
+var label = item.name + (size ? " (" + size + ")" : "") + (addonNames.length ? " [+" + addonNames.join(", ") + "]" : "");
+return { key: label, price: price };
 }
 function updateCart(id, delta) {
-const item = MENU.find(m => m.id === id);
-const cfg = getItemConfig(item);
-const existing = cart.find(c => c.key === cfg.key);
+var item = MENU.find(function(m) { return m.id === id; });
+var cfg = getItemConfig(item);
+var existing = cart.find(function(c) { return c.key === cfg.key; });
 if (existing) {
 existing.qty += delta;
-if (existing.qty <= 0) cart = cart.filter(c => c.key !== cfg.key);
+if (existing.qty <= 0) cart = cart.filter(function(c) { return c.key !== cfg.key; });
 } else if (delta > 0) {
 cart.push({ key: cfg.key, price: cfg.price, qty: 1 });
 }
@@ -239,92 +245,123 @@ renderMenu();
 updateBar();
 }
 function renderMenu() {
-const query = document.getElementById("search-input").value.toLowerCase();
-const list = document.getElementById("menu-list");
-const filtered = MENU.filter(m => (activeCat === "All" || m.cat === activeCat) && m.name.toLowerCase().includes(query));
-let html = "";
-let currentCat = "";
-filtered.forEach(item => {
+var query = document.getElementById("search-input").value.toLowerCase();
+var list = document.getElementById("menu-list");
+var filtered = MENU.filter(function(m) {
+return (activeCat === "All" || m.cat === activeCat) && m.name.toLowerCase().indexOf(query) !== -1;
+});
+var html = "";
+var currentCat = "";
+filtered.forEach(function(item) {
 if (item.cat !== currentCat) {
 currentCat = item.cat;
-html += <div class="section-title">🍽️ ${currentCat}</div>;
+html += '🍽️ ' + currentCat + '';
 }
-const cfg = getItemConfig(item);
-const inCart = cart.find(c => c.key === cfg.key);
-const qty = inCart ? inCart.qty : 0;
-let sizeHtml = item.sizes ? <div class="variant-row"> + Object.entries(item.sizes).map(([s, p]) => <span class="var-chip ${(selectedSizes[item.id]||'S')===s?'selected':''}" onclick="selectSize(${item.id}, '${s}')">${s}: Rs.${p}</span>).join("") + </div> : "";
-let addonHtml = item.addons ? <div class="addon-row"> + item.addons.map((ad, idx) => <label class="addon-label"><input type="checkbox" ${selectedAddons[${item.id}_${idx}]?"checked":""} onchange="toggleAddon(${item.id}, ${idx})"> ${ad.name} (+Rs.${ad.price})</label>).join("") + </div> : "";
-html += <div class="card"><div class="card-top"><div class="item-info"><h3>${item.name}</h3>${item.desc ? ${item.desc} : ""}<div class="item-price">Rs. ${cfg.price}</div>${sizeHtml}</div><div class="qty-wrap"><button class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button><span class="qty-num">${qty}</span><button class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button></div></div>${addonHtml}</div>;
+var cfg = getItemConfig(item);
+var inCart = cart.find(function(c) { return c.key === cfg.key; });
+var qty = inCart ? inCart.qty : 0;
+var sizeHtml = "";
+if (item.sizes) {
+sizeHtml = '';
+Object.keys(item.sizes).forEach(function(s) {
+var isSel = (selectedSizes[item.id] || "S") === s;
+sizeHtml += '' + s + ': Rs.' + item.sizes[s] + '';
 });
-list.innerHTML = html || "कुनै परिकार भेटिएन।";
+sizeHtml += '';
+}
+var addonHtml = "";
+if (item.addons) {
+addonHtml = '';
+item.addons.forEach(function(ad, idx) {
+var chk = selectedAddons[item.id + "_" + idx] ? "checked" : "";
+addonHtml += '<input type="checkbox" ' + chk + ' onchange="toggleAddon(' + item.id + ', ' + idx + ')"> ' + ad.name + ' (+Rs.' + ad.price + ')';
+});
+addonHtml += '';
+}
+html += '' + item.name + '' +
+(item.desc ? '' + item.desc + '' : '') +
+'Rs. ' + cfg.price + '' + sizeHtml +
+'' +
+'-' +
+'' + qty + '' +
+'+' +
+'' + addonHtml + '';
+});
+list.innerHTML = html || 'कुनै परिकार भेटिएन।';
 }
 function updateBar() {
-const bar = document.getElementById("cart-bar");
-const count = cart.reduce((s, i) => s + i.qty, 0);
-const sub = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+var bar = document.getElementById("cart-bar");
+var count = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+var sub = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
 bar.style.display = count > 0 ? "block" : "none";
-document.getElementById("bar-total").innerText = Rs. ${sub};
-document.getElementById("bar-count").innerText = ${count} items selected;
+document.getElementById("bar-total").innerText = "Rs. " + sub;
+document.getElementById("bar-count").innerText = count + " items selected";
 }
 function calcDeliveryCharge(subtotal, km) {
 if (km === null) return { fee: 0, label: "GPS जाँच्नुहोस्" };
-if (km <= 2) return subtotal >= 500 ? { fee: 0, label: ${km.toFixed(1)} km (Free) } : { fee: 50, label: ${km.toFixed(1)} km };
-if (km <= 3) return subtotal >= 1000 ? { fee: 0, label: ${km.toFixed(1)} km (Free) } : { fee: 50, label: ${km.toFixed(1)} km };
-if (km <= 4) return subtotal >= 1500 ? { fee: 0, label: ${km.toFixed(1)} km (Free) } : { fee: 100, label: ${km.toFixed(1)} km };
-return { fee: 100, label: ${km.toFixed(1)} km (4km+ Call/Confirm) };
+if (km <= 2) return subtotal >= 500 ? { fee: 0, label: km.toFixed(1) + " km (Free)" } : { fee: 50, label: km.toFixed(1) + " km" };
+if (km <= 3) return subtotal >= 1000 ? { fee: 0, label: km.toFixed(1) + " km (Free)" } : { fee: 50, label: km.toFixed(1) + " km" };
+if (km <= 4) return subtotal >= 1500 ? { fee: 0, label: km.toFixed(1) + " km (Free)" } : { fee: 100, label: km.toFixed(1) + " km" };
+return { fee: 100, label: km.toFixed(1) + " km (4km+ Call/Confirm)" };
 }
 function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
-const R = 6371;
-const dLat = (lat2 - lat1) * Math.PI / 180;
-const dLon = (lon2 - lon1) * Math.PI / 180;
-const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
-return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))) * 1.25;
+var R = 6371;
+var dLat = (lat2 - lat1) * Math.PI / 180;
+var dLon = (lon2 - lon1) * Math.PI / 180;
+var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+Math.sin(dLon / 2) * Math.sin(dLon / 2);
+return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))) * 1.25;
 }
 function detectLocation() {
-const statusEl = document.getElementById("gps-status");
+var statusEl = document.getElementById("gps-status");
 if (!navigator.geolocation) { statusEl.innerText = "❌ तपाईँको फोनमा GPS सपोर्ट गरेन।"; return; }
 statusEl.innerText = "⏳ लोकेसन पत्ता लगाउँदै छ...";
-navigator.geolocation.getCurrentPosition(pos => {
+navigator.geolocation.getCurrentPosition(function(pos) {
 userLat = pos.coords.latitude;
 userLng = pos.coords.longitude;
 distanceKm = getDistanceFromLatLonInKm(SHOP_LAT, SHOP_LNG, userLat, userLng);
-statusEl.innerText = ✅ लोकेसन भेटियो! भगवान चोकबाट करिब ${distanceKm.toFixed(1)} km टाढा।;
+statusEl.innerText = "✅ लोकेसन भेटियो! भगवान चोकबाट करिब " + distanceKm.toFixed(1) + " km टाढा।";
 renderCheckout();
-}, () => {
+}, function() {
 statusEl.innerText = "⚠️ कृपया फोनको Location (GPS) अन गरेर Allow थिच्नुहोस्।";
 });
 }
 function openCheckout() { document.getElementById("checkout-modal").style.display = "flex"; renderCheckout(); }
 function closeCheckout() { document.getElementById("checkout-modal").style.display = "none"; }
 function renderCheckout() {
-document.getElementById("cart-items-list").innerHTML = cart.map(c => <div class="cart-item-row"><span>${c.key} × ${c.qty}</span><b>Rs. ${c.price * c.qty}</b></div>).join("");
-const sub = cart.reduce((s, i) => s + (i.price * i.qty), 0);
-const del = calcDeliveryCharge(sub, distanceKm);
-document.getElementById("bill-sub").innerText = Rs. ${sub};
+document.getElementById("cart-items-list").innerHTML = cart.map(function(c) {
+return '' + c.key + ' × ' + c.qty + 'Rs. ' + (c.price * c.qty) + '';
+}).join("");
+var sub = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
+var del = calcDeliveryCharge(sub, distanceKm);
+document.getElementById("bill-sub").innerText = "Rs. " + sub;
 document.getElementById("bill-dist").innerText = del.label;
-document.getElementById("bill-del").innerText = Rs. ${del.fee};
-document.getElementById("bill-grand").innerText = Rs. ${sub + del.fee};
+document.getElementById("bill-del").innerText = "Rs. " + del.fee;
+document.getElementById("bill-grand").innerText = "Rs. " + (sub + del.fee);
 }
 function sendFoodOrder() {
-const name = document.getElementById("cust-name").value.trim();
-const addr = document.getElementById("cust-addr").value.trim();
-const note = document.getElementById("cust-note").value.trim();
+var name = document.getElementById("cust-name").value.trim();
+var addr = document.getElementById("cust-addr").value.trim();
+var note = document.getElementById("cust-note").value.trim();
 if (!name || !addr) { alert("कृपया आफ्नो नाम र टोल/चिनारी लेख्नुहोस्!"); return; }
-const sub = cart.reduce((s, i) => s + (i.price * i.qty), 0);
-const del = calcDeliveryCharge(sub, distanceKm);
-let msg = *🍔 NEW ORDER - HELLO BURGER*\n\n;
-cart.forEach(c => { msg += • ${c.key} x ${c.qty} = Rs. ${c.price * c.qty}\n; });
-msg += \n*Item Total:* Rs. ${sub}\n*Delivery (${del.label}):* Rs. ${del.fee}\n*GRAND TOTAL: Rs. ${sub + del.fee}*\n------------------------\n*Name:* ${name}\n*Address:* ${addr}\n;
-if (note) msg += *Note:* ${note}\n;
-window.open("wa.me" + ORDER_WA + "?text=" + encodeURIComponent(msg), "_blank");
+var sub = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
+var del = calcDeliveryCharge(sub, distanceKm);
+var msg = "🍔 NEW ORDER - HELLO BURGER\n\n";
+cart.forEach(function(c) { msg += "• " + c.key + " x " + c.qty + " = Rs. " + (c.price * c.qty) + "\n"; });
+msg += "\nItem Total: Rs. " + sub + "\nDelivery (" + del.label + "): Rs. " + del.fee + "\nGRAND TOTAL: Rs. " + (sub + del.fee) + "\n------------------------\nName: " + name + "\nAddress: " + addr + "\n";
+if (note) msg += "Note: " + note + "\n";
+var waUrl = "https://" + "wa.me/" + ORDER_WA + "?text=" + encodeURIComponent(msg);
+window.open(waUrl, "_blank");
 }
 function sendLocationOnly() {
-const name = document.getElementById("cust-name").value.trim() || "Customer";
-const addr = document.getElementById("cust-addr").value.trim() || "";
+var name = document.getElementById("cust-name").value.trim() || "Customer";
+var addr = document.getElementById("cust-addr").value.trim() || "";
 if (userLat && userLng) {
-const mapUrl = "google.com" + userLat + "," + userLng;
-const msg = *📍 DELIVERY LOCATION - HELLO BURGER*\n*Customer:* ${name}\n*Landmark:* ${addr}\n*Distance:* ~${distanceKm.toFixed(1)} km\n*Google Map:* ${mapUrl};
-window.open("wa.me" + LOCATION_WA + "?text=" + encodeURIComponent(msg), "_blank");
+var mapUrl = "https://" + "google.com" + userLat + "," + userLng;
+var msg = "📍 DELIVERY LOCATION - HELLO BURGER\nCustomer: " + name + "\nLandmark: " + addr + "\nDistance: ~" + distanceKm.toFixed(1) + " km\nGoogle Map: " + mapUrl;
+var waUrl = "https://" + "wa.me/" + LOCATION_WA + "?text=" + encodeURIComponent(msg);
+window.open(waUrl, "_blank");
 } else {
 alert("कृपया पहिला माथिको निलो 'मेरो लाइभ लोकेसन जाँच्नुहोस्' बटन थिच्नुहोस्!");
 }
@@ -332,3 +369,5 @@ alert("कृपया पहिला माथिको निलो 'मे�
 checkShopTime();
 initCategories();
 renderMenu();
+
+
