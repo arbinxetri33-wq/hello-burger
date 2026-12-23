@@ -4,364 +4,550 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hello Burger - Order Online</title>
+<meta name="theme-color" content="#991b1b">
+<title>Hello Burger | Order Online</title>
 <style>
+:root{--red:#a51e22;--dark:#171717;--bg:#f7f7f7;--white:#fff;--muted:#777;--green:#16834a}
 *{box-sizing:border-box}
-body{margin:0;background:#f7f3ee;color:#29201c;font-family:Arial,sans-serif}
-header{background:#8e1717;color:white;padding:24px 16px}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0}
-main{max-width:1000px;margin:auto;padding:15px}
-.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
-.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
-.tabs button{border:0;border-radius:25px;padding:10px 15px;white-space:nowrap;background:white}
-.tabs button.active{background:#941d1d;color:white}
-.notice{background:#fff0e6;padding:13px;border-radius:10px;font-size:13px}
-h2{font-size:20px;margin-top:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.item{background:white;border:1px solid #eee;border-radius:14px;padding:13px}
-.item h3{margin:0 0 8px;font-size:16px}
-.price{color:#941d1d;font-weight:bold}
-.desc{font-size:12px;color:#777;margin:7px 0}
-select{padding:9px;border:1px solid #ddd;border-radius:8px}
-.add,.checkout{background:#941d1d;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
-.add{margin-top:10px;width:100%}
-.cart{position:fixed;bottom:0;background:white;padding:12px;width:100%;box-shadow:0 0 12px #aaa;display:flex;justify-content:space-between;align-items:center}
-.checkout{font-size:15px}
-#panel{display:none;position:fixed;inset:0;background:#0009;z-index:5;overflow:auto}
-.sheet{background:#fffaf5;max-width:650px;margin:25px auto;padding:18px;border-radius:18px}
-.sheet input,.sheet textarea,.sheet select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:5px 0 12px;font-size:15px}
-.line{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:10px 0;gap:8px}
-.qty button{padding:5px 10px}
-.total{font-size:20px;font-weight:bold;color:#941d1d}
-.send{width:100%;padding:14px;border:0;border-radius:10px;background:#16834b;color:white;font-weight:bold;margin-top:10px;font-size:15px}
-.close{float:right;border:0;padding:8px 13px;border-radius:8px}
-small{color:#777}
-@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:10px}.item h3{font-size:14px}}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
+header{background:var(--red);color:white;padding:17px 15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0002}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:23px;font-weight:900;letter-spacing:.5px}
+.logo small{display:block;font-size:10px;letter-spacing:3px}
+.head button{background:white;color:var(--red)}
+main{max-width:1100px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#771316,#c52c30);color:white;border-radius:18px;padding:25px 20px;margin-bottom:18px}
+.hero h1{font-size:29px;margin:0 0 8px}
+.hero p{margin:0;opacity:.9}
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;background:white;margin:12px 0}
+.categories{display:flex;gap:8px;overflow:auto;padding:5px 0 13px}
+.categories button{white-space:nowrap;background:white;border:1px solid #ddd}
+.categories button.active{background:var(--red);color:white;border-color:var(--red)}
+.section-title{font-size:21px;margin:12px 0}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food{background:white;border-radius:15px;overflow:hidden;box-shadow:0 2px 9px #0000000a}
+.food img{width:100%;height:135px;object-fit:cover;background:#eee}
+.food-info{padding:11px}
+.food h3{margin:0 0 6px;font-size:16px}
+.food p{font-size:12px;color:var(--muted);margin:0 0 8px;min-height:28px}
+.price{font-weight:900;color:var(--red);font-size:17px}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.add{background:var(--red);color:white;padding:9px 12px}
+.disabled{background:#aaa!important;cursor:not-allowed}
+.panel{background:white;padding:16px;border-radius:15px;margin:16px 0;box-shadow:0 2px 10px #0000000a}
+.panel h2{margin:0 0 12px;font-size:20px}
+.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:5px 0 10px;background:white}
+label{font-size:13px;font-weight:bold}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1;min-width:0}
+.primary{background:var(--red);color:white}
+.secondary{background:#eee;color:#222}
+.green{background:var(--green);color:white}
+.danger{background:#fee2e2;color:#991b1b}
+.cart-line{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0;align-items:center}
+.cart-line small{display:block;color:var(--muted);margin-top:4px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{padding:5px 10px;background:#eee}
+.total{font-size:19px;font-weight:900;display:flex;justify-content:space-between;margin:13px 0}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:#eee}
+.tabs button.active{background:var(--red);color:white}
+.admin-card{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
+.admin-card h3{margin:0 0 5px}
+.status{font-size:12px;padding:5px 8px;border-radius:20px;background:#eee;display:inline-block}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+hr{border:0;border-top:1px solid #eee;margin:14px 0}
+@media(min-width:700px){
+ .menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .food img{height:180px}
+ .hero h1{font-size:38px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🍔 HELLO BURGER</h1>
-<p>Bhagwan Chowk, Birtamode, Jhapa</p>
-<p>Good Food. Great Mood!</p>
+ <div class="head">
+  <div class="logo">🍔 HELLO BURGER<small>FRESH • TASTY • FAST</small></div>
+  <button onclick="showCart()">🛒 Cart <span id="cartCount">0</span></button>
+ </div>
 </header>
 
 <main>
-<input class="search" id="search" placeholder="Search Burger, Pizza, Combo...">
-<div class="tabs" id="tabs"></div>
-<div class="notice">
-🧀 Burger/Roll Cheese + Rs.50 | 🍟 Fries + Rs.100<br>
-Pizza Cheese + Rs.150 | Pizza Fries + Rs.100
-</div>
-<div id="menu"></div>
+ <section id="shopView">
+  <div class="hero">
+   <h1>Hungry? We've got you!</h1>
+   <p>Fresh food. Great taste. Order online from Hello Burger.</p>
+  </div>
+
+  <input id="search" class="search" placeholder="🔍 Search burgers, pizza, rolls..." oninput="renderMenu()">
+
+  <div class="row">
+   <div>
+    <label>Select Branch</label>
+    <select id="customerBranch" class="field" onchange="renderMenu()">
+     <option value="Hello Burger 1">Hello Burger 1</option>
+     <option value="Hello Burger 2">Hello Burger 2</option>
+     <option value="Hello Burger 3">Hello Burger 3</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="categories" id="categories"></div>
+  <h2 class="section-title">Our Menu</h2>
+  <div class="menu" id="menu"></div>
+
+  <section class="panel" id="cartPanel">
+   <h2>🛒 Your Cart</h2>
+   <div id="cartItems"></div>
+   <div class="total"><span>Subtotal</span><span id="subtotal">Rs 0</span></div>
+   <hr>
+   <h2>Delivery Details</h2>
+   <label>Your Name</label>
+   <input id="customerName" class="field" placeholder="Enter your name">
+   <label>Phone Number</label>
+   <input id="customerPhone" class="field" type="tel" placeholder="98XXXXXXXX">
+   <label>Order Type</label>
+   <select id="orderType" class="field" onchange="toggleAddress()">
+    <option value="Delivery">Home Delivery</option>
+    <option value="Pickup">Self Pickup</option>
+   </select>
+   <div id="addressArea">
+    <label>Delivery Address</label>
+    <textarea id="customerAddress" class="field" rows="2" placeholder="Your full delivery address"></textarea>
+    <label>Delivery Distance (km) — if known</label>
+    <input id="distance" class="field" type="number" min="0" step=".1" placeholder="Enter distance in km">
+    <p class="muted">Delivery fee is set by the branch. Confirm the actual fee before launch.</p>
+    <button class="secondary" style="width:100%" onclick="sendLocation()">📍 Share my location with Rider</button>
+   </div>
+   <label>Special Instructions</label>
+   <textarea id="instructions" class="field" rows="2" placeholder="Less spicy, no onion, sauce separate..."></textarea>
+   <div class="total"><span>Grand Total</span><span id="grandTotal">Rs 0</span></div>
+   <button class="primary" style="width:100%;padding:15px" onclick="placeOrder()">📲 ORDER ON WHATSAPP</button>
+   <p class="muted">Your WhatsApp will open. Please press Send to submit your order.</p>
+  </section>
+ </section>
+
+ <section id="adminView" class="hidden">
+  <div class="panel">
+   <div class="row">
+    <h2>⚙️ Hello Burger Admin</h2>
+    <button class="danger" onclick="logout()">Logout</button>
+   </div>
+   <p class="muted" id="adminEmail"></p>
+   <div class="tabs">
+    <button class="active" onclick="adminTab('dashboard',this)">Dashboard</button>
+    <button onclick="adminTab('foods',this)">Menu</button>
+    <button onclick="adminTab('orders',this)">Orders</button>
+    <button onclick="adminTab('branches',this)">Branches</button>
+   </div>
+   <div id="adminContent"></div>
+  </div>
+ </section>
 </main>
 
-<div class="cart">
-<div><b id="count">0 Items</b><br><small id="amount">Rs. 0</small></div>
-<button class="checkout" onclick="openCart()">VIEW CART →</button>
-</div>
+<footer>
+ © <span id="year"></span> Hello Burger. All rights reserved.
+<br>Made with ❤️ for Hello Burger.
+</footer>
 
-<div id="panel">
-<div class="sheet">
-<button class="close" onclick="closeCart()">✕ Close</button>
-<h2>Your Order</h2>
-<div id="cartItems"></div>
-
-<h3>Customer Details</h3>
-<input id="name" placeholder="Your Name">
-<input id="phone" placeholder="Mobile Number" inputmode="tel">
-
-<label>Order Type</label>
-<select id="type" onchange="totals()">
-<option value="delivery">Home Delivery</option>
-<option value="pickup">Self Pickup</option>
-</select>
-
-<div id="addressBox">
-<input id="address" placeholder="Address / Nearby Landmark">
-<button onclick="gpsLocation()">📍 Use GPS Location</button>
-<p id="gpsText"><small>GPS location is optional.</small></p>
-
-<label>Distance from Bhagwan Chowk</label>
-<select id="distance" onchange="totals()">
-<option value="2">Within 2 KM</option>
-<option value="3">2-3 KM</option>
-<option value="4">3-4 KM</option>
-<option value="5">More than 4 KM</option>
-</select>
-</div>
-
-<label>Payment</label>
-<select id="payment">
-<option>Cash on Delivery</option>
-<option>QR Payment (Confirm with Shop)</option>
-</select>
-
-<label>Special Instructions</label>
-<textarea id="notes" placeholder="Less spicy, no onion, sauce separate..."></textarea>
-
-<div id="bill"></div>
-
-<button class="send" onclick="sendOrder()">ORDER ON HELLO BURGER WHATSAPP</button>
-<button class="send" onclick="sendRider()">SEND TO RIDER WHATSAPP</button>
-<p><small>Orders accepted from 10 AM to 8 PM Nepal time. WhatsApp opens with your order; press Send to confirm.</small></p>
-</div>
-</div>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-const SHOP="9816087592";
-const RIDER="9705903404";
+/* ==========================================
+   1. HELLO BURGER SETTINGS
+========================================== */
+const ORDER_WHATSAPP = "9816087592";
+const RIDER_WHATSAPP = "9705903404";
 
-const products=[
-["Combos","Basic Burger Combo",349,"Egg Burger + Fries + Cold Drink"],
-["Combos","Chicken Combo",359,"Crunchy Chicken Burger + Fries + Cold Drink"],
-["Combos","Cheese Combo",429,"Creamy / Paneer Burger + Fries + Cold Drink"],
-["Combos","Spicy Combo",429,"H.B Spicy Burger + Fries + Cold Drink"],
-["Combos","Small Pizza Combo",699,"Small Pizza + Fries + Cold Drink"],
-["Combos","Medium Pizza Combo",899,"Medium Pizza + Fries + 2 Cold Drinks"],
-["Combos","Pizza Party Combo",1199,"Large Pizza + 2 Fries + 3 Cold Drinks"],
-["Combos","Wings Combo",449,"B.B.Q Wings + Fries + Cold Drink"],
-["Combos","Spicy Wings Combo",499,"Peri Peri Wings + Fries + 2 Cold Drinks"],
-["Combos","Burger Shake Combo",399,"Egg / Chicken Burger + Fries + Milk Shake"],
-["Combos","Snack Shake Combo",299,"Fries + Milk Shake"],
+/* Paste your Firebase Web App config here */
+const firebaseConfig = {
+ apiKey: "PASTE_API_KEY_HERE",
+ authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+ projectId: "PASTE_PROJECT_ID",
+ storageBucket: "PASTE_PROJECT_ID.appspot.com",
+ messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+ appId: "PASTE_APP_ID"
+};
 
-["Burgers","Egg Burger",200],
-["Burgers","Grilled Burger",250],
-["Burgers","Crunchy Chicken Burger",200],
-["Burgers","Creamy Burger",250],
-["Burgers","Crunchy B.B.Q",250],
-["Burgers","Chicken Tikka Burger",250],
-["Burgers","KFC Burger",250],
-["Burgers","Cheese Chicken Burger",300],
-["Burgers","H.B Spicy Burger",250],
-["Burgers","H.B Spicy Chicken Burger",250],
-["Burgers","Crunchy Paneer Burger",250],
-["Burgers","Crunchy Mushroom Burger",200],
-
-["Rolls","Double Egg Roll",200],
-["Rolls","Mushroom Roll",200],
-["Rolls","Chicken Tikka Roll",250],
-["Rolls","Paneer Roll",250],
-
-["Pizzas","Double Cheese Pizza",400,600,750],
-["Pizzas","Meat Lovers Pizza",550,700,900],
-["Pizzas","Chicken Tikka Pizza",500,650,800],
-["Pizzas","Pepperoni Pizza",500,650,800],
-["Pizzas","BBQ Chicken Pizza",500,650,800],
-["Pizzas","Mix Veg Pizza",550,700,900],
-["Pizzas","Mushroom Olive Pizza",450,650,800],
-["Pizzas","Paneer Tikka Pizza",500,650,800],
-
-["Wings","B.B.Q Wings",320],
-["Wings","Peri Peri Wings",320],
-["Wings","H.B Fried Wings",500],
-
-["Fries","Fries",200],
-["Fries","Cheese Fries",250],
-["Fries","Peri Peri Fries",250],
-
-["Ice Cream","Vanilla Ice Cream",200],
-["Ice Cream","Butterscotch Ice Cream",200],
-["Ice Cream","Chocolate Ice Cream",200],
-["Ice Cream","Strawberry Ice Cream",200],
-
-["Shakes","Vanilla Shake",200],
-["Shakes","Strawberry Shake",201],
-["Shakes","Chocolate Shake",200],
-
-["Coffee","Milk Coffee",150],
-["Coffee","Black Coffee",100]
+let db = null, auth = null, firebaseReady = false;
+let foods = [
+ {id:"demo1",name:"Hello Chicken Burger",category:"Burger",price:180,description:"Our classic chicken burger",image:"",available:true},
+ {id:"demo2",name:"Cheese Burger",category:"Burger",price:250,description:"Chicken burger with cheese",image:"",available:true},
+ {id:"demo3",name:"Chicken Roll",category:"Roll",price:150,description:"Fresh and tasty chicken roll",image:"",available:true},
+ {id:"demo4",name:"Chicken Pizza",category:"Pizza",price:500,description:"Delicious chicken pizza",image:"",available:true},
+ {id:"demo5",name:"French Fries",category:"Sides",price:150,description:"Crispy golden fries",image:"",available:true},
+ {id:"demo6",name:"Chicken Wings",category:"Sides",price:250,description:"Crispy chicken wings",image:"",available:true}
 ];
+let cart = [], activeCategory="All", ordersCache=[];
+let currentAdmin=null, currentTab="dashboard";
+const $=id=>document.getElementById(id);
+const money=n=>"Rs "+Number(n||0).toLocaleString("en-IN");
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const validConfig=()=>firebaseConfig.apiKey!=="PASTE_API_KEY_HERE"&&firebaseConfig.projectId!=="PASTE_PROJECT_ID";
 
-const cats=["All","Combos","Burgers","Rolls","Pizzas","Wings","Fries","Ice Cream","Shakes","Coffee"];
-let category="All",cart={},gps=null;
-
-function renderTabs(){
- document.getElementById("tabs").innerHTML=cats.map(c=>
- `<button class="${category===c?'active':''}" onclick="category='${c}';renderTabs();renderMenu()">${c}</button>`
- ).join("");
-}
-
-function renderMenu(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=products.filter(p=>
- (category==="All"||p[0]===category)&&p.join(" ").toLowerCase().includes(q)
- );
- let groups={};
- list.forEach(p=>(groups[p[0]]??=[]).push(p));
- document.getElementById("menu").innerHTML=Object.entries(groups).map(([cat,items])=>
- `<h2>${cat}</h2><div class="grid">${items.map(p=>productCard(p)).join("")}</div>`
- ).join("")||"<p>No items found.</p>";
-}
-
-function productCard(p){
- let pizza=p[0]==="Pizzas";
- let prices=pizza?
- `<select id="size${products.indexOf(p)}">
- <option value="0">Small - Rs.${p[2]}</option>
- <option value="1">Medium - Rs.${p[3]}</option>
- <option value="2">Large - Rs.${p[4]}</option>
- </select>`:"";
- return `<div class="item">
- <h3>${p[1]}</h3>
- <div class="price">${pizza?"From Rs."+p[2]:"Rs."+p[2]}</div>
- <div class="desc">${p[3]&&!pizza?p[3]:p[0]}</div>
- ${prices}
- <button class="add" onclick="add(${products.indexOf(p)})">+ ADD</button>
- </div>`;
-}
-
-function add(i){
- let p=products[i],size=null,price=p[2];
- if(p[0]==="Pizzas"){
- let s=Number(document.getElementById("size"+i).value);
- size=["Small","Medium","Large"][s];
- price=p[s+2];
+/* ==========================================
+   2. FIREBASE INITIALIZATION
+========================================== */
+try{
+ if(validConfig()){
+  firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();
+  db=firebase.firestore();
+  firebaseReady=true;
+  auth.onAuthStateChanged(user=>{
+   currentAdmin=user||null;
+   if(user){$("adminEmail").textContent=user.email||"";showAdmin();}
+   else if(!$("adminView").classList.contains("hidden"))showShop();
+  });
+  loadFoods();
  }
- let key=p[1]+(size?" "+size:"");
- if(!cart[key])cart[key]={name:p[1],price,size,qty:0,cheese:0,fries:0,category:p[0]};
- cart[key].qty++;
- update();
-}
+}catch(e){console.error("Firebase error:",e);}
 
-function update(){
- let n=Object.values(cart).reduce((a,x)=>a+x.qty,0);
- document.getElementById("count").innerText=n+" Items";
- document.getElementById("amount").innerText="Rs. "+subtotal();
-}
-function subtotal(){
- return Object.values(cart).reduce((a,x)=>a+(x.price+x.cheese+x.fries)*x.qty,0);
-}
-
-function openCart(){
- document.getElementById("panel").style.display="block";
- renderCart();
-}
-function closeCart(){document.getElementById("panel").style.display="none"}
-
-function qty(key,d){
- cart[key].qty+=d;
- if(cart[key].qty<=0)delete cart[key];
- update();
- renderCart();
-}
-
-function addon(key,kind,checked){
- cart[key][kind]=checked?(kind==="cheese"?(cart[key].category==="Pizzas"?150:50):100):0;
- renderCart();
-}
-
-function renderCart(){
- let html=Object.entries(cart).map(([k,x])=>
- `<div class="line">
- <div><b>${x.name} ${x.size||""}</b><br>
- <small>Rs.${x.price} each</small>
- ${["Burgers","Rolls","Pizzas"].includes(x.category)?`
- <br><label><input type="checkbox" ${x.cheese?"checked":""} onchange="addon('${k}','cheese',this.checked)"> Add Cheese (+Rs.${x.category==="Pizzas"?150:50})</label>
- <br><label><input type="checkbox" ${x.fries?"checked":""} onchange="addon('${k}','fries',this.checked)"> Add Fries (+Rs.100)</label>`:""}
- </div>
- <div>
- <b>Rs.${(x.price+x.cheese+x.fries)*x.qty}</b><br>
- <button onclick="qty('${k}',-1)">−</button>
- ${x.qty}
- <button onclick="qty('${k}',1)">+</button>
- </div></div>`
- ).join("");
- document.getElementById("cartItems").innerHTML=html||"Your cart is empty.";
- totals();
-}
-
-function delivery(){
- if(document.getElementById("type").value==="pickup")return 0;
- let d=gps?gps.distance:Number(document.getElementById("distance").value);
- let s=subtotal();
- if(d<=2)return s>=500?0:50;
- if(d<=3)return s>=1000?0:50;
- if(d<=4)return s>=1500?0:100;
- return null;
-}
-
-function totals(){
- let fee=delivery();
- document.getElementById("addressBox").style.display=
- document.getElementById("type").value==="pickup"?"none":"block";
- document.getElementById("bill").innerHTML=
- `<p>Food Subtotal: Rs.${subtotal()}</p>
- <p>Delivery: ${fee===null?"Confirm with shop":"Rs."+fee}</p>
- <p class="total">Total: Rs.${subtotal()+(fee||0)}</p>`;
-}
-
-function gpsLocation(){
- if(!navigator.geolocation){alert("GPS not supported");return}
- document.getElementById("gpsText").innerText="Getting location...";
- navigator.geolocation.getCurrentPosition(pos=>{
- let lat=pos.coords.latitude,lon=pos.coords.longitude;
- const baseLat=26.6478,baseLon=87.9945;
- const rad=x=>x*Math.PI/180;
- let a=Math.sin(rad(lat-baseLat)/2)**2+
- Math.cos(rad(baseLat))*Math.cos(rad(lat))*Math.sin(rad(lon-baseLon)/2)**2;
- gps={lat,lon,distance:6371*2*Math.asin(Math.sqrt(a))};
- document.getElementById("gpsText").innerText="Location captured. Approx "+gps.distance.toFixed(1)+" km";
- totals();
- },()=>alert("Allow GPS permission or choose distance manually."));
-}
-
-function isOpen(){
- let p=new Intl.DateTimeFormat("en-GB",{
- timeZone:"Asia/Kathmandu",hour:"2-digit",minute:"2-digit",hour12:false
- }).formatToParts(new Date());
- let h=Number(p.find(x=>x.type==="hour").value);
- let m=Number(p.find(x=>x.type==="minute").value);
- return h*60+m>=600&&h*60+m<1200;
-}
-
-function validate(){
- if(!Object.keys(cart).length){alert("Cart is empty");return false}
- let n=document.getElementById("name").value.trim();
- let p=document.getElementById("phone").value.trim();
- if(!n||!/^9[678]\d{8}$/.test(p)){alert("Enter name and valid Nepal mobile number");return false}
- if(document.getElementById("type").value==="delivery"&&!document.getElementById("address").value.trim()){
- alert("Enter delivery address");return false}
- if(delivery()===null){alert("Delivery beyond 4 KM needs shop confirmation");return false}
- if(!isOpen()){alert("Orders are open from 10 AM to 8 PM Nepal time");return false}
+function requireFirebase(){
+ if(!firebaseReady){alert("Firebase is not connected yet. Add your Firebase Web App config first.");return false}
  return true;
 }
 
-function orderMessage(){
- let name=document.getElementById("name").value.trim();
- let phone=document.getElementById("phone").value.trim();
- let type=document.getElementById("type").value;
- let address=type==="pickup"?"Self Pickup":document.getElementById("address").value;
- let lines=Object.values(cart).map(x=>
- `${x.name} ${x.size||""} x ${x.qty} = Rs.${(x.price+x.cheese+x.fries)*x.qty}`
- ).join("\n");
- let fee=delivery()||0;
- let total=subtotal()+fee;
- let loc=gps?`https://maps.google.com/?q=${gps.lat},${gps.lon}`:"Not shared";
- return {name,phone,type,address,lines,fee,total,loc};
+/* ==========================================
+   3. CUSTOMER MENU
+========================================== */
+function renderCategories(){
+ const cats=["All",...new Set(foods.map(f=>f.category).filter(Boolean))];
+ $("categories").innerHTML=cats.map((c,i)=>`
+  <button class="${activeCategory===c?"active":""}" onclick="chooseCategory(${i})">${safe(c)}</button>
+ `).join("");
+ window.categoryList=cats;
+}
+function chooseCategory(i){activeCategory=window.categoryList[i]||"All";renderMenu()}
+function renderMenu(){
+ renderCategories();
+ const q=$("search").value.toLowerCase();
+ const branch=$("customerBranch").value;
+ const list=foods.filter(f=>
+  (activeCategory==="All"||f.category===activeCategory)&&
+  (f.name+" "+(f.description||"")).toLowerCase().includes(q)&&
+  f.available!==false&&
+  (!f.branches||f.branches.length===0||f.branches.includes(branch))
+ );
+ $("menu").innerHTML=list.length?list.map(f=>`
+  <article class="food">
+   <img src="${safe(f.image||"https://placehold.co/600x400?text=Hello+Burger")}" alt="${safe(f.name)}" loading="lazy">
+   <div class="food-info">
+    <h3>${safe(f.name)}</h3>
+    <p>${safe(f.description||"Fresh and delicious.")}</p>
+    <div class="food-bottom">
+     <span class="price">${money(f.price)}</span>
+     <button class="add" onclick="addToCart('${safe(f.id)}')">+ Add</button>
+    </div>
+   </div>
+  </article>`).join(""):`<p>No food found. Please try another category.</p>`;
+}
+function addToCart(id){
+ const f=foods.find(x=>x.id===id);if(!f||f.available===false)return;
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({id:f.id,name:f.name,price:Number(f.price),qty:1});
+ renderCart();
+}
+function changeQty(id,delta){
+ const x=cart.find(i=>i.id===id);if(!x)return;
+ x.qty+=delta;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);
+ renderCart();
+}
+function subtotal(){return cart.reduce((s,x)=>s+x.price*x.qty,0)}
+function deliveryFee(){
+ if($("orderType").value==="Pickup")return 0;
+ const km=Number($("distance").value||0);
+ /* Set your actual delivery fee policy here before launch */
+ if(!km)return 0;
+ if(km<=2)return 30;
+ if(km<=3)return 40;
+ if(km<=4)return 50;
+ return 0;
+}
+function renderCart(){
+ $("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ $("cartItems").innerHTML=cart.length?cart.map(x=>`
+  <div class="cart-line">
+   <div><b>${safe(x.name)}</b><small>${money(x.price)} each</small></div>
+   <div class="qty">
+    <button onclick="changeQty('${safe(x.id)}',-1)">−</button>
+    ${x.qty}
+    <button onclick="changeQty('${safe(x.id)}',1)">+</button>
+   </div>
+  </div>`).join(""):`<p class="muted">Your cart is empty.</p>`;
+ $("subtotal").textContent=money(subtotal());
+ $("grandTotal").textContent=money(subtotal()+deliveryFee());
+}
+function showCart(){$("cartPanel").scrollIntoView({behavior:"smooth"})}
+function toggleAddress(){$("addressArea").classList.toggle("hidden",$("orderType").value==="Pickup");renderCart()}
+$("distance").addEventListener("input",renderCart);
+
+/* ==========================================
+   4. CUSTOMER LOCATION SHARING
+========================================== */
+function sendLocation(){
+ if(!navigator.geolocation){alert("Location is not supported by this browser.");return}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude,lon=pos.coords.longitude;
+  const map=`https://maps.google.com/?q=${lat},${lon}`;
+  const name=$("customerName").value||"Customer";
+  const phone=$("customerPhone").value||"Not provided";
+  const msg=`Hello Rider! My delivery location:\nName: ${name}\nPhone: ${phone}\nGoogle Maps: ${map}`;
+  window.open(`https://wa.me/977${RIDER_WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+ },()=>alert("Location permission was not granted. Please enter your address manually."),{enableHighAccuracy:true,timeout:12000});
 }
 
-function sendOrder(){
- if(!validate())return;
- let o=orderMessage();
- let msg=`HELLO BURGER ORDER\nCustomer: ${o.name}\nPhone: ${o.phone}\nType: ${o.type}\nAddress: ${o.address}\n\n${o.lines}\n\nDelivery: Rs.${o.fee}\nTOTAL: Rs.${o.total}\nPayment: ${document.getElementById("payment").value}\nNotes: ${document.getElementById("notes").value}\nLocation: ${o.loc}`;
- window.open("https://wa.me/977"+SHOP+"?text="+encodeURIComponent(msg),"_blank");
+/* ==========================================
+   5. PLACE ORDER
+========================================== */
+async function placeOrder(){
+ if(!cart.length){alert("Please add food to your cart.");return}
+ const name=$("customerName").value.trim();
+ const phone=$("customerPhone").value.trim();
+ const type=$("orderType").value;
+ const address=$("customerAddress").value.trim();
+ if(!name||!phone){alert("Please enter your name and phone number.");return}
+ if(!/^9[678]\d{8}$/.test(phone)){alert("Enter a valid 10-digit Nepal mobile number.");return}
+ if(type==="Delivery"&&!address){alert("Please enter your delivery address.");return}
+ const branch=$("customerBranch").value;
+ const fee=deliveryFee(),total=subtotal()+fee;
+ const order={
+  customerName:name,phone,type,address:type==="Delivery"?address:"",
+  instructions:$("instructions").value.trim(),
+  branch,items:cart.map(x=>({name:x.name,price:x.price,qty:x.qty})),
+  subtotal:subtotal(),deliveryFee:fee,total,
+  status:"Pending",createdAt:firebaseReady?firebase.firestore.FieldValue.serverTimestamp():new Date()
+ };
+ /* Save order in Firestore before opening WhatsApp */
+ if(firebaseReady){
+  try{await db.collection("orders").add(order)}
+  catch(e){alert("Order could not be saved. Please try again. "+e.message);return}
+ }
+ const lines=cart.map(x=>`${x.name} x ${x.qty} = Rs ${x.price*x.qty}`).join("\n");
+ const msg=`🍔 HELLO BURGER ORDER\n\nBranch: ${branch}\nName: ${name}\nPhone: ${phone}\nOrder Type: ${type}\n${type==="Delivery"?"Address: "+address:""}\n\nORDER:\n${lines}\n\nSubtotal: Rs ${subtotal()}\nDelivery Fee: Rs ${fee}\nTOTAL: Rs ${total}\n\nInstructions: ${order.instructions||"None"}\n\nPlease confirm this order.`;
+ window.open(`https://wa.me/977${ORDER_WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+ alert(firebaseReady?"Order record saved. Now press Send in WhatsApp.":"WhatsApp is opening. Firebase is not connected, so this order is not saved online.");
 }
 
-function sendRider(){
- if(!validate())return;
- let o=orderMessage();
- if(o.type==="pickup"){alert("This is a pickup order.");return}
- let msg=`HELLO BURGER DELIVERY\nCustomer: ${o.name}\nPhone: ${o.phone}\nAddress: ${o.address}\nCOD: Rs.${o.total}\nLocation: ${o.loc}`;
- window.open("https://wa.me/977"+RIDER+"?text="+encodeURIComponent(msg),"_blank");
+/* ==========================================
+   6. LOAD MENU FROM FIRESTORE
+========================================== */
+async function loadFoods(){
+ if(!firebaseReady)return;
+ try{
+  const snap=await db.collection("foods").get();
+  if(!snap.empty)foods=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderMenu();renderCart();
+ }catch(e){console.error("Menu load error:",e)}
 }
 
-document.getElementById("search").addEventListener("input",renderMenu);
-renderTabs();
-renderMenu();
-update();
+/* ==========================================
+   7. ADMIN LOGIN
+========================================== */
+function showAdminLogin(){
+ if(!requireFirebase())return;
+ const email=prompt("Admin email address:");
+ if(!email)return;
+ const password=prompt("Admin password:");
+ if(!password)return;
+ auth.signInWithEmailAndPassword(email.trim(),password)
+ .then(async cred=>{
+  const doc=await db.collection("admins").doc(cred.user.uid).get();
+  if(!doc.exists||!["admin","superadmin"].includes(doc.data().role)){
+   await auth.signOut();alert("This account does not have Admin permission.");return;
+  }
+  currentAdmin=cred.user;showAdmin();
+ }).catch(e=>alert("Login failed: "+e.message));
+}
+function logout(){if(auth)auth.signOut();showShop()}
+function showShop(){$("adminView").classList.add("hidden");$("shopView").classList.remove("hidden")}
+function showAdmin(){
+ $("shopView").classList.add("hidden");$("adminView").classList.remove("hidden");
+ $("adminEmail").textContent=currentAdmin?.email||"";
+ adminTab(currentTab);
+}
+
+/* ==========================================
+   8. ADMIN TABS
+========================================== */
+function adminTab(tab,btn){
+ currentTab=tab;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(!btn)document.querySelectorAll(".tabs button").forEach(b=>{if(b.textContent.toLowerCase().includes(tab))b.classList.add("active")});
+ if(tab==="dashboard")dashboard();
+ if(tab==="foods")foodAdmin();
+ if(tab==="orders")ordersAdmin();
+ if(tab==="branches")branchesAdmin();
+}
+async function dashboard(){
+ const box=$("adminContent");
+ box.innerHTML="<p>Loading dashboard...</p>";
+ try{
+  const snap=await db.collection("orders").get();
+  const arr=snap.docs.map(d=>d.data());
+  const today=new Date().toDateString();
+  const todays=arr.filter(o=>o.createdAt?.toDate?.().toDateString()===today);
+  const sales=todays.filter(o=>o.status!=="Cancelled").reduce((s,o)=>s+Number(o.total||0),0);
+  box.innerHTML=`
+   <div class="row">
+    <div class="admin-card"><small>Today's Orders</small><h2>${todays.length}</h2></div>
+    <div class="admin-card"><small>Today's Sales</small><h2>${money(sales)}</h2></div>
+   </div>
+   <div class="admin-card"><b>All Orders:</b> ${arr.length}</div>
+   <p class="muted">Sales exclude cancelled orders. Dashboard data comes from Firestore.</p>`;
+ }catch(e){box.innerHTML="Unable to load dashboard: "+safe(e.message)}
+}
+
+/* ==========================================
+   9. FOOD MANAGEMENT
+========================================== */
+function foodAdmin(){
+ $("adminContent").innerHTML=`
+  <h3>Add / Edit Food</h3>
+  <input id="fId" type="hidden">
+  <label>Food Name</label><input id="fName" class="field" placeholder="Food name">
+  <label>Category</label><input id="fCategory" class="field" placeholder="Burger, Pizza, Roll...">
+  <label>Price (Rs)</label><input id="fPrice" class="field" type="number" min="0" placeholder="Price">
+  <label>Description</label><textarea id="fDesc" class="field" placeholder="Food description"></textarea>
+  <label>Image URL</label><input id="fImage" class="field" placeholder="Paste image URL">
+  <label>Branch (leave blank for all branches)</label>
+  <input id="fBranch" class="field" placeholder="Hello Burger 1">
+  <button class="primary" onclick="saveFood()">Save Food</button>
+  <hr><h3>Current Menu</h3><div id="foodList">Loading...</div>`;
+ loadFoodList();
+}
+async function loadFoodList(){
+ try{
+  const snap=await db.collection("foods").get();
+  const arr=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(!arr.length){$("foodList").innerHTML="<p>No foods yet.</p>";return}
+  $("foodList").innerHTML=arr.map(f=>`
+   <div class="admin-card">
+    <b>${safe(f.name)}</b> — ${money(f.price)}
+    <span class="status">${f.available===false?"Out of stock":"Available"}</span>
+    <p class="muted">${safe(f.category||"")}</p>
+    <div class="row">
+     <button class="secondary" onclick="editFood('${safe(f.id)}')">Edit</button>
+     <button class="secondary" onclick="toggleFood('${safe(f.id)}',${f.available===false})">${f.available===false?"Make Available":"Out of Stock"}</button>
+     <button class="danger" onclick="deleteFood('${safe(f.id)}')">Delete</button>
+    </div>
+   </div>`).join("");
+ }catch(e){$("foodList").textContent=e.message}
+}
+async function saveFood(){
+ const id=$("fId").value;
+ const name=$("fName").value.trim(),category=$("fCategory").value.trim(),price=Number($("fPrice").value);
+ if(!name||!category||!Number.isFinite(price)||price<=0){alert("Enter food name, category and valid price.");return}
+ const branch=$("fBranch").value.trim();
+ const data={name,category,price,description:$("fDesc").value.trim(),image:$("fImage").value.trim(),available:true,branches:branch?[branch]:[]};
+ try{
+  if(id){
+   const old=await db.collection("foods").doc(id).get();
+   data.available=old.data()?.available!==false;
+   await db.collection("foods").doc(id).update(data);
+  }else await db.collection("foods").add(data);
+  alert("Food saved.");foodAdmin();await loadFoods();
+ }catch(e){alert("Save failed: "+e.message)}
+}
+async function editFood(id){
+ const d=await db.collection("foods").doc(id).get();if(!d.exists)return;
+ const f=d.data();
+ $("fId").value=id;$("fName").value=f.name||"";$("fCategory").value=f.category||"";
+ $("fPrice").value=f.price||"";$("fDesc").value=f.description||"";
+ $("fImage").value=f.image||"";$("fBranch").value=f.branches?.[0]||"";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+async function toggleFood(id,available){
+ await db.collection("foods").doc(id).update({available});
+ foodAdmin();await loadFoods();
+}
+async function deleteFood(id){
+ if(!confirm("Delete this food permanently?"))return;
+ await db.collection("foods").doc(id).delete();
+ foodAdmin();await loadFoods();
+}
+
+/* ==========================================
+   10. ORDER MANAGEMENT
+========================================== */
+async function ordersAdmin(){
+ const box=$("adminContent");box.innerHTML="Loading orders...";
+ try{
+  const snap=await db.collection("orders").orderBy("createdAt","desc").limit(100).get();
+  ordersCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  box.innerHTML=ordersCache.length?ordersCache.map(o=>`
+   <div class="admin-card">
+    <h3>${safe(o.customerName)} — ${money(o.total)}</h3>
+    <p class="muted">${safe(o.branch)} | ${safe(o.phone)} | ${safe(o.type)}</p>
+    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+i.qty).join("<br>")}</p>
+    <p><b>Address:</b> ${safe(o.address||"Pickup")}</p>
+    <p><b>Status:</b> <span class="status">${safe(o.status||"Pending")}</span></p>
+    <select class="field" id="status_${safe(o.id)}">
+     ${["Pending","Accepted","Preparing","Ready","Completed","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+    </select>
+    <button class="primary" onclick="updateOrderStatus('${safe(o.id)}')">Update Status</button>
+   </div>`).join(""):"<p>No orders yet.</p>";
+ }catch(e){box.innerHTML="Order load failed: "+safe(e.message)}
+}
+async function updateOrderStatus(id){
+ const status=$("status_"+id).value;
+ try{await db.collection("orders").doc(id).update({status});alert("Order status updated.");ordersAdmin()}
+ catch(e){alert(e.message)}
+}
+
+/* ==========================================
+   11. BRANCH MANAGEMENT
+========================================== */
+async function branchesAdmin(){
+ const box=$("adminContent");box.innerHTML=`
+  <h3>Branch Settings</h3>
+  <p class="muted">The initial customer branch choices are Hello Burger 1, 2 and 3. You can change the list here.</p>
+  <input id="branchName" class="field" placeholder="New branch name">
+  <button class="primary" onclick="addBranch()">Add Branch</button>
+  <div id="branchList">Loading...</div>`;
+ try{
+  const d=await db.collection("settings").doc("branches").get();
+  const arr=d.exists?d.data().list:["Hello Burger 1","Hello Burger 2","Hello Burger 3"];
+  $("branchList").innerHTML=arr.map((b,i)=>`<div class="admin-card">${safe(b)} <button class="danger" onclick="removeBranch(${i})">Remove</button></div>`).join("");
+  window.branchData=arr;
+ }catch(e){$("branchList").textContent=e.message}
+}
+async function addBranch(){
+ const name=$("branchName").value.trim();if(!name)return;
+ const arr=window.branchData||[];
+ if(arr.includes(name)){alert("Branch already exists.");return}
+ arr.push(name);
+ await db.collection("settings").doc("branches").set({list:arr});
+ branchesAdmin();
+}
+async function removeBranch(i){
+ const arr=window.branchData||[];
+ if(arr.length<=1){alert("At least one branch is required.");return}
+ arr.splice(i,1);
+ await db.collection("settings").doc("branches").set({list:arr});
+ branchesAdmin();
+}
+
+/* ==========================================
+   12. INITIAL START
+========================================== */
+function openAdmin(){showAdminLogin()}
+$("year").textContent=new Date().getFullYear();
+renderMenu();renderCart();
 </script>
+
+<!-- Admin access button -->
+<div style="text-align:center;padding:0 0 20px">
+ <button class="secondary" onclick="openAdmin()">Admin Login</button>
+</div>
 </body>
 </html>
