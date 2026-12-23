@@ -1,371 +1,194 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#d92626">
-<title>Hello Burger - Bhagwan Chowk, Birtamode</title>
-<style>
-  :root { --primary: #d92626; --dark: #1f2937; --bg: #f3f4f6; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--dark); padding-bottom: 130px; }
-  .header { background: linear-gradient(135deg, #c81e1e, #ef4444); color: white; padding: 18px 16px 22px; border-radius: 0 0 22px 22px; box-shadow: 0 4px 15px rgba(217,38,38,0.25); }
-  .top-row { display: flex; justify-content: space-between; align-items: center; }
-  .brand h1 { font-size: 22px; font-weight: 900; }
-  .brand p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
-  .status-badge { padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.2); }
-  .status-open { background: #16a34a; color: white; }
-  .status-closed { background: #111827; color: #fca5a5; }
-  .promo-banner { background: rgba(0,0,0,0.2); margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-size: 12px; line-height: 1.4; }
-  .cat-bar { position: sticky; top: 0; z-index: 50; background: white; padding: 10px 12px; display: flex; gap: 8px; overflow-x: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-  .cat-btn { border: 1px solid #e5e7eb; background: #f9fafb; color: #374151; padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-  .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-  .container { max-width: 540px; margin: 0 auto; padding: 12px; }
-  .search-box { width: 100%; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 12px; font-size: 14px; margin-bottom: 12px; background: white; }
-  .section-title { font-size: 17px; font-weight: 800; margin: 18px 0 10px; color: #111827; }
-  .card { background: white; border-radius: 14px; padding: 13px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .item-info h3 { font-size: 15px; font-weight: 700; color: #111827; }
-  .item-desc { font-size: 12px; color: #6b7280; margin-top: 3px; }
-  .item-price { font-size: 14px; font-weight: 800; color: var(--primary); margin-top: 5px; }
-  .variant-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .var-chip { font-size: 11px; padding: 4px 9px; border-radius: 8px; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; font-weight: 600; }
-  .var-chip.selected { background: #fee2e2; border-color: var(--primary); color: var(--primary); }
-  .addon-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e5e7eb; font-size: 12px; }
-  .addon-label { display: flex; align-items: center; gap: 4px; cursor: pointer; color: #4b5563; }
-  .qty-wrap { display: flex; align-items: center; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 9px; height: 34px; }
-  .qty-btn { background: none; border: none; color: var(--primary); font-size: 18px; font-weight: 800; width: 30px; height: 100%; cursor: pointer; }
-  .qty-num { font-size: 14px; font-weight: 700; min-width: 22px; text-align: center; }
-  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 16px; box-shadow: 0 -4px 20px rgba(0,0,0,0.12); z-index: 90; display: none; }
-  .cart-bar-inner { max-width: 540px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-  .checkout-btn { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: flex-end; justify-content: center; }
-  .modal-content { background: white; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 20px 16px 28px; }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 14px; }
-  .close-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
-  .cart-item-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
-  .gps-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px; border-radius: 12px; margin: 12px 0; }
-  .gps-btn { width: 100%; background: #2563eb; color: white; border: none; padding: 10px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
-  .gps-status { font-size: 12px; margin-top: 8px; color: #1e40af; font-weight: 600; }
-  .input-field { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; margin-top: 8px; }
-  .bill-box { background: #f9fafb; padding: 12px; border-radius: 12px; margin-top: 12px; font-size: 13px; }
-  .bill-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
-  .bill-total { font-size: 16px; font-weight: 800; border-top: 1px solid #d1d5db; padding-top: 8px; margin-top: 6px; color: var(--primary); }
-  .action-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-  .wa-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-weight: 700; font-size: 14px; color: white; cursor: pointer; }
-  .btn-food { background: #16a34a; }
-  .btn-loc { background: #0d9488; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HELLO BURGER CAFE - Management</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    @import url('https://googleapis.com');
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 pb-24">
 
-<div class="header">
-  <div class="top-row">
-    <div class="brand">
-      <h1>🍔 HELLO BURGER</h1>
-      <p>📍 Bhagwan Chowk, Birtamode, Jhapa</p>
-    </div>
-    <div id="shop-status" class="status-badge">Checking...</div>
-  </div>
-  <div class="promo-banner">
-    ⏰ <b>Time:</b> 10:00 AM - 8:00 PM &nbsp;|&nbsp; 🛵 <b>Free Delivery:</b><br>
-    • 2km भित्र: रु. ५००+ मा फ्री (नत्र रु. ५०)<br>
-    • 3km भित्र: रु. १०००+ मा फ्री (नत्र रु. ५०)<br>
-    • 4km भित्र: रु. १५००+ मा फ्री (नत्र रु. १००)
-  </div>
-</div>
-
-<div class="cat-bar" id="cat-bar"></div>
-
-<div class="container">
-  <input type="text" class="search-box" id="search-input" placeholder="🔍 बर्गर, पिज्जा, रोल वा कम्बो खोज्नुहोस्..." onkeyup="renderMenu()">
-  <div id="menu-list"></div>
-</div>
-
-<div class="cart-bar" id="cart-bar">
-  <div class="cart-bar-inner">
-    <div>
-      <b id="bar-total" style="font-size:16px;display:block;">Rs. 0</b>
-      <span id="bar-count" style="font-size:12px;color:#6b7280;">0 items selected</span>
-    </div>
-    <button class="checkout-btn" onclick="openCheckout()">अर्डर हेर्नुहोस् ➔</button>
-  </div>
-</div>
-
-<div class="modal" id="checkout-modal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3>🛒 तपाईँको अर्डर विवरण</h3>
-      <button class="close-btn" onclick="closeCheckout()">✕</button>
-    </div>
-    <div id="cart-items-list"></div>
-    <div class="gps-box">
-      <button class="gps-btn" onclick="detectLocation()">📍 मेरो लाइभ लोकेसन र डेलिभरी चार्ज जाँच्नुहोस्</button>
-      <div class="gps-status" id="gps-status">डेलिभरी चार्ज हिसाब गर्न माथिको बटन थिच्नुहोस्।</div>
-    </div>
-    <input type="text" id="cust-name" class="input-field" placeholder="तपाईँको पूरा नाम *">
-    <input type="text" id="cust-addr" class="input-field" placeholder="टोल / घर नजिकको चिनारी (Landmark) *">
-    <input type="text" id="cust-note" class="input-field" placeholder="केही विशेष भन्नु छ? (जस्तै: पिरो कम/बढी)">
-    <div class="bill-box">
-      <div class="bill-row"><span>खानाको जम्मा रकम (Item Total):</span><span id="bill-sub">Rs. 0</span></div>
-      <div class="bill-row"><span>डेलिभरी चार्ज (<span id="bill-dist">GPS बाकी</span>):</span><span id="bill-del">Rs. 0</span></div>
-      <div class="bill-row bill-total"><span>कुल जम्मा (Grand Total):</span><span id="bill-grand">Rs. 0</span></div>
-    </div>
-    <div class="action-btns">
-      <button class="wa-btn btn-food" onclick="sendFoodOrder()">1️⃣ खानाको अर्डर पठाउनुहोस् (9816087592)</button>
-      <button class="wa-btn btn-loc" onclick="sendLocationOnly()">2️⃣ लाइभ लोकेसन पठाउनुहोस् (9705903404)</button>
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border-2 border-red-600">
+      <div class="bg-gradient-to-r from-red-600 to-red-700 p-6 text-center text-white">
+        <div class="text-4xl mb-2">🍔</div>
+        <h2 class="text-2xl font-extrabold tracking-tight">Hello Burger Login</h2>
+        <p class="text-xs text-red-100 mt-1">Birtamod, Jhapa • Daily Operations</p>
+      </div>
+      <div class="p-6">
+        <label for="pinInput" class="block text-sm font-bold text-slate-700 mb-2 text-center">
+          आफ्नो PIN हाल्नुहोस्:
+        </label>
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="4"
+          placeholder="••••"
+          autocomplete="off"
+          class="w-full text-center text-3xl tracking-[0.6em] font-extrabold py-3.5 px-4 border-2 border-slate-300 rounded-2xl focus:border-red-600 focus:ring-4 focus:ring-red-100 outline-none transition"
+        />
+        <p id="loginError" class="text-red-600 text-xs font-semibold text-center mt-2 hidden">
+          गलत PIN! कृपया फेरि प्रयास गर्नुहोस्।
+        </p>
+        <button
+          id="loginBtn"
+          type="button"
+          class="w-full mt-5 bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-red-200 transition text-base"
+        >
+          खोल्नुहोस् (Enter)
+        </button>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-var ORDER_WA = "9779816087592";
-var LOCATION_WA = "9779705903404";
-var SHOP_LAT = 26.6438;
-var SHOP_LNG = 87.9896;
+  <!-- SETTINGS / PIN MODAL (OWNER ONLY) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200 my-8">
+      <div class="bg-red-600 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-lg">⚙️ Settings & PIN व्यवस्थापन</h3>
+        <button onclick="closeSettings()" class="text-white/90 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div>
+          <h4 class="font-bold text-sm text-slate-800 border-b pb-1.5 mb-3">🔐 PIN परिवर्तन (4-Digit)</h4>
+          <div class="grid grid-cols-1 gap-3 text-sm">
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border">
+              <span class="font-semibold text-slate-700">Owner PIN:</span>
+              <input id="setOwnerPin" type="text" inputmode="numeric" maxlength="4" class="w-24 text-center font-bold border rounded-lg py-1.5 bg-white" />
+            </div>
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border">
+              <span class="font-semibold text-slate-700">Krishithok Staff PIN:</span>
+              <input id="setKrishiPin" type="text" inputmode="numeric" maxlength="4" class="w-24 text-center font-bold border rounded-lg py-1.5 bg-white" />
+            </div>
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border">
+              <span class="font-semibold text-slate-700">Bhagwan Chowk PIN:</span>
+              <input id="setBhagwanPin" type="text" inputmode="numeric" maxlength="4" class="w-24 text-center font-bold border rounded-lg py-1.5 bg-white" />
+            </div>
+          </div>
+        </div>
 
-var MENU = [
-  { id: 1, cat: "Combo Deals", name: "1. Basic Burger Combo", desc: "Egg Burger + Fries + Cold Drink", price: 349 },
-  { id: 2, cat: "Combo Deals", name: "2. Chicken Combo", desc: "Crunchy Chicken Burger + Fries + Cold Drink", price: 359 },
-  { id: 3, cat: "Combo Deals", name: "3. Cheese Combo", desc: "Creamy / Paneer Burger + Fries + Cold Drink", price: 429 },
-  { id: 4, cat: "Combo Deals", name: "4. Spicy Combo", desc: "H.B Spicy Burger + Fries + Cold Drink", price: 429 },
-  { id: 5, cat: "Combo Deals", name: "5. Small Pizza Combo", desc: "Small Pizza + Fries + Cold Drink", price: 699 },
-  { id: 6, cat: "Combo Deals", name: "6. Medium Pizza Combo", desc: "Medium Pizza + Fries + 2 Cold Drinks", price: 899 },
-  { id: 7, cat: "Combo Deals", name: "7. Pizza Party Combo", desc: "Large Pizza + 2 Fries + 3 Cold Drinks", price: 1199 },
-  { id: 8, cat: "Combo Deals", name: "8. Wings Combo", desc: "B.B.Q Wings + Fries + Cold Drink", price: 449 },
-  { id: 9, cat: "Combo Deals", name: "9. Spicy Wings Combo", desc: "Peri Peri Wings + Fries + 2 Cold Drinks", price: 499 },
-  { id: 10, cat: "Combo Deals", name: "10. Burger Shake Combo", desc: "Egg / Chicken Burger + Fries + Milk Shake", price: 399 },
-  { id: 11, cat: "Combo Deals", name: "11. Snack Shake Combo", desc: "Fries + Milk Shake", price: 299 },
-Use code with caution.
-{ id: 12, cat: "Burgers", name: "EGG. Burger", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 13, cat: "Burgers", name: "Grilled Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 14, cat: "Burgers", name: "Crunchy Chicken Burger", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 15, cat: "Burgers", name: "Creamy Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 16, cat: "Burgers", name: "Crunchy B.B.Q Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 17, cat: "Burgers", name: "KFC. Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 18, cat: "Burgers", name: "Chicken Tikka Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 19, cat: "Burgers", name: "H.B. Spicy Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 20, cat: "Burgers", name: "Crunchy Paneer Burger", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 21, cat: "Burgers", name: "Crunchy Mushroom Burger", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 22, cat: "Rolls", name: "Double Egg. Roll", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 23, cat: "Rolls", name: "Mushroom Roll", price: 200, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 24, cat: "Rolls", name: "Chicken Tikka Roll", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 25, cat: "Rolls", name: "Cheese Chicken Roll", price: 300, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 26, cat: "Rolls", name: "Paneer Roll", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 27, cat: "Rolls", name: "H.B Spicy Chicken Roll", price: 250, addons: [{name: "Add Cheese", price: 50}, {name: "Add Fries", price: 100}] },
-{ id: 28, cat: "Pizzas", name: "Double Cheese Pizza", sizes: {S: 400, M: 600, L: 750}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 29, cat: "Pizzas", name: "Meat Lovers Pizza", sizes: {S: 550, M: 700, L: 900}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 30, cat: "Pizzas", name: "Chicken Tikka Pizza", sizes: {S: 500, M: 650, L: 800}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 31, cat: "Pizzas", name: "Pepperoni Pizza", sizes: {S: 500, M: 650, L: 800}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 32, cat: "Pizzas", name: "BBQ Chicken Pizza", sizes: {S: 500, M: 650, L: 800}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 33, cat: "Pizzas", name: "Mix Veg Pizza", sizes: {S: 550, M: 700, L: 900}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 34, cat: "Pizzas", name: "Mushroom Olive Pizza", sizes: {S: 450, M: 650, L: 800}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 35, cat: "Pizzas", name: "Paneer Tikka Pizza", sizes: {S: 500, M: 650, L: 800}, addons: [{name: "Extra Cheese", price: 150}, {name: "Add Fries", price: 100}] },
-{ id: 36, cat: "Snacks & Wings", name: "Chicken Hotdog", price: 250 },
-{ id: 37, cat: "Snacks & Wings", name: "Paneer Hotdog", price: 250 },
-{ id: 38, cat: "Snacks & Wings", name: "Mushroom Hotdog", price: 250 },
-{ id: 39, cat: "Snacks & Wings", name: "B.B.Q. Wings", price: 320 },
-{ id: 40, cat: "Snacks & Wings", name: "Peri Peri Wings", price: 320 },
-{ id: 41, cat: "Snacks & Wings", name: "H.B Fried Wings", price: 300 },
-{ id: 42, cat: "Snacks & Wings", name: "Classic Corn Dog", price: 200 },
-{ id: 43, cat: "Snacks & Wings", name: "Potato Corn Dog", price: 250 },
-{ id: 44, cat: "Snacks & Wings", name: "French Fries", price: 200 },
-{ id: 45, cat: "Snacks & Wings", name: "Cheese Fries", price: 250 },
-{ id: 46, cat: "Snacks & Wings", name: "PeriPeri Fries", price: 250 },
-{ id: 47, cat: "Drinks & Ice Cream", name: "Strawberry Shake", price: 200 },
-{ id: 48, cat: "Drinks & Ice Cream", name: "Chocolate Shake", price: 200 },
-{ id: 49, cat: "Drinks & Ice Cream", name: "Vanilla Shake", price: 200 },
-{ id: 50, cat: "Drinks & Ice Cream", name: "Blueberry Shake", price: 200 },
-{ id: 51, cat: "Drinks & Ice Cream", name: "Milk Coffee", price: 150 },
-{ id: 52, cat: "Drinks & Ice Cream", name: "Black Coffee", price: 100 },
-{ id: 53, cat: "Drinks & Ice Cream", name: "Cold Drink (Coke / Fanta / Sprite)", price: 70 },
-{ id: 54, cat: "Drinks & Ice Cream", name: "Vanilla Ice Cream", price: 200 },
-{ id: 55, cat: "Drinks & Ice Cream", name: "Butterscotch Ice Cream", price: 200 },
-{ id: 56, cat: "Drinks & Ice Cream", name: "Chocolate Ice Cream", price: 200 },
-{ id: 57, cat: "Drinks & Ice Cream", name: "Strawberry Ice Cream", price: 200 }
-];
-var activeCat = "All";
-var selectedSizes = {};
-var selectedAddons = {};
-var cart = new Array();
-var userLat = null, userLng = null, distanceKm = null;
-function checkShopTime() {
-var now = new Date();
-var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-var npt = new Date(utc + (3600000 * 5.75));
-var hour = npt.getHours();
-var badge = document.getElementById("shop-status");
-if (hour >= 10 && hour < 20) {
-badge.innerText = "🟢 OPEN NOW";
-badge.className = "status-badge status-open";
-} else {
-badge.innerText = "🔴 CLOSED (10am-8pm)";
-badge.className = "status-badge status-closed";
-}
-}
-function initCategories() {
-var cats = ["All"];
-MENU.forEach(function(m) {
-if (cats.indexOf(m.cat) === -1) cats.push(m.cat);
-});
-var bar = document.getElementById("cat-bar");
-bar.innerHTML = cats.map(function(c) {
-return '' + c + '';
-}).join("");
-}
-function setCat(cat) { activeCat = cat; initCategories(); renderMenu(); }
-function selectSize(id, size) { selectedSizes[id] = size; renderMenu(); }
-function toggleAddon(id, idx) { var key = id + "_" + idx; selectedAddons[key] = !selectedAddons[key]; renderMenu(); }
-function getItemConfig(item) {
-var size = item.sizes ? (selectedSizes[item.id] || "S") : null;
-var price = item.sizes ? item.sizes[size] : item.price;
-var addonNames = new Array();
-if (item.addons) {
-item.addons.forEach(function(ad, idx) {
-if (selectedAddons[item.id + "_" + idx]) {
-price += ad.price;
-addonNames.push(ad.name);
-}
-});
-}
-var label = item.name + (size ? " (" + size + ")" : "") + (addonNames.length ? " [+" + addonNames.join(", ") + "]" : "");
-return { key: label, price: price };
-}
-function updateCart(id, delta) {
-var item = MENU.find(function(m) { return m.id === id; });
-var cfg = getItemConfig(item);
-var existing = cart.find(function(c) { return c.key === cfg.key; });
-if (existing) {
-existing.qty += delta;
-if (existing.qty <= 0) cart = cart.filter(function(c) { return c.key !== cfg.key; });
-} else if (delta > 0) {
-cart.push({ key: cfg.key, price: cfg.price, qty: 1 });
-}
-renderMenu();
-updateBar();
-}
-function renderMenu() {
-var query = document.getElementById("search-input").value.toLowerCase();
-var list = document.getElementById("menu-list");
-var filtered = MENU.filter(function(m) {
-return (activeCat === "All" || m.cat === activeCat) && m.name.toLowerCase().indexOf(query) !== -1;
-});
-var html = "";
-var currentCat = "";
-filtered.forEach(function(item) {
-if (item.cat !== currentCat) {
-currentCat = item.cat;
-html += '🍽️ ' + currentCat + '';
-}
-var cfg = getItemConfig(item);
-var inCart = cart.find(function(c) { return c.key === cfg.key; });
-var qty = inCart ? inCart.qty : 0;
-var sizeHtml = "";
-if (item.sizes) {
-sizeHtml = '';
-Object.keys(item.sizes).forEach(function(s) {
-var isSel = (selectedSizes[item.id] || "S") === s;
-sizeHtml += '' + s + ': Rs.' + item.sizes[s] + '';
-});
-sizeHtml += '';
-}
-var addonHtml = "";
-if (item.addons) {
-addonHtml = '';
-item.addons.forEach(function(ad, idx) {
-var chk = selectedAddons[item.id + "_" + idx] ? "checked" : "";
-addonHtml += '<input type="checkbox" ' + chk + ' onchange="toggleAddon(' + item.id + ', ' + idx + ')"> ' + ad.name + ' (+Rs.' + ad.price + ')';
-});
-addonHtml += '';
-}
-html += '' + item.name + '' +
-(item.desc ? '' + item.desc + '' : '') +
-'Rs. ' + cfg.price + '' + sizeHtml +
-'' +
-'-' +
-'' + qty + '' +
-'+' +
-'' + addonHtml + '';
-});
-list.innerHTML = html || 'कुनै परिकार भेटिएन।';
-}
-function updateBar() {
-var bar = document.getElementById("cart-bar");
-var count = cart.reduce(function(s, i) { return s + i.qty; }, 0);
-var sub = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
-bar.style.display = count > 0 ? "block" : "none";
-document.getElementById("bar-total").innerText = "Rs. " + sub;
-document.getElementById("bar-count").innerText = count + " items selected";
-}
-function calcDeliveryCharge(subtotal, km) {
-if (km === null) return { fee: 0, label: "GPS जाँच्नुहोस्" };
-if (km <= 2) return subtotal >= 500 ? { fee: 0, label: km.toFixed(1) + " km (Free)" } : { fee: 50, label: km.toFixed(1) + " km" };
-if (km <= 3) return subtotal >= 1000 ? { fee: 0, label: km.toFixed(1) + " km (Free)" } : { fee: 50, label: km.toFixed(1) + " km" };
-if (km <= 4) return subtotal >= 1500 ? { fee: 0, label: km.toFixed(1) + " km (Free)" } : { fee: 100, label: km.toFixed(1) + " km" };
-return { fee: 100, label: km.toFixed(1) + " km (4km+ Call/Confirm)" };
-}
-function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
-var R = 6371;
-var dLat = (lat2 - lat1) * Math.PI / 180;
-var dLon = (lon2 - lon1) * Math.PI / 180;
-var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-Math.sin(dLon / 2) * Math.sin(dLon / 2);
-return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))) * 1.25;
-}
-function detectLocation() {
-var statusEl = document.getElementById("gps-status");
-if (!navigator.geolocation) { statusEl.innerText = "❌ तपाईँको फोनमा GPS सपोर्ट गरेन।"; return; }
-statusEl.innerText = "⏳ लोकेसन पत्ता लगाउँदै छ...";
-navigator.geolocation.getCurrentPosition(function(pos) {
-userLat = pos.coords.latitude;
-userLng = pos.coords.longitude;
-distanceKm = getDistanceFromLatLonInKm(SHOP_LAT, SHOP_LNG, userLat, userLng);
-statusEl.innerText = "✅ लोकेसन भेटियो! भगवान चोकबाट करिब " + distanceKm.toFixed(1) + " km टाढा।";
-renderCheckout();
-}, function() {
-statusEl.innerText = "⚠️ कृपया फोनको Location (GPS) अन गरेर Allow थिच्नुहोस्।";
-});
-}
-function openCheckout() { document.getElementById("checkout-modal").style.display = "flex"; renderCheckout(); }
-function closeCheckout() { document.getElementById("checkout-modal").style.display = "none"; }
-function renderCheckout() {
-document.getElementById("cart-items-list").innerHTML = cart.map(function(c) {
-return '' + c.key + ' × ' + c.qty + 'Rs. ' + (c.price * c.qty) + '';
-}).join("");
-var sub = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
-var del = calcDeliveryCharge(sub, distanceKm);
-document.getElementById("bill-sub").innerText = "Rs. " + sub;
-document.getElementById("bill-dist").innerText = del.label;
-document.getElementById("bill-del").innerText = "Rs. " + del.fee;
-document.getElementById("bill-grand").innerText = "Rs. " + (sub + del.fee);
-}
-function sendFoodOrder() {
-var name = document.getElementById("cust-name").value.trim();
-var addr = document.getElementById("cust-addr").value.trim();
-var note = document.getElementById("cust-note").value.trim();
-if (!name || !addr) { alert("कृपया आफ्नो नाम र टोल/चिनारी लेख्नुहोस्!"); return; }
-var sub = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
-var del = calcDeliveryCharge(sub, distanceKm);
-var msg = "🍔 NEW ORDER - HELLO BURGER\n\n";
-cart.forEach(function(c) { msg += "• " + c.key + " x " + c.qty + " = Rs. " + (c.price * c.qty) + "\n"; });
-msg += "\nItem Total: Rs. " + sub + "\nDelivery (" + del.label + "): Rs. " + del.fee + "\nGRAND TOTAL: Rs. " + (sub + del.fee) + "\n------------------------\nName: " + name + "\nAddress: " + addr + "\n";
-if (note) msg += "Note: " + note + "\n";
-var waUrl = "https" + "://wa.me/" + ORDER_WA + "?text=" + encodeURIComponent(msg);
-window.open(waUrl, "_blank");
-}
-function sendLocationOnly() {
-var name = document.getElementById("cust-name").value.trim() || "Customer";
-var addr = document.getElementById("cust-addr").value.trim() || "";
-if (userLat && userLng) {
-var mapUrl = "https" + "://google.com" + userLat + "," + userLng;
-var msg = "📍 DELIVERY LOCATION - HELLO BURGER\nCustomer: " + name + "\nLandmark: " + addr + "\nDistance: ~" + distanceKm.toFixed(1) + " km\nGoogle Map: " + mapUrl;
-var waUrl = "https" + "://wa.me/" + LOCATION_WA + "?text=" + encodeURIComponent(msg);
-window.open(waUrl, "_blank");
-} else {
-alert("कृपया पहिला माथिको निलो 'मेरो लाइभ लोकेसन जाँच्नुहोस्' बटन थिच्नुहोस्!");
-}
-}
-checkShopTime();
-initCategories();
-renderMenu();
+        <div>
+          <h4 class="font-bold text-sm text-slate-800 border-b pb-1.5 mb-3">🛵 ४ वटा Online Food App का नामहरू</h4>
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <div>
+              <label class="text-xs text-slate-500">App 1</label>
+              <input id="setApp1" type="text" class="w-full border rounded-lg px-2.5 py-1.5 font-semibold" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">App 2</label>
+              <input id="setApp2" type="text" class="w-full border rounded-lg px-2.5 py-1.5 font-semibold" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">App 3</label>
+              <input id="setApp3" type="text" class="w-full border rounded-lg px-2.5 py-1.5 font-semibold" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">App 4</label>
+              <input id="setApp4" type="text" class="w-full border rounded-lg px-2.5 py-1.5 font-semibold" />
+            </div>
+          </div>
+        </div>
+
+        <button onclick="saveSettings()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl shadow">
+          सेभ गर्नुहोस् (Save Settings)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD ITEM MODAL (OWNER ONLY) -->
+  <div id="addItemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-amber-400 text-slate-900 px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-extrabold text-base">➕ नयाँ सामान थप्नुहोस् (Add Item)</h3>
+        <button onclick="closeAddItemModal()" class="text-slate-800 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 text-sm">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Category (समूह)</label>
+          <select id="newItemCat" class="w-full border rounded-xl p-2.5 font-semibold bg-white"></select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">सामानको नाम (नेपाली / English)</label>
+          <input id="newItemName" type="text" placeholder="उदा: चिज / Cheese Slice" class="w-full border rounded-xl p-2.5" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">इकाई (Unit)</label>
+            <input id="newItemUnit" type="text" placeholder="kg / pkt / pcs" class="w-full border rounded-xl p-2.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">दर (Rate Rs.)</label>
+            <input id="newItemRate" type="number" placeholder="0" class="w-full border rounded-xl p-2.5" />
+          </div>
+        </div>
+        <button onclick="confirmAddItem()" class="w-full mt-2 bg-red-600 text-white font-bold py-3 rounded-xl shadow">
+          सामान जोड्नुहोस् (Add)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="appContainer" class="hidden max-w-xl mx-auto">
+    
+    <!-- TOP HEADER -->
+    <header class="bg-gradient-to-r from-red-600 via-red-600 to-red-700 text-white px-4 pt-3.5 pb-4 shadow-md sticky top-0 z-30">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">🍔</span>
+            <h1 class="font-extrabold text-lg tracking-tight leading-none">HELLO BURGER CAFE</h1>
+          </div>
+          <p class="text-[11px] text-amber-200 font-medium mt-1">Birtamod, Jhapa</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="roleBadge" class="bg-amber-400 text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+            Owner
+          </span>
+          <button id="settingsBtn" onclick="openSettings()" class="hidden bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-2.5 py-1 rounded-full border border-white/30">
+            ⚙️ PIN
+          </button>
+          <button onclick="logout()" class="bg-slate-900/30 hover:bg-slate-900/50 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+            🔒
+          </button>
+        </div>
+      </div>
+
+      <!-- Branch Selector & Nepali Date -->
+      <div class="mt-3 pt-2.5 border-t border-white/20 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 bg-white/15 rounded-xl px-2.5 py-1">
+          <span class="text-xs">📍</span>
+          <select id="branchSelect" onchange="changeBranch()" class="bg-transparent text-white font-bold text-xs outline-none cursor-pointer">
+            <option value="Krishithok" class="text-slate-900">Krishithok Branch</option>
+            <option value="Bhagwan Chowk" class="text-slate-900">Bhagwan Chowk Branch</option>
+          </select>
+        </div>
+        <div class="text-right">
+          <div id="nepaliDateDisplay" class="text-xs font-extrabold text-amber-300"></div>
+          <div id="englishDateDisplay" class="text-[10px] text-red-100"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- THREE MAIN TABS -->
+    <nav class="grid grid-cols-3 bg-white border-b border-slate-200 sticky top-[102px] z-20 shadow-sm">
