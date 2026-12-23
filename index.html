@@ -1,305 +1,384 @@
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hello Burger - Online Order | Birtamode</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #e23744;
-            --primary-dark: #cb202d;
-            --bg: #f4f5f7;
-            --card: #ffffff;
-            --text: #1c1c1c;
-            --muted: #696969;
-            --green: #24963f;
-            --blue: #007bff;
-            --border: #e8e8e8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 145px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hello Burger - Bhagwan Chowk, Birtamode</title>
+<meta name="theme-color" content="#d32f2f">
+<style>
+  :root {
+    --primary: #d32f2f;
+    --primary-dark: #b71c1c;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 110px; }
 
-        /* Header */
-        .header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 15px 16px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-        }
-        .header-top { display: flex; justify-content: space-between; align-items: center; }
-        .brand h1 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-        .brand p { font-size: 11px; opacity: 0.92; margin-top: 2px; }
-        .status-badge {
-            background: rgba(255,255,255,0.96);
-            color: var(--green);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .status-badge.closed { color: #d9534f; }
-        .dot { height: 7px; width: 7px; background-color: var(--green); border-radius: 50%; display: inline-block; }
-        .status-badge.closed .dot { background-color: #d9534f; }
+  /* Header */
+  .header { background: linear-gradient(135deg, #d32f2f, #9a0007); color: #fff; padding: 18px 16px 14px; position: sticky; top: 0; z-index: 50; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+  .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 600px; margin: 0 auto; }
+  .brand h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; display: flex; align-items: center; gap: 6px; }
+  .brand p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+  .status-badge { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 20px; background: rgba(255,255,255,0.18); backdrop-filter: blur(4px); }
+  .status-open { background: #16a34a; color: #fff; }
+  .status-closed { background: #111827; color: #fca5a5; }
 
-        /* Offer Banner */
-        .offer-bar {
-            background: #fff8e6;
-            color: #8a5300;
-            text-align: center;
-            padding: 7px 10px;
-            font-size: 11.5px;
-            font-weight: 600;
-            border-bottom: 1px solid #ffeeba;
-        }
+  /* Search & Promo */
+  .top-tools { max-width: 600px; margin: 12px auto 0; }
+  .search-box { width: 100%; padding: 10px 14px; border-radius: 10px; border: none; font-size: 14px; outline: none; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .promo-banner { background: #fff3cd; color: #856404; font-size: 12px; font-weight: 600; padding: 8px 12px; text-align: center; border-bottom: 1px solid #ffeeba; }
 
-        /* Sticky Search & Categories */
-        .sticky-nav {
-            background: white;
-            position: sticky;
-            top: 68px;
-            z-index: 90;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-            padding-top: 10px;
-        }
-        .search-box { padding: 0 14px 10px; }
-        .search-input {
-            width: 100%;
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: #f9f9f9;
-            font-size: 13px;
-            outline: none;
-        }
-        .search-input:focus { border-color: var(--primary); background: #fff; }
+  /* Category Tabs */
+  .cat-bar { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 104px; z-index: 40; scrollbar-width: none; }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  .cat-btn { white-space: nowrap; padding: 7px 14px; border-radius: 20px; border: 1px solid #e5e7eb; background: #f9fafb; color: #374151; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        .cat-tabs {
-            display: flex;
-            overflow-x: auto;
-            gap: 8px;
-            padding: 0 14px 10px;
-            scrollbar-width: none;
-        }
-        .cat-tabs::-webkit-scrollbar { display: none; }
-        .cat-btn {
-            white-space: nowrap;
-            padding: 6px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            background: white;
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 500;
-            cursor: pointer;
-        }
-        .cat-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            font-weight: 600;
-        }
+  /* Menu List */
+  .container { max-width: 600px; margin: 0 auto; padding: 12px 16px; }
+  .section-title { font-size: 16px; font-weight: 800; margin: 16px 0 10px; color: #111827; display: flex; align-items: center; gap: 6px; }
+  .item-card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; }
+  .item-info { flex: 1; }
+  .badge-best { display: inline-block; background: #fef2f2; color: #dc2626; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; border: 1px solid #fecaca; }
+  .item-name { font-size: 15px; font-weight: 700; color: #111827; }
+  .item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .item-price { font-size: 14px; font-weight: 800; color: var(--primary); margin-top: 6px; }
 
-        /* Main Container */
-        .container { max-width: 600px; margin: 0 auto; padding: 12px; }
-        .section-title {
-            font-size: 16px;
-            font-weight: 700;
-            margin: 16px 0 10px;
-            color: #222;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .section-note { font-size: 11px; color: var(--primary); font-weight: 500; }
+  .add-btn { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); font-weight: 800; font-size: 13px; padding: 7px 18px; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 4px rgba(211,47,47,0.1); }
+  .add-btn:active { transform: scale(0.96); }
 
-        /* Food Card */
-        .food-card {
-            background: var(--card);
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: 1px solid #f0f0f0;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .card-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .item-info { flex: 1; }
-        .veg-icon {
-            display: inline-block;
-            width: 12px; height: 12px;
-            border: 1.5px solid var(--green);
-            padding: 1.5px;
-            margin-right: 5px;
-            vertical-align: middle;
-        }
-        .veg-icon span { display: block; width: 100%; height: 100%; background: var(--green); border-radius: 50%; }
-        .nonveg-icon { border-color: var(--primary); }
-        .nonveg-icon span { background: var(--primary); }
+  /* Floating Cart Bar */
+  .cart-bar { position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 572px; margin: 0 auto; background: var(--green); color: #fff; padding: 14px 18px; border-radius: 14px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 6px 20px rgba(22,163,74,0.35); cursor: pointer; z-index: 60; }
+  .cart-bar-left { font-size: 14px; font-weight: 700; }
+  .cart-bar-sub { font-size: 11px; opacity: 0.9; font-weight: 500; }
+  .cart-bar-right { font-size: 15px; font-weight: 800; }
 
-        .item-name { font-size: 15px; font-weight: 600; color: var(--text); }
-        .item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
-        .item-price { font-size: 14px; font-weight: 700; color: #222; margin-top: 6px; }
+  /* Modal (Customization & Checkout) */
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100; align-items: flex-end; justify-content: center; }
+  .modal.show { display: flex; }
+  .modal-sheet { background: #fff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0; padding: 20px; max-height: 88vh; overflow-y: auto; animation: slideUp 0.25s ease; }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 14px; }
+  .modal-title { font-size: 17px; font-weight: 800; }
+  .close-btn { background: #f3f4f6; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: bold; cursor: pointer; }
 
-        /* Size Selector */
-        .size-group { display: flex; gap: 6px; margin-top: 8px; }
-        .size-pill {
-            padding: 4px 10px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            background: #fafafa;
-        }
-        .size-pill.selected {
-            border-color: var(--primary);
-            background: #fff0f1;
-            color: var(--primary);
-        }
+  .opt-group { margin-bottom: 14px; }
+  .opt-label { font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px; display: block; }
+  .opt-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 6px; cursor: pointer; }
+  .opt-row input { accent-color: var(--primary); width: 17px; height: 17px; }
 
-        /* Add-ons */
-        .addons-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed #eee;
-        }
-        .addon-label {
-            font-size: 11px;
-            color: #444;
-            background: #f8f9fa;
-            padding: 4px 8px;
-            border-radius: 6px;
-            border: 1px solid #e5e5e5;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-        }
+  /* Cart Items inside Checkout */
+  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #e5e7eb; }
+  .qty-ctrl { display: flex; align-items: center; gap: 10px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 3px 8px; }
+  .qty-ctrl button { background: none; border: none; color: var(--primary); font-size: 17px; font-weight: 800; width: 22px; cursor: pointer; }
 
-        /* Add / Qty Button */
-        .action-box { min-width: 90px; text-align: right; }
-        .add-btn {
-            background: #fff0f1;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-            padding: 7px 20px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .qty-control {
-            display: inline-flex;
-            align-items: center;
-            background: var(--primary);
-            color: white;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .qty-btn {
-            background: none;
-            border: none;
-            color: white;
-            padding: 6px 11px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .qty-val { font-size: 13px; font-weight: 600; padding: 0 4px; }
+  .gps-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px; margin: 14px 0; }
+  .gps-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 6px; }
+  .gps-status { font-size: 12px; color: #1e40af; margin-top: 6px; font-weight: 600; }
 
-        /* Delivery Section */
-        .delivery-card {
-            background: white;
-            border-radius: 14px;
-            padding: 16px;
-            margin-top: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .delivery-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-        .gps-btn {
-            width: 100%;
-            padding: 11px;
-            border: 1.5px dashed var(--blue);
-            background: #f0f7ff;
-            color: #0056b3;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            margin-bottom: 12px;
-        }
-        .form-control {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #ddd;
-            border-radius: 9px;
-            font-size: 13px;
-            margin-bottom: 10px;
-            outline: none;
-        }
-        .form-control:focus { border-color: var(--primary); }
+  .input-field { width: 100%; padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
+  .bill-box { background: #f9fafb; border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 13px; }
+  .bill-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .bill-total { font-size: 16px; font-weight: 800; color: #111827; border-top: 1px solid #e5e7eb; padding-top: 8px; margin-top: 6px; }
 
-        /* Bottom Sticky Checkout */
-        .bottom-bar {
-            position: fixed;
-            bottom: 0; left: 0; right: 0;
-            background: white;
-            padding: 12px 14px;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
-            z-index: 200;
-        }
-        .bill-summary {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            font-size: 12.5px;
-        }
-        .total-amt { font-size: 17px; font-weight: 700; color: var(--primary); }
-        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .btn-wa {
-            background: var(--green);
-            color: white;
-            border: none;
-            padding: 11px 6px;
-            border-radius: 9px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn-rider {
-            background: var(--blue);
-            color: white;
-            border: none;
-            padding: 11px 6px;
-            border-radius: 9px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-    </style>
+  .action-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; color: #fff; cursor: pointer; margin-top: 8px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .btn-wa-order { background: #16a34a; }
+  .btn-wa-loc { background: #0f766e; }
+</style>
 </head>
 <body>
 
-    <!-- Header -->
-    <div class="header">
-        <div class="header-top">
-            <div class="brand">
-                <h1>🍔 Hello Burger</h1>
-                <p>Bhagwan Chowk, Birtamode • 9816087592</p>
-            </div>
-            <div class="status-badge" id="shopStatus"><span class="dot"></span> Open (10AM-8PM)</div>
-        </div>
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>🍔 HELLO BURGER</h1>
+      <p>Bhagwan Chowk, Birtamode, Jhapa</p>
+    </div>
+    <div id="shop-status" class="status-badge">Checking...</div>
+  </div>
+  <div class="top-tools">
+    <input type="text" id="search-input" class="search-box" placeholder="🔍 Search burger, pizza, roll, combo..." oninput="renderMenu()">
+  </div>
+</div>
+
+<div class="promo-banner">
+  🛵 Free Delivery: Under 2km (Orders Rs.500+) • 3km (Rs.1000+) • 4km (Rs.1500+)
+</div>
+
+<div class="cat-bar" id="cat-bar"></div>
+<div class="container" id="menu-list"></div>
+
+<!-- Floating Cart Bar -->
+<div class="cart-bar" id="cart-bar" onclick="openCheckout()">
+  <div>
+    <div class="cart-bar-left" id="cart-count-text">0 Items</div>
+    <div class="cart-bar-sub">Tap to review order & delivery</div>
+  </div>
+  <div class="cart-bar-right" id="cart-total-text">Rs. 0 →</div>
+</div>
+
+<!-- Customization Modal -->
+<div class="modal" id="custom-modal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title" id="cust-item-title">Customize Item</div>
+      <button class="close-btn" onclick="closeModal('custom-modal')">✕</button>
+    </div>
+    <div id="cust-options"></div>
+    <button class="action-btn btn-wa-order" onclick="confirmCustomItem()">Add to Order</button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkout-modal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">🛒 Your Order Summary</div>
+      <button class="close-btn" onclick="closeModal('checkout-modal')">✕</button>
     </div>
 
+    <div id="cart-items-list"></div>
+
+    <div class="gps-box">
+      <div style="font-size:13px; font-weight:700; color:#1e3a8a;">📍 Delivery Distance & GPS Location</div>
+      <div style="font-size:12px; color:#3b82f6; margin-top:2px;">Exact delivery charge ko lagi GPS Location thichnuhos (Max 4 km)</div>
+      <button class="gps-btn" onclick="detectLocation()">📡 Detect My GPS Location</button>
+      <div class="gps-status" id="gps-status">Location detected xaina (Default Rs. 50 charge)</div>
+    </div>
+
+    <input type="text" id="cust-name" class="input-field" placeholder="Tapai ko Naam (Full Name) *">
+    <input type="tel" id="cust-phone" class="input-field" placeholder="Mobile Number *">
+    <input type="text" id="cust-addr" class="input-field" placeholder="Tole / Chowk / Landmark (e.g. Sanischare Road) *">
+    <input type="text" id="cust-note" class="input-field" placeholder="Cooking Note (e.g. Less spicy, extra sauce)">
+
+    <div class="bill-box">
+      <div class="bill-row"><span>Item Total</span><span id="bill-sub">Rs. 0</span></div>
+      <div class="bill-row"><span>Delivery Charge <small id="dist-tag"></small></span><span id="bill-del">Rs. 50</span></div>
+        Grand Total (Cash on Delivery)Rs. 0
+1️⃣ Send Food Order (9816087592)
+2️⃣ Send Live Location (9705903404)
+
+// --- SHOP SETTINGS ---
+const ORDER_WA = "9779816087592";
+const LOCATION_WA = "9779705903404";
+// Bhagwan Chowk, Birtamode Coordinates
+const SHOP_LAT = 26.6433;
+const SHOP_LNG = 87.9896;
+// --- FULL MENU DATA ---
+const MENU = [
+{ cat: "🔥 Combo Deals", items: [
+{ id: "c1", name: "1. Basic Burger Combo", desc: "Egg Burger + Fries + Cold Drink", price: 349, best: true },
+{ id: "c2", name: "2. Chicken Combo", desc: "Crunchy Chicken Burger + Fries + Cold Drink", price: 359, best: true },
+{ id: "c3", name: "3. Cheese Combo", desc: "Creamy / Paneer Burger + Fries + Cold Drink", price: 429 },
+{ id: "c4", name: "4. Spicy Combo", desc: "H.B Spicy Burger + Fries + Cold Drink", price: 429 },
+{ id: "c5", name: "5. Small Pizza Combo", desc: "Small Pizza + Fries + Cold Drink", price: 699 },
+{ id: "c6", name: "6. Medium Pizza Combo", desc: "Medium Pizza + Fries + 2 Cold Drinks", price: 899, best: true },
+{ id: "c7", name: "7. Pizza Party Combo", desc: "Large Pizza + 2 Fries + 3 Cold Drinks", price: 1199 },
+{ id: "c8", name: "8. Wings Combo", desc: "B.B.Q Wings + Fries + Cold Drink", price: 449 },
+{ id: "c9", name: "9. Spicy Wings Combo", desc: "Peri Peri Wings + Fries + 2 Cold Drinks", price: 499 },
+{ id: "c10", name: "10. Burger Shake Combo", desc: "Egg / Chicken Burger + Fries + Milk Shake", price: 399 },
+{ id: "c11", name: "11. Snack Shake Combo", desc: "Fries + Milk Shake", price: 299 }
+]},
+{ cat: "🍔 Burgers", addonType: "burger", items: [
+{ id: "b1", name: "Egg Burger", desc: "Fresh bun with seasoned egg patty & sauces", price: 200 },
+{ id: "b2", name: "Crunchy Chicken Burger", desc: "Crispy fried chicken fillet with mayo & lettuce", price: 200, best: true },
+{ id: "b3", name: "Crunchy B.B.Q Burger", desc: "Crispy chicken glazed in smoky BBQ sauce", price: 250 },
+{ id: "b4", name: "Chicken Tikka Burger", desc: "Tandoori spiced chicken tikka patty", price: 250 },
+{ id: "b5", name: "Crunchy Paneer Burger", desc: "Crispy spiced paneer patty with creamy dressing", price: 250 },
+{ id: "b6", name: "Grilled Burger", desc: "Juicy flame-grilled patty with fresh veggies", price: 250 },
+{ id: "b7", name: "Creamy Burger", desc: "Rich cheesy & creamy signature burger", price: 250 },
+{ id: "b8", name: "KFC Style Burger", desc: "Extra crunchy golden fried chicken burger", price: 250, best: true },
+{ id: "b9", name: "H.B Spicy Burger", desc: "Hello Burger special hot & spicy burger", price: 250 },
+{ id: "b10", name: "Crunchy Mushroom Burger", desc: "Crispy golden mushroom patty burger", price: 200 }
+]},
+{ cat: "🌯 Rolls", addonType: "burger", items: [
+{ id: "r1", name: "Double Egg Roll", desc: "Flaky paratha wrap loaded with double egg", price: 200 },
+{ id: "r2", name: "Chicken Tikka Roll", desc: "Roasted chicken tikka wrapped with onions & mint sauce", price: 250, best: true },
+{ id: "r3", name: "Paneer Roll", desc: "Spiced paneer cubes rolled in soft wrap", price: 250 },
+{ id: "r4", name: "Mushroom Roll", desc: "Sautéed spicy mushroom wrap", price: 200 },
+{ id: "r5", name: "Cheese Chicken Roll", desc: "Juicy chicken with melted cheese inside", price: 300 },
+{ id: "r6", name: "H.B Spicy Chicken Roll", desc: "Extra spicy chicken wrap with house sauce", price: 250 }
+]},
+{ cat: "🍕 Pizzas", addonType: "pizza", items: [
+{ id: "p1", name: "Double Cheese Pizza", desc: "Loaded with extra mozzarella cheese", sizes: { S: 400, M: 600, L: 750 } },
+{ id: "p2", name: "Pepperoni Pizza", desc: "Classic pepperoni slices with mozzarella", sizes: { S: 500, M: 650, L: 800 } },
+{ id: "p3", name: "Mushroom Olive Pizza", desc: "Fresh mushrooms, black olives & cheese", sizes: { S: 450, M: 650, L: 800 } },
+{ id: "p4", name: "Meat Lovers Pizza", desc: "Loaded with assorted spiced meats & cheese", sizes: { S: 550, M: 700, L: 900 }, best: true },
+{ id: "p5", name: "BBQ Chicken Pizza", desc: "Smoky BBQ chicken chunks & onions", sizes: { S: 500, M: 650, L: 800 } },
+{ id: "p6", name: "Paneer Tikka Pizza", desc: "Marinated paneer tikka, capsicum & cheese", sizes: { S: 500, M: 650, L: 800 } },
+{ id: "p7", name: "Chicken Tikka Pizza", desc: "Desi spiced chicken tikka & mozzarella", sizes: { S: 550, M: 700, L: 900 }, best: true },
+{ id: "p8", name: "Mix Veg Pizza", desc: "Sweet corn, capsicum, onion, mushroom & olives", sizes: { S: 550, M: 700, L: 900 } }
+]},
+{ cat: "🌭 Hot Dog & Corn Dog", items: [
+{ id: "h1", name: "Chicken Hotdog", desc: "Grilled chicken sausage in soft bun with mustard & mayo", price: 250 },
+{ id: "h2", name: "Mushroom Hotdog", desc: "Seasoned mushroom sausage hotdog", price: 250 },
+{ id: "h3", name: "Paneer Hotdog", desc: "Grilled paneer filling in hotdog bun", price: 250 },
+{ id: "h4", name: "Classic Corn Dog", desc: "Crispy golden cornmeal coated sausage on stick", price: 200 },
+{ id: "h5", name: "Potato Corn Dog", desc: "Crunchy diced potato crusted corn dog", price: 250, best: true }
+]},
+{ cat: "🍗 Wings & Fries", items: [
+{ id: "w1", name: "B.B.Q Wings", desc: "Juicy chicken wings tossed in BBQ glaze", price: 320 },
+{ id: "w2", name: "Peri Peri Wings", desc: "Spicy tangy peri-peri seasoned wings", price: 320, best: true },
+{ id: "w3", name: "H.B Fried Wings", desc: "Crispy golden fried chicken wings", price: 300 },
+{ id: "f1", name: "French Fries", desc: "Classic salted crispy potato fries", price: 200 },
+{ id: "f2", name: "Cheese Fries", desc: "Crispy fries topped with warm melted cheese", price: 250 },
+{ id: "f3", name: "Peri Peri Fries", desc: "Fries tossed in spicy peri-peri masala", price: 250 }
+]},
+{ cat: "🥤 Shakes, Coffee & Ice Cream", items: [
+{ id: "s1", name: "Strawberry Shake", desc: "Thick creamy strawberry milkshake", price: 200 },
+{ id: "s2", name: "Chocolate Shake", desc: "Rich chocolate blended thick shake", price: 200 },
+{ id: "s3", name: "Vanilla Shake", desc: "Classic smooth vanilla shake", price: 200 },
+{ id: "s4", name: "Blueberry Shake", desc: "Refreshing sweet & tangy blueberry shake", price: 200 },
+{ id: "cf1", name: "Milk Coffee", desc: "Hot creamy brewed milk coffee", price: 150 },
+{ id: "cf2", name: "Black Coffee", desc: "Freshly brewed strong black coffee", price: 100 },
+{ id: "ic1", name: "Vanilla Ice Cream", desc: "Creamy vanilla scoop", price: 200 },
+{ id: "ic2", name: "Chocolate Ice Cream", desc: "Rich chocolate scoop", price: 200 },
+{ id: "ic3", name: "Butterscotch Ice Cream", desc: "Crunchy caramel butterscotch scoop", price: 200 },
+{ id: "ic4", name: "Strawberry Ice Cream", desc: "Sweet strawberry scoop", price: 200 },
+{ id: "dr1", name: "Cold Drink (Coke / Fanta / Sprite)", desc: "Chilled 500ml bottle", price: 80 }
+]}
+];
+let activeCat = "All";
+let cart = [];
+let pendingItem = null;
+let userLat = null, userLng = null, distanceKm = null;
+// Check Shop Open Status (10:00 AM to 8:00 PM Nepal Time)
+function checkShopStatus() {
+const now = new Date();
+const hour = now.getHours();
+const badge = document.getElementById("shop-status");
+if (hour >= 10 && hour < 20) {
+badge.innerText = "🟢 Open (10AM-8PM)";
+badge.className = "status-badge status-open";
+} else {
+badge.innerText = "🔴 Closed (Opens 10AM)";
+badge.className = "status-badge status-closed";
+}
+}
+function renderCategories() {
+const bar = document.getElementById("cat-bar");
+let html = <button class="cat-btn ${activeCat === 'All' ? 'active' : ''}" onclick="setCat('All')">All Menu</button>;
+MENU.forEach(c => {
+html += <button class="cat-btn ${activeCat === c.cat ? 'active' : ''}" onclick="setCat('${c.cat}')">${c.cat}</button>;
+});
+bar.innerHTML = html;
+}
+function setCat(cat) {
+activeCat = cat;
+renderCategories();
+renderMenu();
+}
+function renderMenu() {
+const query = document.getElementById("search-input").value.toLowerCase();
+const list = document.getElementById("menu-list");
+let html = "";
+MENU.forEach(section => {
+if (activeCat !== "All" && activeCat !== section.cat) return;
+const filtered = section.items.filter(i => i.name.toLowerCase().includes(query) || i.desc.toLowerCase().includes(query));
+if (filtered.length === 0) return;
+html += <div class="section-title">${section.cat}</div>;
+filtered.forEach(item => {
+const priceText = item.sizes ? S: Rs.${item.sizes.S} | M: Rs.${item.sizes.M} | L: Rs.${item.sizes.L} : Rs. ${item.price};
+html += <div class="item-card"> <div class="item-info"> ${item.best ?🔥 BESTSELLER : ""} <div class="item-name">${item.name}</div> <div class="item-desc">${item.desc}</div> <div class="item-price">${priceText}</div> </div> <button class="add-btn" onclick='handleAddClick(${JSON.stringify(item)}, "${section.addonType || ""}")'>+ ADD</button> </div>;
+});
+});
+list.innerHTML = html || <p style="text-align:center; color:#666; margin-top:30px;">Kunai item bhetiyena.</p>;
+}
+function handleAddClick(item, addonType) {
+if (!addonType) {
+addToCart({ key: item.id, name: item.name, price: item.price, qty: 1 });
+return;
+}
+pendingItem = { item, addonType };
+document.getElementById("cust-item-title").innerText = item.name;
+let optHtml = "";
+if (addonType === "pizza") {
+optHtml += `
+
+Choose Pizza Size *
+Small (S) - Rs. ${item.sizes.S}
+Medium (M) - Rs. ${item.sizes.M}
+Large (L) - Rs. ${item.sizes.L}
+Extra Add-ons (Optional)
+Add Extra Cheese (+Rs. 150)
+Add French Fries (+Rs. 100)
+; } else if (addonType === "burger") { optHtml += 
+
+Extra Add-ons (Optional)
+Add Extra Cheese (+Rs. 50)
+Add French Fries (+Rs. 100)
+`;
+}
+document.getElementById("cust-options").innerHTML = optHtml;
+document.getElementById("custom-modal").classList.add("show");
+}
+function confirmCustomItem() {
+const { item, addonType } = pendingItem;
+let finalName = item.name;
+let finalPrice = item.price || 0;
+let extras = [];
+if (addonType === "pizza") {
+const size = document.querySelector('input[name="psize"]:checked').value;
+finalPrice = item.sizes[size];
+finalName +=  (${size});
+}
+const cheeseEl = document.getElementById("add-cheese");
+const friesEl = document.getElementById("add-fries");
+if (cheeseEl && cheeseEl.checked) {
+finalPrice += parseInt(cheeseEl.value);
+extras.push("+Cheese");
+}
+if (friesEl && friesEl.checked) {
+finalPrice += parseInt(friesEl.value);
+extras.push("+Fries");
+}
+if (extras.length > 0) finalName +=  [${extras.join(", ")}];
+addToCart({ key: finalName, name: finalName, price: finalPrice, qty: 1 });
+closeModal("custom-modal");
+}
+function addToCart(entry) {
+const existing = cart.find(c => c.key === entry.key);
+if (existing) existing.qty += 1;
+else cart.push(entry);
+updateCartUI();
+}
+function changeQty(idx, delta) {
+cart[idx].qty += delta;
+if (cart[idx].qty <= 0) cart.splice(idx, 1);
+updateCartUI();
+if (cart.length === 0) closeModal("checkout-modal");
+else renderCheckoutItems();
+}
+function getSubTotal() {
+return cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+}
+function getDeliveryCharge(subTotal) {
+if (distanceKm === null) return 50; // Default before GPS check
+if (distanceKm <= 2) return subTotal >= 500 ? 0 : 50;
+if (distanceKm <= 3) return subTotal >= 1000 ? 0 : 50;
+if (distanceKm <= 4) return subTotal >= 1500 ? 0 : 100;
+return -1; // Over 4km
+}
+function updateCartUI() {
+const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+const sub = getSubTotal();
+const bar = document.getElementById("cart-bar");
+if (totalQty > 0) {
+bar.style.display = "flex";
+document.getElementById("cart-count-text").innerText = ${totalQty} Item${totalQty > 1 ? 's' : ''} Added;
+document.getElementById("cart-total-text").innerText = Rs. ${sub} →;
+} else {
+bar.style.display = "none";
+}
+}
+function openCheckout() {
+renderCheckoutItems();
+document.getElementById("checkout-modal").classList.add("show");
+}
+function closeModal(id) {
+document.getElementById(id).classList.remove("show");
+}
