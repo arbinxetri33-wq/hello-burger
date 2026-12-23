@@ -1,344 +1,367 @@
+
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello Burger - Online Order | Birtamode</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello Burger - Order Online</title>
 <style>
-  :root {
-    --primary: #d32f2f;
-    --dark: #1c1c1c;
-    --bg: #f4f6f8;
-    --card: #ffffff;
-    --green: #25D366;
-    --blue: #1976D2;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--dark); padding-bottom: 85px; }
-
-  /* Header */
-  header {
-    background: linear-gradient(135deg, #b71c1c, #e53935);
-    color: white;
-    padding: 14px 15px;
-    text-align: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  }
-  header h1 { font-size: 1.45rem; letter-spacing: 0.5px; }
-  header p { font-size: 0.8rem; opacity: 0.95; margin-top: 2px; }
-  .status-badge {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    background: rgba(0,0,0,0.25);
-  }
-  .open-badge { background: #2e7d32; color: #fff; }
-  .closed-badge { background: #212121; color: #ff8a80; }
-
-  /* Search & Tabs */
-  .sticky-controls {
-    position: sticky;
-    top: 84px;
-    z-index: 99;
-    background: white;
-    border-bottom: 1px solid #e0e0e0;
-  }
-  .search-box { padding: 8px 12px 4px; }
-  .search-box input {
-    width: 100%;
-    padding: 9px 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    background: #f9f9f9;
-  }
-  .tabs {
-    display: flex;
-    overflow-x: auto;
-    padding: 8px 12px;
-    gap: 7px;
-    scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn {
-    background: #f0f0f0;
-    border: none;
-    padding: 7px 13px;
-    border-radius: 18px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    color: #333;
-  }
-  .tab-btn.active { background: var(--primary); color: white; }
-
-  /* Menu List */
-  .container { max-width: 680px; margin: 0 auto; padding: 10px 12px; }
-  .category-title {
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin: 16px 0 8px;
-    border-left: 4px solid var(--primary);
-    padding-left: 8px;
-  }
-  .item-card {
-    background: var(--card);
-    border-radius: 10px;
-    padding: 11px 12px;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-  }
-  .item-info { flex: 1; padding-right: 10px; }
-  .item-name { font-weight: 600; font-size: 0.95rem; }
-  .item-desc { font-size: 0.76rem; color: #666; margin-top: 2px; }
-  .item-price { font-weight: 700; color: var(--primary); margin-top: 3px; font-size: 0.9rem; }
-
-  .qty-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #f5f5f5;
-    padding: 4px 7px;
-    border-radius: 8px;
-  }
-  .qty-btn {
-    background: var(--primary);
-    color: white;
-    border: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .qty-val { font-weight: 700; min-width: 18px; text-align: center; font-size: 0.95rem; }
-
-  /* Floating Cart Bar */
-  .cart-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--dark);
-    color: white;
-    padding: 12px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 200;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
-  }
-  .cart-bar button {
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-  }
-
-  /* Modal */
-  .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.65);
-    z-index: 300;
-    overflow-y: auto;
-    padding: 12px;
-  }
-  .modal-content {
-    background: white;
-    max-width: 480px;
-    margin: 15px auto;
-    border-radius: 14px;
-    padding: 16px;
-  }
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-  }
-  .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; line-height: 1; }
-  
-  .closed-alert {
-    background: #ffebee;
-    color: #c62828;
-    border: 1px solid #ef9a9a;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-    display: none;
-  }
-  .delivery-note {
-    font-size: 0.74rem;
-    color: #444;
-    background: #fff8e1;
-    padding: 8px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-    line-height: 1.4;
-  }
-  .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 3px; }
-  .form-group input, .form-group select {
-    width: 100%;
-    padding: 9px 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 0.92rem;
-  }
-  .loc-btn {
-    width: 100%;
-    background: var(--blue);
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-    margin-bottom: 6px;
-  }
-  .loc-status { font-size: 0.8rem; color: #2e7d32; font-weight: 600; margin-bottom: 6px; }
-  
-  .summary-box {
-    background: #f8f9fa;
-    padding: 10px 12px;
-    border-radius: 8px;
-    margin: 10px 0;
-    font-size: 0.88rem;
-  }
-  .summary-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
-  .summary-total { font-weight: 700; font-size: 1.02rem; border-top: 1px solid #ddd; padding-top: 6px; color: var(--primary); }
-
-  .wa-btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    margin-top: 8px;
-    display: block;
-    text-align: center;
-  }
-  .wa-shop { background: var(--green); }
-  .wa-rider { background: #128C7E; }
-  .wa-btn:disabled { background: #9e9e9e; cursor: not-allowed; }
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3ee;color:#29201c;font-family:Arial,sans-serif}
+header{background:#8e1717;color:white;padding:24px 16px}
+header h1{margin:0;font-size:28px}
+header p{margin:7px 0}
+main{max-width:1000px;margin:auto;padding:15px}
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
+.tabs button{border:0;border-radius:25px;padding:10px 15px;white-space:nowrap;background:white}
+.tabs button.active{background:#941d1d;color:white}
+.notice{background:#fff0e6;padding:13px;border-radius:10px;font-size:13px}
+h2{font-size:20px;margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.item{background:white;border:1px solid #eee;border-radius:14px;padding:13px}
+.item h3{margin:0 0 8px;font-size:16px}
+.price{color:#941d1d;font-weight:bold}
+.desc{font-size:12px;color:#777;margin:7px 0}
+select{padding:9px;border:1px solid #ddd;border-radius:8px}
+.add,.checkout{background:#941d1d;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.add{margin-top:10px;width:100%}
+.cart{position:fixed;bottom:0;background:white;padding:12px;width:100%;box-shadow:0 0 12px #aaa;display:flex;justify-content:space-between;align-items:center}
+.checkout{font-size:15px}
+#panel{display:none;position:fixed;inset:0;background:#0009;z-index:5;overflow:auto}
+.sheet{background:#fffaf5;max-width:650px;margin:25px auto;padding:18px;border-radius:18px}
+.sheet input,.sheet textarea,.sheet select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:5px 0 12px;font-size:15px}
+.line{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:10px 0;gap:8px}
+.qty button{padding:5px 10px}
+.total{font-size:20px;font-weight:bold;color:#941d1d}
+.send{width:100%;padding:14px;border:0;border-radius:10px;background:#16834b;color:white;font-weight:bold;margin-top:10px;font-size:15px}
+.close{float:right;border:0;padding:8px 13px;border-radius:8px}
+small{color:#777}
+@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:10px}.item h3{font-size:14px}}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🍔 HELLO BURGER</h1>
-  <p>Bhagwan Chowk, Birtamode | 10:00 AM - 8:00 PM</p>
-  <div id="shopStatusBadge" class="status-badge">Checking time...</div>
+<h1>🍔 HELLO BURGER</h1>
+<p>Bhagwan Chowk, Birtamode, Jhapa</p>
+<p>Good Food. Great Mood!</p>
 </header>
 
-<div class="sticky-controls">
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="🔍 परिकार खोज्नुहोस् (Burger, Pizza, Roll, Combo)..." oninput="filterMenu()">
-  </div>
-  <div class="tabs" id="categoryTabs"></div>
+<main>
+<input class="search" id="search" placeholder="Search Burger, Pizza, Combo...">
+<div class="tabs" id="tabs"></div>
+<div class="notice">
+🧀 Burger/Roll Cheese + Rs.50 | 🍟 Fries + Rs.100<br>
+Pizza Cheese + Rs.150 | Pizza Fries + Rs.100
+</div>
+<div id="menu"></div>
+</main>
+
+<div class="cart">
+<div><b id="count">0 Items</b><br><small id="amount">Rs. 0</small></div>
+<button class="checkout" onclick="openCart()">VIEW CART →</button>
 </div>
 
-<div class="container" id="menuContainer"></div>
+<div id="panel">
+<div class="sheet">
+<button class="close" onclick="closeCart()">✕ Close</button>
+<h2>Your Order</h2>
+<div id="cartItems"></div>
 
-<div class="cart-bar">
-  <div>
-    <div style="font-size:0.78rem; opacity:0.85;">छानिएको परिकार: <span id="totalQty">0</span></div>
-    <div style="font-size:1.08rem; font-weight:700;">Rs. <span id="barSubtotal">0</span></div>
-  </div>
-  <button onclick="openCheckout()">अर्डर हेर्नुहोस् →</button>
+<h3>Customer Details</h3>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Mobile Number" inputmode="tel">
+
+<label>Order Type</label>
+<select id="type" onchange="totals()">
+<option value="delivery">Home Delivery</option>
+<option value="pickup">Self Pickup</option>
+</select>
+
+<div id="addressBox">
+<input id="address" placeholder="Address / Nearby Landmark">
+<button onclick="gpsLocation()">📍 Use GPS Location</button>
+<p id="gpsText"><small>GPS location is optional.</small></p>
+
+<label>Distance from Bhagwan Chowk</label>
+<select id="distance" onchange="totals()">
+<option value="2">Within 2 KM</option>
+<option value="3">2-3 KM</option>
+<option value="4">3-4 KM</option>
+<option value="5">More than 4 KM</option>
+</select>
 </div>
 
-<!-- Checkout Modal -->
-<div class="modal" id="checkoutModal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3>अर्डर विवरण (<span id="orderIdLabel">#HB-101</span>)</h3>
-      <button class="close-btn" onclick="closeCheckout()">×</button>
-    </div>
+<label>Payment</label>
+<select id="payment">
+<option>Cash on Delivery</option>
+<option>QR Payment (Confirm with Shop)</option>
+</select>
 
-    <div class="closed-alert" id="closedModalAlert">
-      ⚠️ अहिले पसल बन्द छ। अनलाइन अर्डर बिहान १०:०० देखि बेलुका ८:०० बजेसम्म मात्र खुल्ला रहन्छ।
-    </div>
+<label>Special Instructions</label>
+<textarea id="notes" placeholder="Less spicy, no onion, sauce separate..."></textarea>
 
-    <div class="delivery-note">
-      <strong>डेलिभरी नियम (Cash on Delivery):</strong><br>
-      • २ कि.मि. भित्र: रु. ५०० भन्दा कम भए रु. ५० (५००+ फ्री)<br>
-      • ३ कि.मि. भित्र: रु. १००० भन्दा कम भए रु. ५० (१०००+ फ्री)<br>
-      • ४ कि.मि. भित्र: रु. १५०० भन्दा कम भए रु. १०० (१५००+ फ्री)
-    </div>
+<div id="bill"></div>
 
-    <div id="cartItemsList" style="max-height:130px; overflow-y:auto; margin-bottom:10px; font-size:0.86rem;"></div>
-
-    <div class="form-group">
-      <label>ग्राहकको नाम *</label>
-      <input type="text" id="custName" placeholder="तपाईंको नाम लेख्नुहोस्">
-    </div>
-
-    <div class="form-group">
-      <label>मोबाइल नम्बर *</label>
-      <input type="tel" id="custPhone" placeholder="98XXXXXXXX">
-    </div>
-
-    <div class="form-group">
-      <label>डेलिभरी लोकेसन (GPS वा दुरी छान्नुहोस्) *</label>
-      <button class="loc-btn" onclick="getLocation()">📍 मेरो लाइभ लोकेसन लिनुहोस् (Auto GPS)</button>
-      <div class="loc-status" id="locStatus">लोकेसन लिइएको छैन। तलबाट दुरी छान्न सक्नुहुन्छ:</div>
-      
-      <select id="distanceSelect" onchange="calculateBill()">
-        <option value="2">२ कि.मि. भित्र (Within 2 km)</option>
-        <option value="3">२ देखि ३ कि.मि. (2 - 3 km)</option>
-        <option value="4">३ देखि ४ कि.मि. (3 - 4 km)</option>
-        <option value="5">४ कि.मि. भन्दा टाढा (Above 4 km)</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>नजिकको चिनिने ठाउँ (Landmark)</label>
-      <input type="text" id="landmark" placeholder="जस्तै: मुक्ति चोक, हस्पिटल नजिक...">
-    </div>
-
-    <div class="summary-box">
-      <div class="summary-row"><span>खानाको रकम:</span><span>Rs. <span id="subTotalDisplay">0</span></span></div>
-      <div class="summary-row"><span>डेलिभरी चार्ज:</span><span>Rs. <span id="delChargeDisplay">0</span></span></div>
-      <div class="summary-row"><span>भुक्तानी माध्यम:</span><span><strong>Cash on Delivery</strong></span></div>
-      <div class="summary-row summary-total"><span>जम्मा तिर्नुपर्ने रकम:</span><span>Rs. <span id="grandTotalDisplay">0</span></span></div>
-    </div>
-
-    <button class="wa-btn wa-shop" id="btnShop" onclick="sendShopOrder()">1️⃣ पसलमा अर्डर पठाउनुहोस् (9816087592)</button>
-    <button class="wa-btn wa-rider" id="btnRider" onclick="sendRiderLocation()">2️⃣ राइडरलाई लोकेसन पठाउनुहोस् (9705903404)</button>
-  </div>
+<button class="send" onclick="sendOrder()">ORDER ON HELLO BURGER WHATSAPP</button>
+<button class="send" onclick="sendRider()">SEND TO RIDER WHATSAPP</button>
+<p><small>Orders accepted from 10 AM to 8 PM Nepal time. WhatsApp opens with your order; press Send to confirm.</small></p>
+</div>
 </div>
 
 <script>
-const SHOP_LAT = 26.6435;
-const SHOP_LON = 87.9912;
-const SHOP_WA = "9779816087592";
-const RIDER_WA = "9779705903404";
+const SHOP="9816087592";
+const RIDER="9705903404";
 
-const menuData = [
+const products=[
+["Combos","Basic Burger Combo",349,"Egg Burger + Fries + Cold Drink"],
+["Combos","Chicken Combo",359,"Crunchy Chicken Burger + Fries + Cold Drink"],
+["Combos","Cheese Combo",429,"Creamy / Paneer Burger + Fries + Cold Drink"],
+["Combos","Spicy Combo",429,"H.B Spicy Burger + Fries + Cold Drink"],
+["Combos","Small Pizza Combo",699,"Small Pizza + Fries + Cold Drink"],
+["Combos","Medium Pizza Combo",899,"Medium Pizza + Fries + 2 Cold Drinks"],
+["Combos","Pizza Party Combo",1199,"Large Pizza + 2 Fries + 3 Cold Drinks"],
+["Combos","Wings Combo",449,"B.B.Q Wings + Fries + Cold Drink"],
+["Combos","Spicy Wings Combo",499,"Peri Peri Wings + Fries + 2 Cold Drinks"],
+["Combos","Burger Shake Combo",399,"Egg / Chicken Burger + Fries + Milk Shake"],
+["Combos","Snack Shake Combo",299,"Fries + Milk Shake"],
+
+["Burgers","Egg Burger",200],
+["Burgers","Grilled Burger",250],
+["Burgers","Crunchy Chicken Burger",200],
+["Burgers","Creamy Burger",250],
+["Burgers","Crunchy B.B.Q",250],
+["Burgers","Chicken Tikka Burger",250],
+["Burgers","KFC Burger",250],
+["Burgers","Cheese Chicken Burger",300],
+["Burgers","H.B Spicy Burger",250],
+["Burgers","H.B Spicy Chicken Burger",250],
+["Burgers","Crunchy Paneer Burger",250],
+["Burgers","Crunchy Mushroom Burger",200],
+
+["Rolls","Double Egg Roll",200],
+["Rolls","Mushroom Roll",200],
+["Rolls","Chicken Tikka Roll",250],
+["Rolls","Paneer Roll",250],
+
+["Pizzas","Double Cheese Pizza",400,600,750],
+["Pizzas","Meat Lovers Pizza",550,700,900],
+["Pizzas","Chicken Tikka Pizza",500,650,800],
+["Pizzas","Pepperoni Pizza",500,650,800],
+["Pizzas","BBQ Chicken Pizza",500,650,800],
+["Pizzas","Mix Veg Pizza",550,700,900],
+["Pizzas","Mushroom Olive Pizza",450,650,800],
+["Pizzas","Paneer Tikka Pizza",500,650,800],
+
+["Wings","B.B.Q Wings",320],
+["Wings","Peri Peri Wings",320],
+["Wings","H.B Fried Wings",500],
+
+["Fries","Fries",200],
+["Fries","Cheese Fries",250],
+["Fries","Peri Peri Fries",250],
+
+["Ice Cream","Vanilla Ice Cream",200],
+["Ice Cream","Butterscotch Ice Cream",200],
+["Ice Cream","Chocolate Ice Cream",200],
+["Ice Cream","Strawberry Ice Cream",200],
+
+["Shakes","Vanilla Shake",200],
+["Shakes","Strawberry Shake",201],
+["Shakes","Chocolate Shake",200],
+
+["Coffee","Milk Coffee",150],
+["Coffee","Black Coffee",100]
+];
+
+const cats=["All","Combos","Burgers","Rolls","Pizzas","Wings","Fries","Ice Cream","Shakes","Coffee"];
+let category="All",cart={},gps=null;
+
+function renderTabs(){
+ document.getElementById("tabs").innerHTML=cats.map(c=>
+ `<button class="${category===c?'active':''}" onclick="category='${c}';renderTabs();renderMenu()">${c}</button>`
+ ).join("");
+}
+
+function renderMenu(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+ (category==="All"||p[0]===category)&&p.join(" ").toLowerCase().includes(q)
+ );
+ let groups={};
+ list.forEach(p=>(groups[p[0]]??=[]).push(p));
+ document.getElementById("menu").innerHTML=Object.entries(groups).map(([cat,items])=>
+ `<h2>${cat}</h2><div class="grid">${items.map(p=>productCard(p)).join("")}</div>`
+ ).join("")||"<p>No items found.</p>";
+}
+
+function productCard(p){
+ let pizza=p[0]==="Pizzas";
+ let prices=pizza?
+ `<select id="size${products.indexOf(p)}">
+ <option value="0">Small - Rs.${p[2]}</option>
+ <option value="1">Medium - Rs.${p[3]}</option>
+ <option value="2">Large - Rs.${p[4]}</option>
+ </select>`:"";
+ return `<div class="item">
+ <h3>${p[1]}</h3>
+ <div class="price">${pizza?"From Rs."+p[2]:"Rs."+p[2]}</div>
+ <div class="desc">${p[3]&&!pizza?p[3]:p[0]}</div>
+ ${prices}
+ <button class="add" onclick="add(${products.indexOf(p)})">+ ADD</button>
+ </div>`;
+}
+
+function add(i){
+ let p=products[i],size=null,price=p[2];
+ if(p[0]==="Pizzas"){
+ let s=Number(document.getElementById("size"+i).value);
+ size=["Small","Medium","Large"][s];
+ price=p[s+2];
+ }
+ let key=p[1]+(size?" "+size:"");
+ if(!cart[key])cart[key]={name:p[1],price,size,qty:0,cheese:0,fries:0,category:p[0]};
+ cart[key].qty++;
+ update();
+}
+
+function update(){
+ let n=Object.values(cart).reduce((a,x)=>a+x.qty,0);
+ document.getElementById("count").innerText=n+" Items";
+ document.getElementById("amount").innerText="Rs. "+subtotal();
+}
+function subtotal(){
+ return Object.values(cart).reduce((a,x)=>a+(x.price+x.cheese+x.fries)*x.qty,0);
+}
+
+function openCart(){
+ document.getElementById("panel").style.display="block";
+ renderCart();
+}
+function closeCart(){document.getElementById("panel").style.display="none"}
+
+function qty(key,d){
+ cart[key].qty+=d;
+ if(cart[key].qty<=0)delete cart[key];
+ update();
+ renderCart();
+}
+
+function addon(key,kind,checked){
+ cart[key][kind]=checked?(kind==="cheese"?(cart[key].category==="Pizzas"?150:50):100):0;
+ renderCart();
+}
+
+function renderCart(){
+ let html=Object.entries(cart).map(([k,x])=>
+ `<div class="line">
+ <div><b>${x.name} ${x.size||""}</b><br>
+ <small>Rs.${x.price} each</small>
+ ${["Burgers","Rolls","Pizzas"].includes(x.category)?`
+ <br><label><input type="checkbox" ${x.cheese?"checked":""} onchange="addon('${k}','cheese',this.checked)"> Add Cheese (+Rs.${x.category==="Pizzas"?150:50})</label>
+ <br><label><input type="checkbox" ${x.fries?"checked":""} onchange="addon('${k}','fries',this.checked)"> Add Fries (+Rs.100)</label>`:""}
+ </div>
+ <div>
+ <b>Rs.${(x.price+x.cheese+x.fries)*x.qty}</b><br>
+ <button onclick="qty('${k}',-1)">−</button>
+ ${x.qty}
+ <button onclick="qty('${k}',1)">+</button>
+ </div></div>`
+ ).join("");
+ document.getElementById("cartItems").innerHTML=html||"Your cart is empty.";
+ totals();
+}
+
+function delivery(){
+ if(document.getElementById("type").value==="pickup")return 0;
+ let d=gps?gps.distance:Number(document.getElementById("distance").value);
+ let s=subtotal();
+ if(d<=2)return s>=500?0:50;
+ if(d<=3)return s>=1000?0:50;
+ if(d<=4)return s>=1500?0:100;
+ return null;
+}
+
+function totals(){
+ let fee=delivery();
+ document.getElementById("addressBox").style.display=
+ document.getElementById("type").value==="pickup"?"none":"block";
+ document.getElementById("bill").innerHTML=
+ `<p>Food Subtotal: Rs.${subtotal()}</p>
+ <p>Delivery: ${fee===null?"Confirm with shop":"Rs."+fee}</p>
+ <p class="total">Total: Rs.${subtotal()+(fee||0)}</p>`;
+}
+
+function gpsLocation(){
+ if(!navigator.geolocation){alert("GPS not supported");return}
+ document.getElementById("gpsText").innerText="Getting location...";
+ navigator.geolocation.getCurrentPosition(pos=>{
+ let lat=pos.coords.latitude,lon=pos.coords.longitude;
+ const baseLat=26.6478,baseLon=87.9945;
+ const rad=x=>x*Math.PI/180;
+ let a=Math.sin(rad(lat-baseLat)/2)**2+
+ Math.cos(rad(baseLat))*Math.cos(rad(lat))*Math.sin(rad(lon-baseLon)/2)**2;
+ gps={lat,lon,distance:6371*2*Math.asin(Math.sqrt(a))};
+ document.getElementById("gpsText").innerText="Location captured. Approx "+gps.distance.toFixed(1)+" km";
+ totals();
+ },()=>alert("Allow GPS permission or choose distance manually."));
+}
+
+function isOpen(){
+ let p=new Intl.DateTimeFormat("en-GB",{
+ timeZone:"Asia/Kathmandu",hour:"2-digit",minute:"2-digit",hour12:false
+ }).formatToParts(new Date());
+ let h=Number(p.find(x=>x.type==="hour").value);
+ let m=Number(p.find(x=>x.type==="minute").value);
+ return h*60+m>=600&&h*60+m<1200;
+}
+
+function validate(){
+ if(!Object.keys(cart).length){alert("Cart is empty");return false}
+ let n=document.getElementById("name").value.trim();
+ let p=document.getElementById("phone").value.trim();
+ if(!n||!/^9[678]\d{8}$/.test(p)){alert("Enter name and valid Nepal mobile number");return false}
+ if(document.getElementById("type").value==="delivery"&&!document.getElementById("address").value.trim()){
+ alert("Enter delivery address");return false}
+ if(delivery()===null){alert("Delivery beyond 4 KM needs shop confirmation");return false}
+ if(!isOpen()){alert("Orders are open from 10 AM to 8 PM Nepal time");return false}
+ return true;
+}
+
+function orderMessage(){
+ let name=document.getElementById("name").value.trim();
+ let phone=document.getElementById("phone").value.trim();
+ let type=document.getElementById("type").value;
+ let address=type==="pickup"?"Self Pickup":document.getElementById("address").value;
+ let lines=Object.values(cart).map(x=>
+ `${x.name} ${x.size||""} x ${x.qty} = Rs.${(x.price+x.cheese+x.fries)*x.qty}`
+ ).join("\n");
+ let fee=delivery()||0;
+ let total=subtotal()+fee;
+ let loc=gps?`https://maps.google.com/?q=${gps.lat},${gps.lon}`:"Not shared";
+ return {name,phone,type,address,lines,fee,total,loc};
+}
+
+function sendOrder(){
+ if(!validate())return;
+ let o=orderMessage();
+ let msg=`HELLO BURGER ORDER\nCustomer: ${o.name}\nPhone: ${o.phone}\nType: ${o.type}\nAddress: ${o.address}\n\n${o.lines}\n\nDelivery: Rs.${o.fee}\nTOTAL: Rs.${o.total}\nPayment: ${document.getElementById("payment").value}\nNotes: ${document.getElementById("notes").value}\nLocation: ${o.loc}`;
+ window.open("https://wa.me/977"+SHOP+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+function sendRider(){
+ if(!validate())return;
+ let o=orderMessage();
+ if(o.type==="pickup"){alert("This is a pickup order.");return}
+ let msg=`HELLO BURGER DELIVERY\nCustomer: ${o.name}\nPhone: ${o.phone}\nAddress: ${o.address}\nCOD: Rs.${o.total}\nLocation: ${o.loc}`;
+ window.open("https://wa.me/977"+RIDER+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+document.getElementById("search").addEventListener("input",renderMenu);
+renderTabs();
+renderMenu();
+update();
+</script>
+</body>
+</html>
