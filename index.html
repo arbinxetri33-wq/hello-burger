@@ -171,5 +171,492 @@ hr{border:0;border-top:1px solid #eee;margin:14px 0}
 <div style="text-align:center;padding:0 0 20px">
  <button class="secondary" onclick="openAdmin()">Admin Login</button>
 </div>
+<script>
+
+// HELLO BURGER JAVASCRIPT START
+ const ORDER_WHATSAPP = "9816087592";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBqGdlhzX_kC9xj6Ik3yXNH72u8D04yijA",
+  authDomain: "hello-burger-system.firebaseapp.com",
+  projectId: "hello-burger-system",
+  storageBucket: "hello-burger-system.firebasestorage.app",
+  messagingSenderId: "328980664146",
+  appId: "1:328980664146:web:1a2a98a30d835ca70af48b",
+  measurementId: "G-GCPG2ZJ6CJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let foods = [];
+let cart = [];
+let activeCategory = "All";
+let branches = ["Hello Burger 1", "Hello Burger 2", "Hello Burger 3"];
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+ function loadFoods() {
+  db.collection("foods").onSnapshot(snapshot => {
+    foods = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+    renderCategories();
+    renderMenu();
+  });
+}
+
+function renderCategories() {
+  const categories = ["All", ...new Set(foods.map(f => f.category || "Other"))];
+
+  $("categories").innerHTML = categories.map(c => `
+    <button class="${activeCategory === c ? "active" : ""}"
+      onclick="selectCategory('${escapeHTML(c)}')">${escapeHTML(c)}</button>
+  `).join("");
+}
+
+function selectCategory(category) {
+  activeCategory = category;
+  renderCategories();
+  renderMenu();
+}
+
+function renderMenu() {
+  const search = ($("search").value || "").toLowerCase();
+
+  const filtered = foods.filter(f =>
+    (activeCategory === "All" || (f.category || "Other") === activeCategory) &&
+    (f.name || "").toLowerCase().includes(search) &&
+    f.available !== false
+  );
+
+  $("menu").innerHTML = filtered.map(f => `
+    <div class="food">
+      <img src="${escapeHTML(f.image || "")}" alt="${escapeHTML(f.name || "Food")}">
+      <div class="food-info">
+        <h3>${escapeHTML(f.name || "")}</h3>
+        <p>${escapeHTML(f.description || "")}</p>
+        <div class="food-bottom">
+          <span class="price">Rs ${Number(f.price || 0)}</span>
+          <button class="add" onclick="addToCart('${f.id}')">Add +</button>
+        </div>
+      </div>
+    </div>
+  `).join("") || "<p>No food available.</p>";
+}
+
+function addToCart(id) {
+  const food = foods.find(f => f.id === id);
+  if (!food) return;
+
+  const item = cart.find(x => x.id === id);
+  if (item) item.qty++;
+  else cart.push({
+    id: food.id,
+    name: food.name,
+    price: Number(food.price),
+    qty: 1
+  });
+
+  renderCart();
+}
+
+function changeQty(id, amount) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+
+  item.qty += amount;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+
+  renderCart();
+}
+
+function renderCart() {
+  $("cartCount").textContent = cart.reduce((s, x) => s + x.qty, 0);
+
+  $("cartItems").innerHTML = cart.map(x => `
+    <div class="cart-line">
+      <div>
+        <b>${escapeHTML(x.name)}</b>
+        <small>Rs ${x.price} × ${x.qty}</small>
+      </div>
+      <div class="qty">
+        <button onclick="changeQty('${x.id}',-1)">−</button>
+        ${x.qty}
+        <button onclick="changeQty('${x.id}',1)">+</button>
+      </div>
+    </div>
+  `).join("") || "<p class='muted'>Your cart is empty.</p>";
+
+  const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  $("subtotal").textContent = "Rs " + subtotal;
+  $("grandTotal").textContent = "Rs " + subtotal;
+}
+
+function showCart() {
+  $("cartPanel").scrollIntoView({ behavior: "smooth" });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}function toggleAddress() {
+  const pickup = $("orderType").value === "Pickup";
+  $("addressArea").classList.toggle("hidden", pickup);
+}
+
+function sendLocation() {
+  const status = $("locationStatus");
+
+  if (!navigator.geolocation) {
+    status.textContent = "GPS is not supported by this browser.";
+    return;
+  }
+
+  status.textContent = "Finding your location...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      $("customerAddress").value =
+        `https://www.google.com/maps?q=${lat},${lng}`;
+
+      status.textContent = "Location attached successfully!";
+    },
+    error => {
+      status.textContent = "Location not found. Allow GPS permission and try again.";
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
+}
+
+async function placeOrder() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const name = $("customerName").value.trim();
+  const phone = $("customerPhone").value.trim();
+  const type = $("orderType").value;
+  const address = $("customerAddress").value;
+  const instructions = $("instructions").value.trim();
+  const branch = $("customerBranch").value;
+
+  if (!name || !/^9[78]\d{8}$/.test(phone)) {
+    alert("Enter your name and a valid Nepal phone number.");
+    return;
+  }
+
+  if (type === "Delivery" && !address) {
+    alert("Please attach your GPS location first.");
+    return;
+  }
+
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.qty, 0
+  );
+
+  const order = {
+    customerName: name,
+    customerPhone: phone,
+    orderType: type,
+    address: type === "Delivery" ? address : "Self Pickup",
+    branch: branch,
+    instructions: instructions,
+    items: cart.map(item => ({
+      name: item.name,
+      price: item.price,
+      qty: item.qty
+    })),
+    subtotal: subtotal,
+    total: subtotal,
+    status: "New",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try {
+    await db.collection("orders").add(order);
+
+    let message = `HELLO BURGER ORDER\n\n`;
+    message += `Name: ${name}\nPhone: ${phone}\n`;
+    message += `Branch: ${branch}\nType: ${type}\n\n`;
+
+    cart.forEach(item => {
+      message += `${item.name} x ${item.qty} = Rs ${item.price * item.qty}\n`;
+    });
+
+    message += `\nTotal: Rs ${subtotal}\n`;
+    if (type === "Delivery") message += `Location: ${address}\n`;
+    if (instructions) message += `Instructions: ${instructions}\n`;
+
+    cart = [];
+    renderCart();
+
+    window.location.href =
+      "https://wa.me/" + ORDER_WHATSAPP + "?text=" +
+      encodeURIComponent(message);
+
+  } catch (error) {
+    alert("Order could not be saved. Please try again.");
+    console.error(error);
+  }
+}
+
+// BRANCHES
+function loadBranches() {
+  db.collection("settings").doc("branches").onSnapshot(doc => {
+    if (doc.exists && Array.isArray(doc.data().branches)) {
+      branches = doc.data().branches;
+    }
+
+    $("customerBranch").innerHTML = branches.map(branch =>
+      `<option value="${escapeHTML(branch)}">${escapeHTML(branch)}</option>`
+    ).join("");
+  });
+}
+
+// ADMIN LOGIN
+function openAdmin() {
+  const email = prompt("Admin Email:");
+  if (!email) return;
+
+  const password = prompt("Admin Password:");
+  if (!password) return;
+
+  auth.signInWithEmailAndPassword(email, password)
+    .catch(error => alert("Login failed: " + error.message));
+}
+
+function logout() {
+  auth.signOut();
+}
+
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    $("shopView").classList.remove("hidden");
+    $("adminView").classList.add("hidden");
+    return;
+  }
+
+  try {
+    const adminDoc = await db.collection("admins").doc(user.uid).get();
+
+    if (!adminDoc.exists ||
+        !["admin", "superadmin"].includes(adminDoc.data().role)) {
+      alert("You do not have admin permission.");
+      await auth.signOut();
+      return;
+    }
+
+    $("shopView").classList.add("hidden");
+    $("adminView").classList.remove("hidden");
+    $("adminEmail").textContent = user.email || "";
+    adminTab("dashboard");
+
+  } catch (error) {
+    alert("Admin verification failed: " + error.message);
+  }
+});
+
+// ADMIN TABS
+function adminTab(tab, button) {
+  document.querySelectorAll(".tabs button").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  if (button) button.classList.add("active");
+  else {
+    const buttons = document.querySelectorAll(".tabs button");
+    buttons[0].classList.add("active");
+  }
+
+  if (tab === "dashboard") showDashboard();
+  if (tab === "foods") showFoods();
+  if (tab === "orders") showOrders();
+  if (tab === "branches") showBranches();
+}
+
+async function showDashboard() {
+  const snapshot = await db.collection("orders")
+    .orderBy("createdAt", "desc").limit(100).get();
+
+  const orders = snapshot.docs.map(d => d.data());
+  const total = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+
+  $("adminContent").innerHTML = `
+    <div class="admin-card">
+      <h3>Total Orders</h3><h2>${orders.length}</h2>
+    </div>
+    <div class="admin-card">
+      <h3>Order Value (latest 100)</h3><h2>Rs ${total}</h2>
+    </div>
+    <button class="primary" onclick="showOrders()">View Orders</button>
+  `;
+}
+
+function showFoods() {
+  $("adminContent").innerHTML = `
+    <button class="primary" onclick="addFood()">+ Add New Food</button>
+    <div id="foodAdminList">Loading menu...</div>
+  `;
+
+  db.collection("foods").get().then(snapshot => {
+    $("foodAdminList").innerHTML = snapshot.docs.map(doc => {
+      const f = doc.data();
+
+      return `
+        <div class="admin-card">
+          <h3>${escapeHTML(f.name || "")}</h3>
+          Rs ${Number(f.price || 0)}
+          <p>${escapeHTML(f.category || "")}</p>
+          <button class="secondary" onclick="editFood('${doc.id}')">Edit</button>
+          <button class="danger" onclick="deleteFood('${doc.id}')">Delete</button>
+        </div>
+      `;
+    }).join("") || "No foods added yet.";
+  });
+}
+
+async function addFood() {
+  const name = prompt("Food name:");
+  if (!name) return;
+
+  const price = Number(prompt("Price (Rs):"));
+  if (!Number.isFinite(price) || price <= 0) {
+    alert("Enter a valid price.");
+    return;
+  }
+
+  const category = prompt("Category (Burger / Pizza / Roll):") || "Other";
+  const image = prompt("Food image URL:") || "";
+  const description = prompt("Description:") || "";
+
+  await db.collection("foods").add({
+    name, price, category, image, description, available: true
+  });
+
+  showFoods();
+}
+
+async function editFood(id) {
+  const ref = db.collection("foods").doc(id);
+  const doc = await ref.get();
+  if (!doc.exists) return;
+
+  const f = doc.data();
+
+  const name = prompt("Food name:", f.name || "");
+  if (!name) return;
+
+  const price = Number(prompt("Price:", f.price || 0));
+  if (!Number.isFinite(price) || price <= 0) {
+    alert("Invalid price.");
+    return;
+  }
+
+  const category = prompt("Category:", f.category || "Other");
+  const image = prompt("Image URL:", f.image || "");
+  const description = prompt("Description:", f.description || "");
+
+  await ref.update({ name, price, category, image, description });
+  showFoods();
+}
+
+async function deleteFood(id) {
+  if (!confirm("Delete this food?")) return;
+
+  await db.collection("foods").doc(id).delete();
+  showFoods();
+}
+
+async function showOrders() {
+  $("adminContent").innerHTML = "Loading orders...";
+
+  const snapshot = await db.collection("orders")
+    .orderBy("createdAt", "desc").limit(100).get();
+
+  $("adminContent").innerHTML = snapshot.docs.map(doc => {
+    const o = doc.data();
+
+    const items = (o.items || []).map(item =>
+      `${escapeHTML(item.name)} x ${item.qty}`
+    ).join(", ");
+
+    return `
+      <div class="admin-card">
+        <h3>${escapeHTML(o.customerName || "")}</h3>
+        <p>Phone: ${escapeHTML(o.customerPhone || "")}</p>
+        <p>${escapeHTML(o.branch || "")} • ${escapeHTML(o.orderType || "")}</p>
+        <p>${items}</p>
+        <b>Rs ${Number(o.total || 0)}</b>
+        <p>Status: ${escapeHTML(o.status || "New")}</p>
+        <select class="field" onchange="updateOrder('${doc.id}',this.value)">
+          <option value="">Change Status</option>
+          <option>New</option>
+          <option>Preparing</option>
+          <option>Ready</option>
+          <option>Completed</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+    `;
+  }).join("") || "No orders yet.";
+}
+
+async function updateOrder(id, status) {
+  if (!status) return;
+
+  await db.collection("orders").doc(id).update({ status });
+  alert("Order status updated.");
+  showOrders();
+}
+
+async function showBranches() {
+  $("adminContent").innerHTML = `
+    <h3>Branch Names</h3>
+    <p class="muted">Separate branch names with commas.</p>
+    <input id="branchNames" class="field"
+      value="${escapeHTML(branches.join(", "))}">
+    <button class="primary" onclick="saveBranches()">Save Branches</button>
+  `;
+}
+
+async function saveBranches() {
+  const names = $("branchNames").value
+    .split(",")
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  if (!names.length) {
+    alert("Enter at least one branch.");
+    return;
+  }
+
+  await db.collection("settings").doc("branches").set({
+    branches: names
+  });
+
+  alert("Branches saved.");
+}
+
+// START WEBSITE
+loadFoods();
+loadBranches();
+renderCart();
+toggleAddress();
+
+</script>
 </body>
 </html>
