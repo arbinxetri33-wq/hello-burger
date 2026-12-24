@@ -196,6 +196,7 @@ let foods = [
  {id:"demo6",name:"Chicken Wings",category:"Sides",price:250,description:"Crispy chicken wings",image:"",available:true}
 ];
 let cart = [], activeCategory="All", ordersCache=[];
+ let customerLocation = null;
 let currentAdmin=null, currentTab="dashboard";
 const $=id=>document.getElementById(id);
 const money=n=>"Rs "+Number(n||0).toLocaleString("en-IN");
