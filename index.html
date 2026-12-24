@@ -117,12 +117,23 @@ hr{border:0;border-top:1px solid #eee;margin:14px 0}
     <option value="Pickup">Self Pickup</option>
    </select>
    <div id="addressArea">
-    <label>Delivery Address</label>
-    <textarea id="customerAddress" class="field" rows="2" placeholder="Your full delivery address"></textarea>
-    <label>Delivery Distance (km) — if known</label>
-    <input id="distance" class="field" type="number" min="0" step=".1" placeholder="Enter distance in km">
-    <p class="muted">Delivery fee is set by the branch. Confirm the actual fee before launch.</p>
-    <button class="secondary" style="width:100%" onclick="sendLocation()">📍 Attach my Location to Order</button>
+    <label><label>Delivery Location</label>
+
+<input id="customerAddress" type="hidden">
+
+<input id="distance" type="hidden" value="0">
+
+<button class="secondary" style="width:100%" onclick="sendLocation()">
+
+ 📍 Use My Current Location
+
+</button>
+
+<p id="locationStatus" class="muted">
+
+ Your current GPS location will be attached to your order.
+
+</p></button>
    </div>
    <label>Special Instructions</label>
    <textarea id="instructions" class="field" rows="2" placeholder="Less spicy, no onion, sauce separate..."></textarea>
