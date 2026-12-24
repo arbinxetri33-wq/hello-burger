@@ -117,24 +117,36 @@ hr{border:0;border-top:1px solid #eee;margin:14px 0}
     <option value="Pickup">Self Pickup</option>
    </select>
    <div id="addressArea">
-    <label><label>Delivery Location</label>
 
-<input id="customerAddress" type="hidden">
+  <label>Delivery Location</label>
 
-<input id="distance" type="hidden" value="0">
+  <input
 
-<button class="secondary" style="width:100%" onclick="sendLocation()">
+    id="customerAddress"
 
- 📍 Use My Current Location
+    type="hidden"
 
-</button>
+  >
 
-<p id="locationStatus" class="muted">
+  <input
 
- Your current GPS location will be attached to your order.
+    id="distance"
 
-</p></button>
-   </div>
+    class="field"
+
+    type="hidden"
+
+    value="0"
+
+  >
+
+  <button
+
+    class="secondary"
+
+    style="width:100%"
+
+    onclick="sendLocation()"
    <label>Special Instructions</label>
    <textarea id="instructions" class="field" rows="2" placeholder="Less spicy, no onion, sauce separate..."></textarea>
    <div class="total"><span>Grand Total</span><span id="grandTotal">Rs 0</span></div>
