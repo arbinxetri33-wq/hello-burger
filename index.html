@@ -356,8 +356,13 @@ async function placeOrder(){
  const order={
   customerName:name,phone,type,address:type==="Delivery"?address:"",
   instructions:$("instructions").value.trim(),
-  branch,items:cart.map(x=>({name:x.name,price:x.price,qty:x.qty})),
-  subtotal:subtotal(),deliveryFee:fee,total,
+  branch,
+
+location:customerLocation,
+
+items:cart.map(x=>({name:x.name,price:x.price,qty:x.qty})),
+
+subtotal:subtotal(),deliveryFee:fee,total,
   status:"Pending",createdAt:firebaseReady?firebase.firestore.FieldValue.serverTimestamp():new Date()
  };
  /* Save order in Firestore before opening WhatsApp */
