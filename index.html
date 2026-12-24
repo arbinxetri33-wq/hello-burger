@@ -304,15 +304,39 @@ $("distance").addEventListener("input",renderCart);
    4. CUSTOMER LOCATION SHARING
 ========================================== */
 function sendLocation(){
- if(!navigator.geolocation){alert("Location is not supported by this browser.");return}
+
+ if(!navigator.geolocation){
+
+  alert("Location is not supported.");
+
+  return;
+
+ }
+
  navigator.geolocation.getCurrentPosition(pos=>{
-  const lat=pos.coords.latitude,lon=pos.coords.longitude;
-  const map=`https://maps.google.com/?q=${lat},${lon}`;
-  const name=$("customerName").value||"Customer";
-  const phone=$("customerPhone").value||"Not provided";
-  const msg=`Hello Rider! My delivery location:\nName: ${name}\nPhone: ${phone}\nGoogle Maps: ${map}`;
-  window.open(`https://wa.me/977${RIDER_WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
- },()=>alert("Location permission was not granted. Please enter your address manually."),{enableHighAccuracy:true,timeout:12000});
+
+  const lat=pos.coords.latitude;
+
+  const lon=pos.coords.longitude;
+
+  customerLocation={
+
+   latitude:lat,
+
+   longitude:lon,
+
+   mapsUrl:`https://maps.google.com/?q=${lat},${lon}`
+
+  };
+
+  alert("Location successfully attached to your order!");
+
+ },()=>{
+
+  alert("Please allow location access and try again.");
+
+ },{enableHighAccuracy:true,timeout:15000});
+
 }
 
 /* ==========================================
