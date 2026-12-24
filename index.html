@@ -342,7 +342,7 @@ async function placeOrder(){
  }
  const lines=cart.map(x=>`${x.name} x ${x.qty} = Rs ${x.price*x.qty}`).join("\n");
  const msg=`🍔 HELLO BURGER ORDER\n\nBranch: ${branch}\nName: ${name}\nPhone: ${phone}\nOrder Type: ${type}\n${type==="Delivery"?"Address: "+address:""}\n\nORDER:\n${lines}\n\nSubtotal: Rs ${subtotal()}\nDelivery Fee: Rs ${fee}\nTOTAL: Rs ${total}\n\nInstructions: ${order.instructions||"None"}\n\nPlease confirm this order.`;
- window.open(`https://wa.me/977${ORDER_WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+ window.location.href = `https://wa.me/977${ORDER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
  alert(firebaseReady?"Order record saved. Now press Send in WhatsApp.":"WhatsApp is opening. Firebase is not connected, so this order is not saved online.");
 }
 
