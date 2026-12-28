@@ -260,8 +260,7 @@ function renderMenu() {
 
   const filtered = foods.filter(f =>
     (activeCategory === "All" || (f.category || "Other") === activeCategory) &&
-    (f.name || "").toLowerCase().includes(search) &&
-    f.available !== false
+        (f.name || "").toLowerCase().includes(search)
   );
 
   $("menu").innerHTML = filtered.map(f => `
@@ -270,7 +269,8 @@ function renderMenu() {
       <div class="food-info">
         <h3>${escapeHTML(f.name || "")}</h3>
         <p>${escapeHTML(f.description || "")}</p>
-        ${f.sizes ? `
+                ${f.available === false ? `
+        <button class="disabled" style="width:100%;color:white">Not Available</button>` : f.sizes ? `
         <div class="sizes">
           ${["S","M","L"].filter(z => f.sizes[z]).map(z =>
             `<button onclick="addToCart('${f.id}','${z}')">${z} +<br>Rs ${Number(f.sizes[z])}</button>`
@@ -287,7 +287,7 @@ function renderMenu() {
 
 function addToCart(id, size) {
   const food = foods.find(f => f.id === id);
-  if (!food) return;
+    if (!food || food.available === false) return;
 
   const key = size ? id + "_" + size : id;
   const item = cart.find(x => x.key === key);
@@ -547,6 +547,7 @@ function showFoods() {
   $("adminContent").innerHTML = `
     <button class="primary" onclick="addFood()">+ Add New Food</button>
     <button class="green" onclick="importPizzas()">🍕 Pizza S/M/L Price Haalnus</button>
+        <button class="secondary" onclick="importMenu()">🍟 Aru Menu Haalnus</button>
     <div id="foodAdminList">Loading menu...</div>
   `;
 
@@ -561,13 +562,52 @@ function showFoods() {
             ? `S: Rs ${Number(f.sizes.S)} • M: Rs ${Number(f.sizes.M)} • L: Rs ${Number(f.sizes.L)}`
             : `Rs ${Number(f.price || 0)}`}
           <p>${escapeHTML(f.category || "")}</p>
-          <button class="secondary" onclick="editFood('${doc.id}')">Edit</button>
+          <button class="secondary" onclick="editFood('${doc.id}')">Edit</button>          <button class="${f.available === false ? "danger" : "green"}" onclick="toggleFood('${doc.id}', ${f.available === false})">${f.available === false ? "❌ Not Available" : "✅ Available"}</button>
+
           <button class="danger" onclick="deleteFood('${doc.id}')">Delete</button>
         </div>
       `;
     }).join("") || "No foods added yet.";
   });
 }
+// Menu card ko aru khana: [category, emoji, [[name, price]]]
+const OTHER_MENU = [
+  ["Hot Dog", "🌭", [["Chicken Hotdog",250],["Paneer Hotdog",250],["Mushroom Hotdog",250]]],
+  ["Chicken Wings", "🍗", [["B.B.Q. Wings",320],["Peri Peri Wings",320],["H.B Fried Wings",500]]],
+  ["Corn Dog", "🌽", [["Classic Corn Dog",200],["Potato Corn Dog",280]]],
+  ["Fries", "🍟", [["Fries",200],["Cheese Fries",250],["Periferi Fries",250]]],
+  ["Ice Cream", "🍨", [["Vanilla Ice Cream",200],["Butterscotch Ice Cream",200],["Chocolate Ice Cream",200],["Strawberry Ice Cream",200]]],
+  ["Shakes", "🥤", [["Strawberry Shake",200],["Chocolate Shake",200],["Vanilla Shake",200],["Blueberry Shake",200]]],
+  ["Coffee", "☕", [["Milk Coffee",150],["Black Coffee",100]]]
+];
+
+async function importMenu() {
+  if (!confirm("Aru khana menu ma haalne?")) return;
+
+  try {
+    const snapshot = await db.collection("foods").get();
+    const have = new Set(snapshot.docs.map(d =>
+      (d.data().name || "").trim().toLowerCase()));
+
+    for (const [category, emoji, items] of OTHER_MENU) {
+      const image = "data:image/svg+xml," + encodeURIComponent(
+                `<svg xmlns="http://www.w3.${"org"}/2000/svg" viewBox="0 0 100 100"><text x="50" y="68" font-size="50" text-anchor="middle">${emoji}</text></svg>`);
+
+      for (const [name, price] of items) {
+        if (have.has(name.toLowerCase())) continue;
+        await db.collection("foods").add({
+          name, price, category, image, description: "", available: true
+        });
+      }
+    }
+
+    alert("Menu haaliyo.");
+    showFoods();
+  } catch (error) {
+    alert("Save bhayena: " + error.message);
+  }
+}
+
 
 // Menu card ko pizza price: [name, S, M, L]
 const PIZZAS = [
@@ -668,6 +708,10 @@ async function editFood(id) {
   showFoods();
 }
 
+async function toggleFood(id, available) {
+  await db.collection("foods").doc(id).update({ available });
+  showFoods();
+}
 
 async function deleteFood(id) {
   if (!confirm("Delete this food?")) return;
