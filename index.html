@@ -973,5 +973,58 @@ toggleAddress();
 #cartPanel button.primary + p{display:none}
 #addressArea:has(button[style*="none"]){display:none}
 </style>
+ <script>
+(function () {
+  const g = id => document.getElementById(id);
+  const panel = g('cartPanel');
+  const btn = panel.querySelector('button.primary');
+  const label = btn.textContent;
+
+  const css = document.createElement('style');
+  css.textContent = '#cartPanel.quick>*:not(h2:first-child):not(#cartItems):not(.total):not(button.primary):not(#hbEdit){display:none!important}#hbEdit{display:none;text-align:center;color:#777;font-size:12px;text-decoration:underline}#cartPanel.quick #hbEdit{display:block}';
+  document.head.append(css);
+
+  const edit = document.createElement('p');
+  edit.id = 'hbEdit';
+  edit.textContent = 'Change details';
+  panel.append(edit);
+  edit.onclick = () => panel.classList.remove('quick');
+
+  function apply() {
+    try { panel.classList.toggle('quick', !!localStorage.getItem('hb_customer')); } catch (e) {}
+  }
+
+  const send = window.placeOrder;
+  let busy = false;
+
+  window.placeOrder = function () {
+    if (busy) return;
+    busy = true;
+    const done = () => { busy = false; btn.textContent = label; };
+    const go = () => send().then(apply).finally(done);
+
+    if (!cart.length || g('orderType').value !== 'Delivery') return go();
+
+    btn.textContent = '📍 Location lidai chha...';
+    navigator.geolocation.getCurrentPosition(
+      p => {
+        g('customerAddress').value = 'https://www.google.com/maps?q=' + p.coords.latitude + ',' + p.coords.longitude;
+        go();
+      },
+      () => {
+        done();
+        g('customerAddress').value = '';
+        panel.classList.remove('quick');
+        g('addressArea').style.display = '';
+        document.querySelector('[onclick="sendLocation()"]').style.display = '';
+        alert('Location Allow garnus, ani feri Order thichnus.');
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  };
+
+  apply();
+})();
+</script>
 </body>
 </html>
