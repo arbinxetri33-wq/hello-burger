@@ -1098,6 +1098,95 @@ header{padding:12px}
 .sizes button{padding:5px 0;font-size:9px}
 .food-info>.disabled{font-size:10px;padding:6px 0}
 @media(min-width:700px){.food img{height:180px}}
-</style>
+</style><script>
+(function () {
+  // PASAL KO LOCATION: 0, 0 ko thau ma Google Maps ko number halnus
+  const SHOPS = { krish: [0, 0], bhagwan: [0, 0] };
+
+  const g = id => document.getElementById(id);
+  const panel = g('cartPanel'), btn = panel.querySelector('button.primary'), label = btn.textContent;
+  const note = document.createElement('small');
+  note.style.cssText = 'display:block;font-size:11px;color:#777';
+  g('grandTotal').previousElementSibling.append(note);
+  const subtotal = () => cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+  function charge() {
+    const m = g('customerAddress').value.match(/q=([-\d.]+),([-\d.]+)/);
+    const branch = g('customerBranch').value.toLowerCase();
+    const shop = SHOPS[branch.includes('krish') ? 'krish' : branch.includes('bhagwan') ? 'bhagwan' : ''];
+    const sub = subtotal();
+    if (g('orderType').value !== 'Delivery' || !m || !shop || !shop[0] || !sub) return { fee: 0, text: '' };
+    const r = Math.PI / 180, lat = +m[1], lng = +m[2];
+    const h = Math.sin((lat - shop[0]) * r / 2) ** 2 + Math.cos(lat * r) * Math.cos(shop[0] * r) * Math.sin((lng - shop[1]) * r / 2) ** 2;
+    const km = 12742 * Math.asin(Math.sqrt(h));
+    if (km > 4) return { fee: 0, text: 'Delivery charge phone ma bhanchhau (' + km.toFixed(1) + ' km)' };
+    const fee = km <= 2 ? (sub < 500 ? 50 : 0) : km <= 3 ? (sub < 1000 ? 50 : 0) : (sub < 1500 ? 100 : 0);
+    return { fee, text: (fee ? 'Delivery Rs ' + fee : 'Free delivery') + ' (' + km.toFixed(1) + ' km)' };
+  }
+
+  function update() {
+    const c = charge();
+    g('grandTotal').textContent = 'Rs ' + (subtotal() + c.fee);
+    note.textContent = c.text;
+  }
+  const oldRender = window.renderCart;
+  window.renderCart = () => { oldRender(); update(); };
+  setInterval(update, 1000);
+
+  let busy = false;
+  const done = () => { busy = false; btn.textContent = label; };
+
+  async function send() {
+    const name = g('customerName').value.trim(), phone = g('customerPhone').value.trim();
+    const type = g('orderType').value, address = g('customerAddress').value;
+    const branch = g('customerBranch').value, extra = g('instructions').value.trim();
+    if (!name || !/^9[78]\d{8}$/.test(phone)) {
+      panel.classList.remove('quick');
+      alert('Enter your name and a valid Nepal phone number.');
+      return done();
+    }
+    const sub = subtotal(), c = charge(), total = sub + c.fee;
+    try {
+      await db.collection('orders').add({
+        customerName: name, customerPhone: phone, orderType: type,
+        address: type === 'Delivery' ? address : 'Self Pickup',
+        branch, instructions: extra,
+        items: cart.map(x => ({ name: x.name, price: x.price, qty: x.qty })),
+        subtotal: sub, total, status: 'New',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      let msg = 'HELLO BURGER ORDER\n\nName: ' + name + '\nPhone: ' + phone + '\nBranch: ' + branch + '\nType: ' + type + '\n\n';
+      cart.forEach(x => msg += x.name + ' x ' + x.qty + ' = Rs ' + x.price * x.qty + '\n');
+      if (c.text) msg += '\n' + c.text;
+      msg += '\nTotal: Rs ' + total + '\n';
+      if (type === 'Delivery') msg += 'Location: ' + address + '\n';
+      if (extra) msg += 'Instructions: ' + extra + '\n';
+      cart = [];
+      renderCart();
+      panel.classList.toggle('quick', !!localStorage.getItem('hb_customer'));
+      location.href = 'https://wa.me/' + ORDER_WHATSAPP + '?text=' + encodeURIComponent(msg);
+    } catch (e) {
+      alert('Order could not be saved. Please try again.');
+    }
+    done();
+  }
+
+  window.placeOrder = function () {
+    if (busy) return;
+    if (!cart.length) return alert('Your cart is empty!');
+    busy = true;
+    if (g('orderType').value !== 'Delivery') return send();
+    btn.textContent = '📍 Location lidai chha...';
+    navigator.geolocation.getCurrentPosition(
+      p => {
+        g('customerAddress').value = 'https://www.google.com/maps?q=' + p.coords.latitude + ',' + p.coords.longitude;
+        send();
+      },
+      () => { done(); alert('Location Allow garnus, ani feri Order thichnus.'); },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  };
+})();
+</script>
 </body>
 </html>
