@@ -581,7 +581,47 @@ const OTHER_MENU = [
   ["Coffee", "☕", [["Milk Coffee",150],["Black Coffee",100]]]
 ];
 
-async function importMenu() {
+async function findPhoto(term) {
+  const url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=600&gsrsearch=" +
+    encodeURIComponent(term + " filetype:bitmap");
+  const data = await (await fetch(url)).json();
+  const page = Object.values(data.query?.pages || {})[0];
+  return page?.imageinfo?.[0]?.thumburl || "";
+}
+
+async function autoPhotos() {
+  if (!confirm("Photo nabhayeko item ma photo haalne?")) return;
+
+  try {
+    const snapshot = await db.collection("foods").get();
+    let count = 0;
+
+    for (const doc of snapshot.docs) {
+      const f = doc.data();
+      if (f.image && !f.image.startsWith("data:")) continue;
+
+      let term = f.name || "food";
+      if (/combo/i.test(term)) {
+        term = /pizza/i.test(term) ? "pizza"
+          : /wings/i.test(term) ? "chicken wings"
+          : /snack/i.test(term) ? "milkshake"
+          : "hamburger french fries";
+      }
+
+      const image = await findPhoto(term) || await findPhoto(f.category || "food");
+      if (image) {
+        await doc.ref.update({ image });
+        count++;
+      }
+    }
+
+    alert(count + " wota photo haaliyo.");
+    showFoods();
+  } catch (error) {
+    alert("Photo haalna sakiyena: " + error.message);
+  }
+}
+ async function importMenu() {
   if (!confirm("Aru khana menu ma haalne?")) return;
 
   try {
