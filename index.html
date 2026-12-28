@@ -270,37 +270,44 @@ function renderMenu() {
       <div class="food-info">
         <h3>${escapeHTML(f.name || "")}</h3>
         <p>${escapeHTML(f.description || "")}</p>
+        ${f.sizes ? `
+        <div class="sizes">
+          ${["S","M","L"].filter(z => f.sizes[z]).map(z =>
+            `<button onclick="addToCart('${f.id}','${z}')">${z} +<br>Rs ${Number(f.sizes[z])}</button>`
+          ).join("")}
+        </div>` : `
         <div class="food-bottom">
           <span class="price">Rs ${Number(f.price || 0)}</span>
           <button class="add" onclick="addToCart('${f.id}')">Add +</button>
-        </div>
+        </div>`}
       </div>
     </div>
   `).join("") || "<p>No food available.</p>";
 }
 
-function addToCart(id) {
+function addToCart(id, size) {
   const food = foods.find(f => f.id === id);
   if (!food) return;
 
-  const item = cart.find(x => x.id === id);
+  const key = size ? id + "_" + size : id;
+  const item = cart.find(x => x.key === key);
   if (item) item.qty++;
   else cart.push({
-    id: food.id,
-    name: food.name,
-    price: Number(food.price),
+    key,
+    name: size ? `${food.name} (${size})` : food.name,
+    price: Number(size ? food.sizes[size] : food.price),
     qty: 1
   });
 
   renderCart();
 }
 
-function changeQty(id, amount) {
-  const item = cart.find(x => x.id === id);
+function changeQty(key, amount) {
+  const item = cart.find(x => x.key === key);
   if (!item) return;
 
   item.qty += amount;
-  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  if (item.qty <= 0) cart = cart.filter(x => x.key !== key);
 
   renderCart();
 }
