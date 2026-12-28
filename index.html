@@ -547,7 +547,10 @@ function showFoods() {
   $("adminContent").innerHTML = `
     <button class="primary" onclick="addFood()">+ Add New Food</button>
     <button class="green" onclick="importPizzas()">🍕 Pizza S/M/L Price Haalnus</button>
-        <button class="secondary" onclick="importMenu()">🍟 Aru Menu Haalnus</button>
+        <button class="secondary" onclick="importMenu()">🍟 Aru Menu Haalnus</button><button class="green" onclick="importPizzas()">🍕 ...</button>      ← 549
+<button class="secondary" onclick="importMenu()">🍟 ...</button>    ← 550
+<button class="secondary" onclick="autoPhotos()">📷 Photo Haalnus</button>  ← 551 naya
+<div id="foodAdminList">Loading menu...</div>                       ← 552
     <div id="foodAdminList">Loading menu...</div>
   `;
 
