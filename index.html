@@ -891,6 +891,63 @@ loadBranches();
 renderCart();
 toggleAddress();
 
+</script><script>
+(function () {
+  const g = id => document.getElementById(id);
+  const name = g('customerName'), phone = g('customerPhone'), note = g('instructions');
+  const type = g('orderType'), address = g('customerAddress');
+  const loc = document.querySelector('[onclick="sendLocation()"]');
+  const order = document.querySelector('[onclick="placeOrder()"]');
+  const KEY = 'hb_customer';
+  const show = (el, on) => [el.previousElementSibling, el].forEach(x => x.style.display = on ? '' : 'none');
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:none;justify-content:space-between;align-items:center;background:#f4f4f4;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:bold';
+  const info = document.createElement('span');
+  const edit = document.createElement('button');
+  edit.textContent = 'Change';
+  bar.append(info, edit);
+  name.previousElementSibling.before(bar);
+
+  function compact() {
+    let c;
+    try { c = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!c) return;
+    name.value = c.name;
+    phone.value = c.phone;
+    info.textContent = '👤 ' + c.name + ' • ' + c.phone;
+    show(name, false);
+    show(phone, false);
+    bar.style.display = 'flex';
+  }
+
+  edit.onclick = () => { show(name, true); show(phone, true); bar.style.display = 'none'; };
+
+  const more = document.createElement('p');
+  more.textContent = '+ Special instructions';
+  more.style.cssText = 'color:#a51e22;font-weight:bold';
+  show(note, false);
+  note.after(more);
+  more.onclick = () => { show(note, true); more.remove(); };
+
+  new IntersectionObserver((entries, watcher) => {
+    if (entries[0].isIntersecting && type.value === 'Delivery') {
+      watcher.disconnect();
+      sendLocation();
+    }
+  }).observe(order);
+
+  setInterval(() => { if (address.value) loc.style.display = 'none'; }, 500);
+
+  order.addEventListener('click', () => {
+    const c = { name: name.value.trim(), phone: phone.value.trim() };
+    if (c.name && /^9[78]\d{8}$/.test(c.phone)) {
+      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    }
+  });
+
+  compact();
+})();
 </script>
 </body>
 </html>
