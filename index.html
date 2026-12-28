@@ -537,6 +537,7 @@ async function showDashboard() {
 function showFoods() {
   $("adminContent").innerHTML = `
     <button class="primary" onclick="addFood()">+ Add New Food</button>
+    <button class="green" onclick="importPizzas()">🍕 Pizza S/M/L Price Haalnus</button>
     <div id="foodAdminList">Loading menu...</div>
   `;
 
@@ -547,7 +548,9 @@ function showFoods() {
       return `
         <div class="admin-card">
           <h3>${escapeHTML(f.name || "")}</h3>
-          Rs ${Number(f.price || 0)}
+          ${f.sizes
+            ? `S: Rs ${Number(f.sizes.S)} • M: Rs ${Number(f.sizes.M)} • L: Rs ${Number(f.sizes.L)}`
+            : `Rs ${Number(f.price || 0)}`}
           <p>${escapeHTML(f.category || "")}</p>
           <button class="secondary" onclick="editFood('${doc.id}')">Edit</button>
           <button class="danger" onclick="deleteFood('${doc.id}')">Delete</button>
@@ -557,22 +560,76 @@ function showFoods() {
   });
 }
 
+// Menu card ko pizza price: [name, S, M, L]
+const PIZZAS = [
+  ["Double Cheese Pizza", 400, 600, 750],
+  ["Meat Lovers Pizza", 550, 700, 900],
+  ["Chicken Tikka Pizza", 500, 650, 800],
+  ["Pepperoni Pizza", 500, 650, 800],
+  ["BBQ Chicken Pizza", 500, 650, 800],
+  ["Mix Veg Pizza", 550, 700, 900],
+  ["Mushroom Olive Pizza", 450, 650, 800],
+  ["Paneer Tikka Pizza", 500, 650, 800]
+];
+
+async function importPizzas() {
+  if (!confirm("8 pizza ko S/M/L price haalne?")) return;
+
+  try {
+    const snapshot = await db.collection("foods").get();
+
+    for (const [name, S, M, L] of PIZZAS) {
+      const old = snapshot.docs.find(d =>
+        (d.data().name || "").trim().toLowerCase() === name.toLowerCase());
+      const data = { name, category: "Pizza", price: S, sizes: { S, M, L } };
+
+      if (old) await old.ref.update(data);
+      else await db.collection("foods").add({
+        ...data, image: "", description: "", available: true
+      });
+    }
+
+    alert("Pizza price haaliyo.");
+    showFoods();
+  } catch (error) {
+    alert("Save bhayena: " + error.message);
+  }
+}
+
+// Pizza bhaye S/M/L, natra euta price. Galat/cancel bhaye null.
+function askPrice(category, f = {}) {
+  const ask = (label, old) => {
+    const n = Number(prompt(label, old || ""));
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+
+  if (category.toLowerCase().includes("pizza")) {
+    const S = ask("Small (S) price:", f.sizes?.S);
+    const M = S && ask("Medium (M) price:", f.sizes?.M);
+    const L = M && ask("Large (L) price:", f.sizes?.L);
+    return L ? { price: S, sizes: { S, M, L } } : null;
+  }
+
+  const price = ask("Price (Rs):", f.price);
+  return price ? { price, sizes: null } : null;
+}
+
 async function addFood() {
   const name = prompt("Food name:");
   if (!name) return;
 
-  const price = Number(prompt("Price (Rs):"));
-  if (!Number.isFinite(price) || price <= 0) {
+  const category = prompt("Category (Burger / Pizza / Roll):") || "Other";
+  const pricing = askPrice(category);
+  if (!pricing) {
     alert("Enter a valid price.");
     return;
   }
 
-  const category = prompt("Category (Burger / Pizza / Roll):") || "Other";
   const image = prompt("Food image URL:") || "";
   const description = prompt("Description:") || "";
 
   await db.collection("foods").add({
-    name, price, category, image, description, available: true
+    name, ...pricing, category, image, description, available: true
   });
 
   showFoods();
@@ -588,19 +645,20 @@ async function editFood(id) {
   const name = prompt("Food name:", f.name || "");
   if (!name) return;
 
-  const price = Number(prompt("Price:", f.price || 0));
-  if (!Number.isFinite(price) || price <= 0) {
+  const category = prompt("Category:", f.category || "Other") || "Other";
+  const pricing = askPrice(category, f);
+  if (!pricing) {
     alert("Invalid price.");
     return;
   }
 
-  const category = prompt("Category:", f.category || "Other");
-  const image = prompt("Image URL:", f.image || "");
-  const description = prompt("Description:", f.description || "");
+  const image = prompt("Image URL:", f.image || "") || "";
+  const description = prompt("Description:", f.description || "") || "";
 
-  await ref.update({ name, price, category, image, description });
+  await ref.update({ name, ...pricing, category, image, description });
   showFoods();
 }
+
 
 async function deleteFood(id) {
   if (!confirm("Delete this food?")) return;
