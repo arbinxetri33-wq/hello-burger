@@ -564,7 +564,7 @@ function showFoods() {
             : `Rs ${Number(f.price || 0)}`}
           <p>${escapeHTML(f.category || "")}</p>
           <button class="secondary" onclick="editFood('${doc.id}')">Edit</button>          <button class="${f.available === false ? "danger" : "green"}" onclick="toggleFood('${doc.id}', ${f.available === false})">${f.available === false ? "❌ Not Available" : "✅ Available"}</button>
-
+          <button class="secondary" onclick="uploadPhoto('${doc.id}')">🖼️ Gallery</button>
           <button class="danger" onclick="deleteFood('${doc.id}')">Delete</button>
         </div>
       `;
@@ -625,7 +625,7 @@ async function autoPhotos() {
 
     for (const doc of snapshot.docs) {
       const f = doc.data();
-      if (f.image && !f.image.startsWith("data:")) continue;
+      if (f.image && !f.image.startsWith("data:image/svg")) continue;
 
       let term = f.name || "food";
       if (/combo/i.test(term)) {
@@ -768,13 +768,41 @@ async function editFood(id) {
     return;
   }
 
-  const image = prompt("Image URL:", f.image || "") || "";
+    const image = f.image?.startsWith("data:") ? f.image : prompt("Image URL:", f.image || "") || "";
   const description = prompt("Description:", f.description || "") || "";
 
   await ref.update({ name, ...pricing, category, image, description });
   showFoods();
 }
-
+function uploadPhoto(id) {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "image/*";
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = async () => {
+      const scale = Math.min(1, 600 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(img.src);
+      try {
+        await db.collection("foods").doc(id).update({
+          image: canvas.toDataURL("image/jpeg", 0.7)
+        });
+        alert("Photo haaliyo.");
+      } catch (error) {
+        alert("Photo save bhayena: " + error.message);
+      }
+    };
+    img.onerror = () => alert("Yo photo khulena.");
+    img.src = URL.createObjectURL(file);
+  };
+  input.click();
+}
 async function toggleFood(id, available) {
   await db.collection("foods").doc(id).update({ available });
   showFoods();
