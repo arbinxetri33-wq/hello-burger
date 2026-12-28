@@ -1071,6 +1071,33 @@ body:has(#adminView:not(.hidden)) #hbNav{display:none}
   });
   document.body.append(nav);
 })();
-</script>
+</script><style>
+main{padding:10px}
+header{padding:12px}
+.logo{font-size:20px}
+.hero{min-height:150px;padding:18px 14px;margin-bottom:8px}
+.hero h1{font-size:19px;margin:0 0 4px}
+.hero b{font-size:32px}
+.hero p{font-size:12px}
+.search{padding:10px 16px;margin:6px 0}
+#customerBranch{padding:8px 14px;margin:3px 0 6px}
+.categories{gap:6px;padding:3px 0 8px}
+.categories button{padding:7px 11px;font-size:12px}
+.section-title{font-size:17px;margin:6px 0}
+.menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.food{border-radius:11px;display:flex;flex-direction:column}
+.food img{height:85px}
+.food-info{padding:6px;flex:1;display:flex;flex-direction:column}
+.food h3{font-size:12px;margin:0 0 3px}
+.food p{font-size:9px;min-height:0;margin:0 0 4px}
+.food-bottom,.sizes,.food-info>.disabled{margin-top:auto}
+.food-bottom{gap:2px}
+.price{font-size:12px}
+.add{padding:6px 7px;font-size:11px}
+.sizes{gap:2px}
+.sizes button{padding:5px 0;font-size:9px}
+.food-info>.disabled{font-size:10px;padding:6px 0}
+@media(min-width:700px){.food img{height:180px}}
+</style>
 </body>
 </html>
