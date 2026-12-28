@@ -634,10 +634,10 @@ async function autoPhotos() {
       const image = "data:image/svg+xml," + encodeURIComponent(
                 `<svg xmlns="http://www.w3.${"org"}/2000/svg" viewBox="0 0 100 100"><text x="50" y="68" font-size="50" text-anchor="middle">${emoji}</text></svg>`);
 
-      for (const [name, price] of items) {
+            for (const [name, price, description = ""] of items) {
         if (have.has(name.toLowerCase())) continue;
         await db.collection("foods").add({
-          name, price, category, image, description: "", available: true
+                    name, price, category, image, description, available: true
         });
       }
     }
