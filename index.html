@@ -780,7 +780,8 @@ async function editFood(id) {
     return;
   }
 
-    const image = f.image?.startsWith("data:") ? f.image : prompt("Image URL:", f.image || "") || "";
+      const url = prompt("Naya Image URL (khali chhode purano photo nai rahanchha):", "");
+  const image = url?.trim() || f.image || "";
   const description = prompt("Description:", f.description || "") || "";
 
   await ref.update({ name, ...pricing, category, image, description });
