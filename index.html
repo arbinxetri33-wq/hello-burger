@@ -1189,5 +1189,79 @@ header{padding:12px}
   };
 })();
 </script>
+ <script>
+(function () {
+  const SHOPS = { krish: [26.6452523, 87.9933077], bhagwan: [26.6402477, 87.9781790] };
+
+  // Order ma Rider button
+  const oldOrders = window.showOrders;
+  window.showOrders = async function () {
+    await oldOrders();
+    document.querySelectorAll('#adminContent select').forEach(async sel => {
+      const id = sel.getAttribute('onchange').split("'")[1];
+      const ref = db.collection('orders').doc(id);
+      const o = (await ref.get()).data();
+      if (o.orderType !== 'Delivery') return;
+      const b = document.createElement('button');
+      b.className = 'secondary';
+      b.textContent = '🛵 Rider: ' + (o.rider || 'Choose');
+      b.onclick = async () => {
+        const n = prompt('Rider ko naam:', o.rider || '');
+        if (n === null) return;
+        o.rider = n.trim();
+        await ref.update({ rider: o.rider });
+        b.textContent = '🛵 Rider: ' + (o.rider || 'Choose');
+      };
+      sel.after(b);
+    });
+  };
+
+  function km(o) {
+    const m = (o.address || '').match(/q=([-\d.]+),([-\d.]+)/);
+    const br = (o.branch || '').toLowerCase();
+    const s = SHOPS[br.includes('krish') ? 'krish' : br.includes('bhagwan') ? 'bhagwan' : ''];
+    if (!m || !s) return 0;
+    const r = Math.PI / 180, lat = +m[1], lng = +m[2];
+    const h = Math.sin((lat - s[0]) * r / 2) ** 2 + Math.cos(lat * r) * Math.cos(s[0] * r) * Math.sin((lng - s[1]) * r / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+
+  async function report(day) {
+    const from = new Date(day + 'T00:00:00');
+    const to = new Date(from.getTime() + 86400000);
+    const snap = await db.collection('orders')
+      .where('createdAt', '>=', from).where('createdAt', '<', to).get();
+    const riders = {};
+    snap.forEach(d => {
+      const o = d.data();
+      if (o.orderType !== 'Delivery' || o.status !== 'Completed') return;
+      const name = o.rider || 'Rider nachhaneko';
+      const x = riders[name.toLowerCase()] ||= { name, n: 0, km: 0, fee: 0 };
+      x.n++;
+      x.km += km(o);
+      x.fee += Math.max(0, (o.total || 0) - (o.subtotal || 0));
+    });
+    document.getElementById('riderList').innerHTML = Object.values(riders).map(x =>
+      `<div class="admin-card"><h3>🛵 ${escapeHTML(x.name)}</h3>
+       <p>Order: ${x.n} • ${x.km.toFixed(1)} km</p>
+       <p>Delivery charge: Rs ${x.fee}</p>
+       <b>Rider ko paisa: Rs ${x.fee / 2}</b></div>`
+    ).join('') || 'Yo din ko completed delivery chhaina.';
+  }
+
+  const tab = document.createElement('button');
+  tab.textContent = 'Rider Hisab';
+  tab.onclick = () => {
+    adminTab('riders', tab);
+    const t = new Date();
+    const today = new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    document.getElementById('adminContent').innerHTML =
+      `<input type="date" id="riderDate" class="field" value="${today}"><div id="riderList"></div>`;
+    document.getElementById('riderDate').onchange = e => report(e.target.value);
+    report(today);
+  };
+  document.querySelector('#adminView .tabs').append(tab);
+})();
+</script>
 </body>
 </html>
