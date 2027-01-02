@@ -1264,5 +1264,51 @@ header{padding:12px}
   document.querySelector('#adminView .tabs').append(tab);
 })();
 </script>
+ <script>
+(function () {
+  const add = window.addToCart;
+  window.addToCart = (id, size) => {
+    const f = foods.find(x => x.id === id);
+    if (!f || f.available === false) return;
+    const t = ((f.category || '') + ' ' + f.name).toLowerCase();
+    const list = t.includes('combo') ? null
+      : t.includes('pizza') ? [['Extra Cheese', 150]]
+      : /burger|roll/.test(t) ? [['Cheese', 50], ['Fries', 100]]
+      : null;
+    if (!list) return add(id, size);
+
+    const base = Number(size ? f.sizes[size] : f.price);
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:flex-end';
+    box.innerHTML = '<div style="background:#fff;color:#222;width:100%;padding:18px;border-radius:18px 18px 0 0">' +
+      '<h3>' + escapeHTML(f.name) + (size ? ' (' + size + ')' : '') + '</h3>' +
+      list.map(([n, p]) => '<label style="display:block;padding:10px 0;font-size:16px">' +
+        '<input type="checkbox" data-n="' + n + '" data-p="' + p + '"> Add ' + n + ' +Rs ' + p + '</label>').join('') +
+      '<button class="add" style="width:100%;padding:12px"></button></div>';
+    const btn = box.querySelector('button');
+    const picked = () => [...box.querySelectorAll('input:checked')];
+    const total = () => picked().reduce((s, i) => s + +i.dataset.p, base);
+    const show = () => btn.textContent = 'Add to Order · Rs ' + total();
+    box.onchange = show;
+    box.onclick = e => { if (e.target === box) box.remove(); };
+    btn.onclick = () => {
+      const extra = picked().map(i => i.dataset.n);
+      const key = [id, size, ...extra].filter(Boolean).join('_');
+      const item = cart.find(x => x.key === key);
+      if (item) item.qty++;
+      else cart.push({
+        key,
+        name: f.name + (size ? ' (' + size + ')' : '') + (extra.length ? ' + ' + extra.join(' + ') : ''),
+        price: total(),
+        qty: 1
+      });
+      box.remove();
+      renderCart();
+    };
+    show();
+    document.body.append(box);
+  };
+})();
+</script>
 </body>
 </html>
